@@ -66,12 +66,12 @@ class ShotsTest {
     }
     @Test fun autoSerwis() = shot(Screen.AUTO, "AUTO_SERWIS") { _, _ -> ServiceScreen {} }
 
-    // Błędy sterowników (DtcScreen.kt) – stany jak w FigCraft (rząd y 11592); baza tekstów z src/model, gdy jest
+    // Błędy sterowników (DtcScreen.kt) – stany jak w FigCraft (rząd y 11592); baza tekstów z src/main/assets
     private fun dtc(list: String?, time: Long = 0L) = DtcScanner(req = { _, _, _ -> null }, store = object : DtcStore {
         override fun load() = list to time
         override fun save(list: String, time: Long) {}
     }, log = {}).apply {
-        db = java.io.File("src/model/assets/dtc/dtc_db.json").takeIf { it.exists() }?.let { DtcDb(org.json.JSONObject(it.readText())) }
+        db = java.io.File("src/main/assets/dtc/dtc_db.json").takeIf { it.exists() }?.let { DtcDb(org.json.JSONObject(it.readText())) }
     }
     private val dtcList = "78:0791:9C5C/61,9C4E/21;70:07B0:9C10/21;00:0BD0:;01:0A70:;40:0690:;60:06E0:;72:0BB0:;63:0B10:;65:0C40:"
     @Test fun autoSerwisWejscieBledy() = shot(Screen.AUTO, "AUTO_SERWIS_BLEDY") { _, _ ->

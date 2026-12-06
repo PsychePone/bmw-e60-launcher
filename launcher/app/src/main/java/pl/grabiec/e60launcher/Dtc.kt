@@ -20,8 +20,8 @@ import java.io.File
  *    bit 7 = zapala kontrolkę. Teksty: polskie tłumaczenie + oryginał z SP-Daten.
  * 3. Kasowanie `14 FF FF` – zapis do sterownika, WYŁĄCZONE (CLEAR_ENABLED) do zgody Piotra i testu na postoju.
  *
- * Baza tekstów: assets/dtc/dtc_db.json (tylko wersja prywatna – dane BMW, src/model) albo plik
- * Android/data/pl.grabiec.e60launcher/files/dtc_db.json. Bez bazy: same kody.
+ * Baza tekstów: assets/dtc/dtc_db.json (src/main, we wszystkich buildach; generator launcher/tools/sgbd) albo
+ * nowszy plik Android/data/pl.grabiec.e60launcher/files/dtc_db.json. Bez bazy: same kody.
  * Debug: adb shell am broadcast -a pl.grabiec.e60launcher.DTC_SCAN [--ez full true]; log E60Dtc.
  */
 

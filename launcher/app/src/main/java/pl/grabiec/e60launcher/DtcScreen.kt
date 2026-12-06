@@ -247,7 +247,8 @@ private fun Faults(scan: DtcScanner, f: DtcFound, canClear: Boolean, onClear: ()
                 e.present -> "występuje" to C.warning
                 else -> "zapisany" to C.text3
             }
-            Row(Modifier.fillMaxWidth().padding(bottom = 18.dp)) {
+            // element gałki bez akcji: obrót przechodzi po błędach i przewija długą listę
+            Row(Modifier.fillMaxWidth().padding(bottom = 18.dp).knobItem({})) {
                 Text(e.codeHex, style = ts(14.sp(), C.text3, FontWeight.Medium), modifier = Modifier.width(84.dp).padding(top = 2.dp))
                 Column(Modifier.weight(1f)) {
                     Text(t?.first ?: if (scan.db == null) "Kod ${e.codeHex}" else "Nieznany kod", style = ts(16.sp()))
