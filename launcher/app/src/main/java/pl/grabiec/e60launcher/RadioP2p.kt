@@ -94,10 +94,6 @@ object RadioP2p {
             blocked -> { status = "wyłączone – radio traciło przy tym swoje Wi-Fi"; return }
             creds == null -> { status = "najpierw sparuj telefon"; return }
             c.getSystemService(WifiManager::class.java)?.isWifiEnabled != true -> { status = "Wi-Fi radia wyłączone"; on = false; return }
-            // 06.12.2026: przy każdym starcie launchera radio w domowym Wi-Fi traciło sieć na chwilę (wyłączało się
-            // debugowanie bezprzewodowe) – grupa tylko, gdy radio nie jest w żadnym Wi-Fi. W sieci (dom, hotspot
-            // telefonu) telefon znajduje radio przez tę sieć (BMW Link: „radio w sieci Wi-Fi”).
-            staConnected(c) -> { status = "radio w sieci Wi-Fi – telefon łączy się przez nią"; if (on || address() != null) remove("radio w sieci Wi-Fi"); on = false; return }
         }
         if (Build.VERSION.SDK_INT >= 33 && c.checkSelfPermission(Manifest.permission.NEARBY_WIFI_DEVICES) != PackageManager.PERMISSION_GRANTED) {
             MapDisplay.rootShell(c, "pm grant ${c.packageName} android.permission.NEARBY_WIFI_DEVICES", "Wi-Fi Direct – uprawnienie")
