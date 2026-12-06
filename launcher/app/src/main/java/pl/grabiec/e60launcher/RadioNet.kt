@@ -52,6 +52,7 @@ object RadioNet {
             try { Thread.sleep(30_000) } catch (_: InterruptedException) { return@Thread }
             while (true) {
                 try { ensure() } catch (e: Exception) { Log.w(TAG, "sieć: $e") }
+                try { recheckTunnel() } catch (e: Exception) { Log.w(TAG, "tunel: $e") }
                 try { tailscaleBack() } catch (e: Exception) { Log.w(TAG, "Tailscale: $e") }
                 try { Thread.sleep(60_000) } catch (_: InterruptedException) { return@Thread }
             }
@@ -122,6 +123,7 @@ object RadioNet {
     fun phoneConnected(phone: InetAddress) {
         val c = ctx ?: return
         if (!onAp(phone)) return
+        session = phone
         if (ownInternet()) { Log.i(TAG, "radio ma własny internet – bez tunelu"); return }
         val ip = phone.hostAddress ?: return
         MapDisplay.rootShell(c, "settings put global http_proxy :0; appops set ${c.packageName} ACTIVATE_VPN allow; " +
@@ -154,7 +156,25 @@ object RadioNet {
     }
 
     /** Koniec sesji – tunel zamknięty (bez telefonu prowadziłby donikąd). Też przy starcie launchera (stare proxy). */
+    /** Telefon w sesji (sieć radia / Wi-Fi Direct) – do ponownego sprawdzenia tunelu co minutę. */
+    @Volatile private var session: InetAddress? = null
+
+    /**
+     * 06.12.2026: decyzja „tunel czy nie” zapadała tylko na początku sesji – radio, które straciło domowe Wi-Fi w trakcie
+     * (wyjazd z domu), zostawało bez internetu. Teraz co minutę: sesja trwa, tunelu nie ma, własnego internetu też nie → tunel.
+     */
+    private fun recheckTunnel() {
+        val p = session ?: return
+        if (proxyOn || ownInternet()) return
+        Log.i(TAG, "radio straciło własny internet w trakcie sesji – tunel przez telefon")
+        phoneConnected(p)
+    }
+
+    /** Koniec sesji z telefonem (z tunelem czy bez) – bez ponownego sprawdzania tunelu. */
+    fun sessionEnded() { session = null }
+
     fun phoneGone() {
+        session = null
         val c = ctx ?: return
         pl.grabiec.e60launcher.vpn.LinkVpnService.stop(c)
         if (MapDisplay.rootShell(c, "settings put global http_proxy :0", "internet przez telefon – koniec")) proxyOn = false

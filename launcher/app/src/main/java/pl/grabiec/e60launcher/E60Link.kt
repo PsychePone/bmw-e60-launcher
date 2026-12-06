@@ -197,6 +197,7 @@ object E60Link {
             if (connected) Log.i(TAG, "rozłączono: $e")
         } finally {
             sock = null; io = null; ch = null
+            RadioNet.sessionEnded()
             if (RadioNet.proxyOn) Thread { RadioNet.phoneGone() }.start()
             // telefon odpadł w trakcie trasy z telefonu: trasa w aucie zostaje, ale mówić muszą Mapy w radiu
             main.post { if (carSid != 0L) { carSid = 0; onPhoneVoice?.invoke(false) } }
