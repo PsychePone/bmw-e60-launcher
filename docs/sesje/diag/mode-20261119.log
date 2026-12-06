@@ -1,0 +1,12 @@
+=== 15:57:57
+< 
+> [persist.zlink.config.name]: [zhuoxw-6225-ksw-FIB]
+> [ro.product.customer]: [zxwauto]
+> [vendor.zxw.maps]: [igo]
+> [vendor.zxw.maps.volume]: [15]
+> [zxw.car.camera.reverse]: [0]
+> [zxw.sys.data.acc_state]: [1]
+> [zxw.sys.state.mipi.original.signal]: [1]
+> mode_ringer_streams_affected=422
+> screen_brightness_mode=0
+> tty_mode=0

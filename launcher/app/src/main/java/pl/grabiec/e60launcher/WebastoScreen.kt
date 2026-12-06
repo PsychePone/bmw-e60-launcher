@@ -1,0 +1,75 @@
+package pl.grabiec.e60launcher
+
+import android.widget.Toast
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+
+/**
+ * Komfort › Webasto (FigCraft „Komfort › Webasto”, Piotr 24.11.2026: „robimy”). Cały ekran nad dockiem, dwie kolumny:
+ * tryb i czas pracy po lewej, timery po prawej.
+ *
+ * Co działa naprawdę: timery czytane z auta (`0x5E2`, przychodzą przy zmianie w CCC – Climate.timer1/2), wentylacja
+ * postojowa wł./wył. (`0x2A2`, przycisk na Komforcie). Tryb wybiera, co uruchamia przycisk Webasto na Komforcie –
+ * ramki startu ogrzewania jeszcze nie znamy (docs/09), więc dziś ogrzewanie tylko z CCC / pilota. Czasu pracy i zapisu
+ * timerów nie ma na magistrali w znanej formie – zmiana w CCC; wiersze to podgląd z podpowiedzią.
+ */
+@Composable
+fun WebastoScreen(c: Climate, settings: CarSettings, control: KCanControl?, onBack: () -> Unit) {
+    val ctx = LocalContext.current
+    fun hint(t: String) = Toast.makeText(ctx, t, Toast.LENGTH_SHORT).show()
+    val mode = settings.get(K_WEBASTO_MODE, 1)   // 0 ogrzewanie, 1 wentylacja (jedyna, którą launcher umie uruchomić)
+    Box(Modifier.fillMaxSize()) {
+        Column(
+            Modifier.at(0, 0).width(1920.dp).height(TILE_H.dp).background(C.surface).padding(56.dp),
+            verticalArrangement = Arrangement.spacedBy(28.dp),
+        ) {
+            SubHeader("Komfort", "Webasto", onBack)
+            Row(horizontalArrangement = Arrangement.spacedBy(48.dp)) {
+                Column(Modifier.width(880.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                    Text("Tryb", style = ts(16.sp(), C.text3))
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        OptionChip("Ogrzewanie postojowe", mode == 0) {
+                            settings.set(K_WEBASTO_MODE, 0)
+                            hint("Ogrzewanie z launchera – po nagraniu ramki startu w aucie; dziś z CCC albo pilota")
+                        }
+                        OptionChip("Wentylacja postojowa", mode == 1) { settings.set(K_WEBASTO_MODE, 1) }
+                    }
+                    Text("Ogrzewanie grzeje silnik i kabinę. Wentylacja tylko przewietrza kabinę latem.",
+                        style = ts(16.sp(), C.text3))
+                    Text("Czas pracy", style = ts(16.sp(), C.text3))
+                    ListRow("Po uruchomieniu pracuje przez", "jak w CCC") { hint("Czas pracy ustawia się w CCC (Webasto › czas pracy)") }
+                    ListRow(if (c.webastoVent) "Wentylacja pracuje" else "Wentylacja wyłączona", if (c.webastoVent) "Wyłącz" else "Włącz",
+                        selected = c.webastoVent) {
+                        if (control != null) control.webastoVent(!c.webastoVent) else c.webastoVent = !c.webastoVent
+                    }
+                }
+                Column(Modifier.width(880.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                    Text("Timery", style = ts(16.sp(), C.text3))
+                    listOf(c.timer1, c.timer2).forEachIndexed { i, t ->
+                        ListRow("Timer ${i + 1} · " + (t?.let { "gotowe na ${it.first}" } ?: "nieznany"),
+                            when { t == null -> "–"; t.second -> "Aktywny"; else -> "Wył." }, selected = t?.second == true) {
+                            hint("Timery zmienia się w CCC – launcher pokazuje ustawienie z auta")
+                        }
+                    }
+                    Text("Godziny i stan timerów przychodzą z auta po zmianie w CCC. Zmiana z launchera – po nagraniu ramki w aucie.",
+                        style = ts(16.sp(), C.text3))
+                }
+            }
+        }
+    }
+}
+
+/** Tryb przycisku Webasto (0 ogrzewanie, 1 wentylacja) – Ustawienia launchera. */
+const val K_WEBASTO_MODE = "webasto_tryb"

@@ -1,0 +1,593 @@
+=== 16:06:07
+< 
+> [DEVICE_PROVISIONED]: [1]
+> [Sys.Zxw.Built.In.Bluetooth.Launch]: [0]
+> [aaudio.hw_burst_min_usec]: [2000]
+> [aaudio.mmap_exclusive_policy]: [2]
+> [aaudio.mmap_policy]: [2]
+> [af.fast_track_multiplier]: [1]
+> [apex.all.ready]: [true]
+> [apexd.status]: [ready]
+> [arm64.memtag.process.system_server]: [off]
+> [audio.deep_buffer.media]: [true]
+> [audio.offload.min.duration.secs]: [30]
+> [audio.offload.video]: [true]
+> [audio.safemedia.force]: [false]
+> [audio.sys.mute.latency.factor]: [2]
+> [audio.sys.noisy.broadcast.delay]: [500]
+> [audio.sys.routing.latency]: [0]
+> [bluetooth.profile.a2dp.source.enabled]: [true]
+> [bluetooth.profile.asha.central.enabled]: [true]
+> [bluetooth.profile.avrcp.controller.enabled]: [true]
+> [bluetooth.profile.avrcp.target.enabled]: [true]
+> [bluetooth.profile.gatt.enabled]: [true]
+> [bluetooth.profile.hfp.ag.enabled]: [true]
+> [bluetooth.profile.hid.device.enabled]: [true]
+> [bluetooth.profile.hid.host.enabled]: [true]
+> [bluetooth.profile.map.server.enabled]: [true]
+> [bluetooth.profile.opp.enabled]: [true]
+> [bluetooth.profile.pan.nap.enabled]: [true]
+> [bluetooth.profile.pan.panu.enabled]: [true]
+> [bluetooth.profile.pbap.server.enabled]: [true]
+> [bluetooth.profile.sap.server.enabled]: [true]
+> [bpf.progs_loaded]: [1]
+> [build.version.extensions.ad_services]: [7]
+> [build.version.extensions.r]: [7]
+> [build.version.extensions.s]: [7]
+> [build.version.extensions.t]: [7]
+> [build.version.extensions.u]: [7]
+> [cache_key.bluetooth.bluetooth_adapter_get_connection_state]: [-6852931398598243771]
+> [cache_key.bluetooth.bluetooth_adapter_get_profile_connection_state]: [-6852931398598243770]
+> [cache_key.bluetooth.bluetooth_adapter_get_state]: [-6852931398598243769]
+=== 16:06:12
+<   Display: mDisplayId=0 (organized)
+<   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+<   mCurrentFocus=null
+<   mFocusedApp=ActivityRecord{4e3dd70 u0 pl.grabiec.e60launcher/.HomeAlias t414}
+<       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+>       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+>   Display: mDisplayId=0 (organized)
+>   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+>   mCurrentFocus=Window{43b30e8 u0 pl.grabiec.e60launcher/pl.grabiec.e60launcher.HomeAlias}
+>   mFocusedApp=ActivityRecord{4e3dd70 u0 pl.grabiec.e60launcher/.HomeAlias t414}
+=== 16:06:14
+>   Display: mDisplayId=0 (organized)
+>   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+>   mCurrentFocus=null
+>   mFocusedApp=ActivityRecord{4e3dd70 u0 pl.grabiec.e60launcher/.HomeAlias t414}
+>       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+<       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+<   Display: mDisplayId=0 (organized)
+<   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+<   mCurrentFocus=Window{43b30e8 u0 pl.grabiec.e60launcher/pl.grabiec.e60launcher.HomeAlias}
+<   mFocusedApp=ActivityRecord{4e3dd70 u0 pl.grabiec.e60launcher/.HomeAlias t414}
+=== 16:06:20
+< [cache_key.display_info]: [-5089646705240908271]
+> [cache_key.display_info]: [-5089646705240908245]
+<   mCurrentFocus=Window{a09ccee u0 app.revanced.android.gms/org.microg.gms.auth.login.LoginActivity}
+<   mFocusedApp=ActivityRecord{b1dac3c u0 app.revanced.android.gms/org.microg.gms.auth.login.LoginActivity t415}
+>   mCurrentFocus=null
+>   mFocusedApp=ActivityRecord{3f9a106 u0 com.google.android.apps.maps/com.google.android.maps.MapsActivity t398}
+=== 16:06:22
+<   Display: mDisplayId=0 (organized)
+<   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+<   mCurrentFocus=null
+<   mFocusedApp=ActivityRecord{4e3dd70 u0 pl.grabiec.e60launcher/.HomeAlias t414}
+<       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+>       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+>   Display: mDisplayId=0 (organized)
+>   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+>   mCurrentFocus=Window{3caf9f2 u0 NotificationShade}
+>   mFocusedApp=ActivityRecord{4e3dd70 u0 pl.grabiec.e60launcher/.HomeAlias t414}
+=== 16:06:26
+<   mCurrentFocus=Window{3caf9f2 u0 NotificationShade}
+<   mFocusedApp=ActivityRecord{4e3dd70 u0 pl.grabiec.e60launcher/.HomeAlias t414}
+>   mCurrentFocus=null
+>   mFocusedApp=ActivityRecord{ed1226f u0 com.android.settings/.homepage.SettingsHomepageActivity t365}
+=== 16:06:27
+<   mCurrentFocus=null
+>   mCurrentFocus=Window{c1297dc u0 com.android.settings/com.android.settings.homepage.SettingsHomepageActivity}
+=== 16:06:33
+<   mCurrentFocus=Window{c1297dc u0 com.android.settings/com.android.settings.homepage.SettingsHomepageActivity}
+<   mFocusedApp=ActivityRecord{ed1226f u0 com.android.settings/.homepage.SettingsHomepageActivity t365}
+>   mCurrentFocus=Window{a2b760c u0 com.android.settings/com.android.settings.SubSettings}
+>   mFocusedApp=ActivityRecord{63006b0 u0 com.android.settings/.SubSettings t365}
+=== 16:06:34
+<   mCurrentFocus=Window{a2b760c u0 com.android.settings/com.android.settings.SubSettings}
+<   mFocusedApp=ActivityRecord{63006b0 u0 com.android.settings/.SubSettings t365}
+>   mCurrentFocus=null
+>   mFocusedApp=ActivityRecord{a88667d u0 com.google.android.gms/.autofill.ui.AutofillManagePasswordsActivity t416 f}}
+=== 16:06:35
+<   mCurrentFocus=null
+<   mFocusedApp=ActivityRecord{a88667d u0 com.google.android.gms/.autofill.ui.AutofillManagePasswordsActivity t416 f}}
+>   mCurrentFocus=Window{3a28030 u0 com.google.android.gms/com.google.android.gms.autofill.ui.AutofillDialogActivity}
+>   mFocusedApp=ActivityRecord{ed6c2fc u0 com.google.android.gms/.autofill.ui.AutofillDialogActivity t416}
+=== 16:06:38
+<   mCurrentFocus=Window{3a28030 u0 com.google.android.gms/com.google.android.gms.autofill.ui.AutofillDialogActivity}
+>   mCurrentFocus=Window{2e76f5c u0 com.google.android.gms/com.google.android.gms.autofill.ui.AutofillDialogActivity}
+=== 16:06:40
+< [cache_key.get_packages_for_uid]: [-5089646705240908247]
+> [cache_key.get_packages_for_uid]: [-5089646705240908244]
+< [cache_key.system_server.account_user_data]: [-5089646705240908304]
+> [cache_key.system_server.account_user_data]: [-5089646705240908233]
+<   mCurrentFocus=Window{2e76f5c u0 com.google.android.gms/com.google.android.gms.autofill.ui.AutofillDialogActivity}
+<   mFocusedApp=ActivityRecord{ed6c2fc u0 com.google.android.gms/.autofill.ui.AutofillDialogActivity t416}
+>   mCurrentFocus=Window{c42e5e7 u0 com.google.android.gms/com.google.android.gms.autofill.ui.settings.AutofillModernSettingsActivity}
+>   mFocusedApp=ActivityRecord{abf7d91 u0 com.google.android.gms/.autofill.ui.settings.AutofillModernSettingsActivity t416}
+=== 16:06:46
+< [cache_key.display_info]: [-5089646705240908245]
+> [cache_key.display_info]: [-5089646705240908227]
+<   overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir sw400dp w1280dp h400dp 160dpi nrml long land ?uimode ?night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 400) mAppBounds=Rect(0, 0 - 1280, 400) mMaxBounds=Rect(0, 0 - 1280, 400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} ?fontWeightAdjustment}
+>   overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir sw17dp w17dp h400dp 160dpi smll port ?uimode ?night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 17, 400) mAppBounds=Rect(0, 0 - 17, 400) mMaxBounds=Rect(0, 0 - 17, 400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} ?fontWeightAdjustment}
+<   mCurrentFocus=Window{c42e5e7 u0 com.google.android.gms/com.google.android.gms.autofill.ui.settings.AutofillModernSettingsActivity}
+<   mFocusedApp=ActivityRecord{abf7d91 u0 com.google.android.gms/.autofill.ui.settings.AutofillModernSettingsActivity t416}
+>   mCurrentFocus=Window{43b30e8 u0 pl.grabiec.e60launcher/pl.grabiec.e60launcher.HomeAlias}
+>   mFocusedApp=ActivityRecord{4e3dd70 u0 pl.grabiec.e60launcher/.HomeAlias t414}
+=== 16:06:48
+< [cache_key.display_info]: [-5089646705240908227]
+> [cache_key.display_info]: [-5089646705240908221]
+<   overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir sw17dp w17dp h400dp 160dpi smll port ?uimode ?night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 17, 400) mAppBounds=Rect(0, 0 - 17, 400) mMaxBounds=Rect(0, 0 - 17, 400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} ?fontWeightAdjustment}
+<   mCurrentFocus=null
+>   overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir sw400dp w864dp h400dp 160dpi nrml long land ?uimode ?night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 864, 400) mAppBounds=Rect(0, 0 - 864, 400) mMaxBounds=Rect(0, 0 - 864, 400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} ?fontWeightAdjustment}
+>   mCurrentFocus=Window{24d12e9 u0 com.google.android.apps.maps/com.google.android.maps.MapsActivity}
+=== 16:06:49
+< [cache_key.display_info]: [-5089646705240908221]
+> [cache_key.display_info]: [-5089646705240908219]
+<   mCurrentFocus=Window{24d12e9 u0 com.google.android.apps.maps/com.google.android.maps.MapsActivity}
+>   mCurrentFocus=null
+=== 16:06:51
+< [cache_key.display_info]: [-5089646705240908219]
+> [cache_key.display_info]: [-5089646705240908217]
+<   Display: mDisplayId=5 (organized)
+<   overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir sw400dp w864dp h400dp 160dpi nrml long land ?uimode ?night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 864, 400) mAppBounds=Rect(0, 0 - 864, 400) mMaxBounds=Rect(0, 0 - 864, 400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} ?fontWeightAdjustment}
+<   mCurrentFocus=null
+<   mFocusedApp=ActivityRecord{3f9a106 u0 com.google.android.apps.maps/com.google.android.maps.MapsActivity t398}
+<       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+<   mCurrentFocus=Window{43b30e8 u0 pl.grabiec.e60launcher/pl.grabiec.e60launcher.HomeAlias}
+>   mCurrentFocus=null
+>       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+>   Display: mDisplayId=5 (organized)
+>   overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir sw400dp w864dp h400dp 160dpi nrml long land ?uimode ?night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 864, 400) mAppBounds=Rect(0, 0 - 864, 400) mMaxBounds=Rect(0, 0 - 864, 400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} ?fontWeightAdjustment}
+>   mCurrentFocus=null
+>   mFocusedApp=ActivityRecord{23b0760 u0 app.revanced.android.apps.youtube.music/.revanced_rounded_2 t401}
+=== 16:06:53
+< [cache_key.display_info]: [-5089646705240908217]
+> [cache_key.display_info]: [-5089646705240908207]
+<   overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir sw400dp w864dp h400dp 160dpi nrml long land ?uimode ?night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 864, 400) mAppBounds=Rect(0, 0 - 864, 400) mMaxBounds=Rect(0, 0 - 864, 400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} ?fontWeightAdjustment}
+<   mCurrentFocus=null
+>   overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir sw400dp w1280dp h400dp 160dpi nrml long land ?uimode ?night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 400) mAppBounds=Rect(0, 0 - 1280, 400) mMaxBounds=Rect(0, 0 - 1280, 400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} ?fontWeightAdjustment}
+>   mCurrentFocus=Window{5d28be9 u0 app.revanced.android.apps.youtube.music/app.revanced.android.apps.youtube.music.revanced_rounded_2}
+=== 16:06:55
+<   mCurrentFocus=Window{5d28be9 u0 app.revanced.android.apps.youtube.music/app.revanced.android.apps.youtube.music.revanced_rounded_2}
+<   mFocusedApp=ActivityRecord{23b0760 u0 app.revanced.android.apps.youtube.music/.revanced_rounded_2 t401}
+>   mCurrentFocus=Window{a09ccee u0 app.revanced.android.gms/org.microg.gms.auth.login.LoginActivity}
+>   mFocusedApp=ActivityRecord{b1dac3c u0 app.revanced.android.gms/org.microg.gms.auth.login.LoginActivity t415}
+=== 16:06:59
+<   Display: mDisplayId=0 (organized)
+<   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+<   mCurrentFocus=null
+<   mFocusedApp=ActivityRecord{4e3dd70 u0 pl.grabiec.e60launcher/.HomeAlias t414}
+<       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+>       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+>   Display: mDisplayId=0 (organized)
+>   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+>   mCurrentFocus=Window{43b30e8 u0 pl.grabiec.e60launcher/pl.grabiec.e60launcher.HomeAlias}
+>   mFocusedApp=ActivityRecord{4e3dd70 u0 pl.grabiec.e60launcher/.HomeAlias t414}
+=== 16:07:00
+>   Display: mDisplayId=0 (organized)
+>   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+>   mCurrentFocus=null
+>   mFocusedApp=ActivityRecord{4e3dd70 u0 pl.grabiec.e60launcher/.HomeAlias t414}
+>       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+<       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+<   Display: mDisplayId=0 (organized)
+<   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+<   mCurrentFocus=Window{43b30e8 u0 pl.grabiec.e60launcher/pl.grabiec.e60launcher.HomeAlias}
+<   mFocusedApp=ActivityRecord{4e3dd70 u0 pl.grabiec.e60launcher/.HomeAlias t414}
+=== 16:07:02
+<   Display: mDisplayId=0 (organized)
+<   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+<   mCurrentFocus=null
+<   mFocusedApp=ActivityRecord{4e3dd70 u0 pl.grabiec.e60launcher/.HomeAlias t414}
+<       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+>       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+>   Display: mDisplayId=0 (organized)
+>   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+>   mCurrentFocus=Window{43b30e8 u0 pl.grabiec.e60launcher/pl.grabiec.e60launcher.HomeAlias}
+>   mFocusedApp=ActivityRecord{4e3dd70 u0 pl.grabiec.e60launcher/.HomeAlias t414}
+=== 16:07:03
+>   Display: mDisplayId=0 (organized)
+>   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+>   mCurrentFocus=null
+>   mFocusedApp=ActivityRecord{4e3dd70 u0 pl.grabiec.e60launcher/.HomeAlias t414}
+>       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+<       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+<   Display: mDisplayId=0 (organized)
+<   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+<   mCurrentFocus=Window{43b30e8 u0 pl.grabiec.e60launcher/pl.grabiec.e60launcher.HomeAlias}
+<   mFocusedApp=ActivityRecord{4e3dd70 u0 pl.grabiec.e60launcher/.HomeAlias t414}
+=== 16:07:05
+<   Display: mDisplayId=0 (organized)
+<   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+<   mCurrentFocus=null
+<   mFocusedApp=ActivityRecord{4e3dd70 u0 pl.grabiec.e60launcher/.HomeAlias t414}
+<       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+>       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+>   Display: mDisplayId=0 (organized)
+>   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+>   mCurrentFocus=Window{43b30e8 u0 pl.grabiec.e60launcher/pl.grabiec.e60launcher.HomeAlias}
+>   mFocusedApp=ActivityRecord{4e3dd70 u0 pl.grabiec.e60launcher/.HomeAlias t414}
+=== 16:07:06
+>   Display: mDisplayId=0 (organized)
+>   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+>   mCurrentFocus=null
+>   mFocusedApp=ActivityRecord{4e3dd70 u0 pl.grabiec.e60launcher/.HomeAlias t414}
+>       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+<       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+<   Display: mDisplayId=0 (organized)
+<   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+<   mCurrentFocus=Window{43b30e8 u0 pl.grabiec.e60launcher/pl.grabiec.e60launcher.HomeAlias}
+<   mFocusedApp=ActivityRecord{4e3dd70 u0 pl.grabiec.e60launcher/.HomeAlias t414}
+=== 16:07:08
+<   Display: mDisplayId=0 (organized)
+<   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+<   mCurrentFocus=null
+<   mFocusedApp=ActivityRecord{4e3dd70 u0 pl.grabiec.e60launcher/.HomeAlias t414}
+<       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+>       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+>   Display: mDisplayId=0 (organized)
+>   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+>   mCurrentFocus=Window{43b30e8 u0 pl.grabiec.e60launcher/pl.grabiec.e60launcher.HomeAlias}
+>   mFocusedApp=ActivityRecord{4e3dd70 u0 pl.grabiec.e60launcher/.HomeAlias t414}
+=== 16:07:09
+>   Display: mDisplayId=0 (organized)
+>   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+>   mCurrentFocus=null
+>   mFocusedApp=ActivityRecord{4e3dd70 u0 pl.grabiec.e60launcher/.HomeAlias t414}
+>       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+<       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+<   Display: mDisplayId=0 (organized)
+<   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+<   mCurrentFocus=Window{43b30e8 u0 pl.grabiec.e60launcher/pl.grabiec.e60launcher.HomeAlias}
+<   mFocusedApp=ActivityRecord{4e3dd70 u0 pl.grabiec.e60launcher/.HomeAlias t414}
+=== 16:07:12
+<   Display: mDisplayId=0 (organized)
+<   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+<   mCurrentFocus=null
+<   mFocusedApp=ActivityRecord{4e3dd70 u0 pl.grabiec.e60launcher/.HomeAlias t414}
+<       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+>       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+>   Display: mDisplayId=0 (organized)
+>   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+>   mCurrentFocus=Window{3caf9f2 u0 NotificationShade}
+>   mFocusedApp=ActivityRecord{4e3dd70 u0 pl.grabiec.e60launcher/.HomeAlias t414}
+=== 16:07:22
+<   mCurrentFocus=Window{3caf9f2 u0 NotificationShade}
+>   mCurrentFocus=Window{43b30e8 u0 pl.grabiec.e60launcher/pl.grabiec.e60launcher.HomeAlias}
+=== 16:07:25
+>   Display: mDisplayId=0 (organized)
+>   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+>   mCurrentFocus=null
+>   mFocusedApp=ActivityRecord{4e3dd70 u0 pl.grabiec.e60launcher/.HomeAlias t414}
+>       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+<       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+<   Display: mDisplayId=0 (organized)
+<   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+<   mCurrentFocus=Window{43b30e8 u0 pl.grabiec.e60launcher/pl.grabiec.e60launcher.HomeAlias}
+<   mFocusedApp=ActivityRecord{4e3dd70 u0 pl.grabiec.e60launcher/.HomeAlias t414}
+=== 16:07:26
+<   Display: mDisplayId=0 (organized)
+<   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+<   mCurrentFocus=null
+<   mFocusedApp=ActivityRecord{4e3dd70 u0 pl.grabiec.e60launcher/.HomeAlias t414}
+<       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+>       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+>   Display: mDisplayId=0 (organized)
+>   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+>   mCurrentFocus=Window{3caf9f2 u0 NotificationShade}
+>   mFocusedApp=ActivityRecord{4e3dd70 u0 pl.grabiec.e60launcher/.HomeAlias t414}
+=== 16:07:30
+<   mCurrentFocus=Window{3caf9f2 u0 NotificationShade}
+<   mFocusedApp=ActivityRecord{4e3dd70 u0 pl.grabiec.e60launcher/.HomeAlias t414}
+>   mCurrentFocus=Window{45eae24 u0 com.android.settings/com.android.settings.homepage.SettingsHomepageActivity}
+>   mFocusedApp=ActivityRecord{6360c65 u0 com.android.settings/.homepage.SettingsHomepageActivity t365}
+=== 16:07:32
+<   mCurrentFocus=Window{45eae24 u0 com.android.settings/com.android.settings.homepage.SettingsHomepageActivity}
+<   mFocusedApp=ActivityRecord{6360c65 u0 com.android.settings/.homepage.SettingsHomepageActivity t365}
+>   mCurrentFocus=Window{2900845 u0 com.android.launcher3/com.android.quickstep.RecentsActivity}
+>   mFocusedApp=ActivityRecord{f97d48d u0 com.android.launcher3/com.android.quickstep.RecentsActivity t417}
+=== 16:07:35
+< [cache_key.package_info]: [-5089646705240908256]
+> [cache_key.package_info]: [-5089646705240908206]
+< [sys.data.bt.state]: [1]
+< [sys.data.bt_status]: [1]
+> [sys.data.bt.state]: [2]
+> [sys.data.bt_status]: [2]
+=== 16:07:36
+< [cache_key.display_info]: [-5089646705240908207]
+> [cache_key.display_info]: [-5089646705240908203]
+< [cache_key.package_info]: [-5089646705240908206]
+> [cache_key.package_info]: [-5089646705240908202]
+<   mCurrentFocus=Window{a09ccee u0 app.revanced.android.gms/org.microg.gms.auth.login.LoginActivity}
+<   mFocusedApp=ActivityRecord{b1dac3c u0 app.revanced.android.gms/org.microg.gms.auth.login.LoginActivity t415}
+>   mCurrentFocus=Window{24d12e9 u0 com.google.android.apps.maps/com.google.android.maps.MapsActivity}
+>   mFocusedApp=null
+=== 16:07:38
+< [cache_key.display_info]: [-5089646705240908203]
+> [cache_key.display_info]: [-5089646705240908199]
+< [cache_key.package_info]: [-5089646705240908202]
+> [cache_key.package_info]: [-5089646705240908198]
+<   mCurrentFocus=Window{24d12e9 u0 com.google.android.apps.maps/com.google.android.maps.MapsActivity}
+>   mCurrentFocus=null
+=== 16:07:40
+< [cache_key.package_info]: [-5089646705240908198]
+> [cache_key.package_info]: [-5089646705240908196]
+<   mCurrentFocus=null
+>   mCurrentFocus=Window{5998ce8 u0 app.revanced.manager.flutter/app.revanced.manager.MainActivity}
+=== 16:07:41
+< [cache_key.display_info]: [-5089646705240908199]
+> [cache_key.display_info]: [-5089646705240908193]
+< [cache_key.package_info]: [-5089646705240908196]
+< [cache_key.system_server.account_user_data]: [-5089646705240908233]
+> [cache_key.package_info]: [-5089646705240908191]
+> [cache_key.system_server.account_user_data]: [-5089646705240908189]
+<   mCurrentFocus=Window{5998ce8 u0 app.revanced.manager.flutter/app.revanced.manager.MainActivity}
+>   mCurrentFocus=null
+=== 16:07:44
+< [cache_key.get_packages_for_uid]: [-5089646705240908244]
+> [cache_key.get_packages_for_uid]: [-5089646705240908188]
+=== 16:07:45
+< [cache_key.is_compat_change_enabled]: [-5089646705240908257]
+> [cache_key.is_compat_change_enabled]: [-5089646705240908187]
+< [cache_key.package_info]: [-5089646705240908191]
+> [cache_key.package_info]: [-5089646705240908186]
+< [init.svc.mdnsd]: [running]
+> [init.svc.mdnsd]: [stopped]
+< [init.svc_debug_pid.mdnsd]: [1358]
+> [init.svc_debug_pid.mdnsd]: []
+=== 16:07:47
+<   mCurrentFocus=Window{2900845 u0 com.android.launcher3/com.android.quickstep.RecentsActivity}
+<   mFocusedApp=ActivityRecord{f97d48d u0 com.android.launcher3/com.android.quickstep.RecentsActivity t417}
+>   mCurrentFocus=null
+>   mFocusedApp=ActivityRecord{631e963 u0 com.google.android.apps.maps/com.google.android.maps.MapsActivity t398}
+=== 16:07:49
+< [cache_key.display_info]: [-5089646705240908193]
+> [cache_key.display_info]: [-5089646705240908183]
+< [cache_key.system_server.account_user_data]: [-5089646705240908189]
+> [cache_key.system_server.account_user_data]: [-5089646705240908178]
+<   mCurrentFocus=null
+>   mCurrentFocus=Window{306fe8d u0 com.google.android.apps.maps/com.google.android.maps.MapsActivity}
+=== 16:07:50
+< [sys.data.bt.state]: [2]
+< [sys.data.bt_status]: [2]
+> [sys.data.bt.state]: [1]
+> [sys.data.bt_status]: [1]
+=== 16:07:52
+< [cache_key.system_server.account_user_data]: [-5089646705240908178]
+> [cache_key.system_server.account_user_data]: [-5089646705240908175]
+=== 16:07:55
+< [cache_key.get_packages_for_uid]: [-5089646705240908188]
+> [cache_key.get_packages_for_uid]: [-5089646705240908174]
+=== 16:07:57
+< [cache_key.display_info]: [-5089646705240908183]
+> [cache_key.display_info]: [-5089646705240908172]
+< [cache_key.package_info]: [-5089646705240908186]
+< [cache_key.system_server.account_user_data]: [-5089646705240908175]
+> [cache_key.package_info]: [-5089646705240908170]
+> [cache_key.system_server.account_user_data]: [-5089646705240908171]
+<   mCurrentFocus=Window{306fe8d u0 com.google.android.apps.maps/com.google.android.maps.MapsActivity}
+<   mFocusedApp=ActivityRecord{631e963 u0 com.google.android.apps.maps/com.google.android.maps.MapsActivity t398}
+>   mCurrentFocus=null
+>   mFocusedApp=ActivityRecord{af69ed1 u0 pl.grabiec.e60launcher/.HomeAlias t418}
+=== 16:07:59
+< [cache_key.display_info]: [-5089646705240908172]
+> [cache_key.display_info]: [-5089646705240908162]
+< [cache_key.system_server.account_user_data]: [-5089646705240908171]
+> [cache_key.system_server.account_user_data]: [-5089646705240908164]
+<   Display: mDisplayId=5 (organized)
+<   overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir sw400dp w1280dp h400dp 160dpi nrml long land ?uimode ?night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 400) mAppBounds=Rect(0, 0 - 1280, 400) mMaxBounds=Rect(0, 0 - 1280, 400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} ?fontWeightAdjustment}
+<   mCurrentFocus=null
+<   mFocusedApp=null
+<       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+>       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+>   Display: mDisplayId=5 (organized)
+>   overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir sw400dp w864dp h400dp 160dpi nrml long land ?uimode ?night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 864, 400) mAppBounds=Rect(0, 0 - 864, 400) mMaxBounds=Rect(0, 0 - 864, 400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} ?fontWeightAdjustment}
+>   mCurrentFocus=null
+>   mFocusedApp=ActivityRecord{327243b u0 app.revanced.android.apps.youtube.music/.revanced_rounded_2 t419}
+=== 16:08:01
+< [cache_key.display_info]: [-5089646705240908162]
+> [cache_key.display_info]: [-5089646705240908158]
+< [cache_key.package_info]: [-5089646705240908170]
+> [cache_key.package_info]: [-5089646705240908157]
+>   Display: mDisplayId=5 (organized)
+>   overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir sw400dp w864dp h400dp 160dpi nrml long land ?uimode ?night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 864, 400) mAppBounds=Rect(0, 0 - 864, 400) mMaxBounds=Rect(0, 0 - 864, 400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} ?fontWeightAdjustment}
+>   mCurrentFocus=Window{306fe8d u0 com.google.android.apps.maps/com.google.android.maps.MapsActivity}
+>   mFocusedApp=ActivityRecord{631e963 u0 com.google.android.apps.maps/com.google.android.maps.MapsActivity t398}
+>       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+<   mCurrentFocus=null
+>   mCurrentFocus=Window{e3a4332 u0 pl.grabiec.e60launcher/pl.grabiec.e60launcher.HomeAlias}
+<       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+<   Display: mDisplayId=5 (organized)
+<   overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir sw400dp w864dp h400dp 160dpi nrml long land ?uimode ?night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 864, 400) mAppBounds=Rect(0, 0 - 864, 400) mMaxBounds=Rect(0, 0 - 864, 400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} ?fontWeightAdjustment}
+<   mCurrentFocus=null
+<   mFocusedApp=ActivityRecord{327243b u0 app.revanced.android.apps.youtube.music/.revanced_rounded_2 t419}
+=== 16:08:02
+< [cache_key.display_info]: [-5089646705240908158]
+> [cache_key.display_info]: [-5089646705240908155]
+=== 16:08:04
+< [cache_key.display_info]: [-5089646705240908155]
+< [cache_key.get_packages_for_uid]: [-5089646705240908174]
+> [cache_key.display_info]: [-5089646705240908151]
+> [cache_key.get_packages_for_uid]: [-5089646705240908150]
+<   mCurrentFocus=Window{306fe8d u0 com.google.android.apps.maps/com.google.android.maps.MapsActivity}
+>   mCurrentFocus=null
+=== 16:08:05
+< [cache_key.is_power_save_mode]: [-5089646705240909037]
+> [cache_key.is_power_save_mode]: [-5089646705240908149]
+=== 16:08:07
+< [cache_key.is_compat_change_enabled]: [-5089646705240908187]
+> [cache_key.is_compat_change_enabled]: [-5089646705240908148]
+< [cache_key.package_info]: [-5089646705240908157]
+> [cache_key.package_info]: [-5089646705240908147]
+=== 16:08:08
+< [cache_key.display_info]: [-5089646705240908151]
+> [cache_key.display_info]: [-5089646705240908143]
+< [init.svc.mdnsd]: [stopped]
+> [init.svc.mdnsd]: [running]
+< [init.svc_debug_pid.mdnsd]: []
+> [init.svc_debug_pid.mdnsd]: [26524]
+<   Display: mDisplayId=5 (organized)
+<   overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir sw400dp w864dp h400dp 160dpi nrml long land ?uimode ?night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 864, 400) mAppBounds=Rect(0, 0 - 864, 400) mMaxBounds=Rect(0, 0 - 864, 400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} ?fontWeightAdjustment}
+<   mCurrentFocus=null
+<   mFocusedApp=ActivityRecord{631e963 u0 com.google.android.apps.maps/com.google.android.maps.MapsActivity t398}
+<       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+<   mCurrentFocus=Window{e3a4332 u0 pl.grabiec.e60launcher/pl.grabiec.e60launcher.HomeAlias}
+>   mCurrentFocus=null
+>       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+>   Display: mDisplayId=5 (organized)
+>   overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir sw63dp w63dp h400dp 160dpi smll port ?uimode ?night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 63, 400) mAppBounds=Rect(0, 0 - 63, 400) mMaxBounds=Rect(0, 0 - 63, 400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} ?fontWeightAdjustment}
+>   mCurrentFocus=null
+>   mFocusedApp=ActivityRecord{327243b u0 app.revanced.android.apps.youtube.music/.revanced_rounded_2 t419}
+=== 16:08:10
+< [cache_key.display_info]: [-5089646705240908143]
+> [cache_key.display_info]: [-5089646705240908139]
+< [media.audio_callpid]: [21226]
+< [media.callpid]: [21226]
+> [media.audio_callpid]: [25839]
+> [media.callpid]: [25839]
+<   overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir sw63dp w63dp h400dp 160dpi smll port ?uimode ?night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 63, 400) mAppBounds=Rect(0, 0 - 63, 400) mMaxBounds=Rect(0, 0 - 63, 400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} ?fontWeightAdjustment}
+<   mCurrentFocus=null
+>   overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir sw400dp w1280dp h400dp 160dpi nrml long land ?uimode ?night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 400) mAppBounds=Rect(0, 0 - 1280, 400) mMaxBounds=Rect(0, 0 - 1280, 400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} ?fontWeightAdjustment}
+>   mCurrentFocus=Window{c87bdce u0 app.revanced.android.apps.youtube.music/app.revanced.android.apps.youtube.music.revanced_rounded_2}
+=== 16:08:11
+<   mCurrentFocus=Window{c87bdce u0 app.revanced.android.apps.youtube.music/app.revanced.android.apps.youtube.music.revanced_rounded_2}
+>   mCurrentFocus=Window{def22e1 u0 app.revanced.android.apps.youtube.music/app.revanced.android.apps.youtube.music.revanced_rounded_2}
+=== 16:08:13
+<   mCurrentFocus=Window{def22e1 u0 app.revanced.android.apps.youtube.music/app.revanced.android.apps.youtube.music.revanced_rounded_2}
+<   mFocusedApp=ActivityRecord{327243b u0 app.revanced.android.apps.youtube.music/.revanced_rounded_2 t419}
+>   mCurrentFocus=null
+>   mFocusedApp=ActivityRecord{b33dcfd u0 app.revanced.android.gms/org.microg.gms.auth.login.LoginActivity t420}
+=== 16:08:14
+<   mCurrentFocus=null
+>   mCurrentFocus=Window{2073fba u0 app.revanced.android.gms/org.microg.gms.auth.login.LoginActivity}
+=== 16:08:24
+<   Display: mDisplayId=0 (organized)
+<   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+<   mCurrentFocus=null
+<   mFocusedApp=ActivityRecord{af69ed1 u0 pl.grabiec.e60launcher/.HomeAlias t418}
+<       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+>       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+>   Display: mDisplayId=0 (organized)
+>   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+>   mCurrentFocus=Window{e3a4332 u0 pl.grabiec.e60launcher/pl.grabiec.e60launcher.HomeAlias}
+>   mFocusedApp=ActivityRecord{af69ed1 u0 pl.grabiec.e60launcher/.HomeAlias t418}
+=== 16:08:25
+>   Display: mDisplayId=0 (organized)
+>   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+>   mCurrentFocus=null
+>   mFocusedApp=ActivityRecord{af69ed1 u0 pl.grabiec.e60launcher/.HomeAlias t418}
+>       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+<       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+<   Display: mDisplayId=0 (organized)
+<   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+<   mCurrentFocus=Window{e3a4332 u0 pl.grabiec.e60launcher/pl.grabiec.e60launcher.HomeAlias}
+<   mFocusedApp=ActivityRecord{af69ed1 u0 pl.grabiec.e60launcher/.HomeAlias t418}
+=== 16:09:20
+< [sys.data.bt.state]: [1]
+< [sys.data.bt_status]: [1]
+> [sys.data.bt.state]: [2]
+> [sys.data.bt_status]: [2]
+=== 16:09:35
+< [sys.data.bt.state]: [2]
+< [sys.data.bt_status]: [2]
+> [sys.data.bt.state]: [1]
+> [sys.data.bt_status]: [1]
+=== 16:10:00
+<   Display: mDisplayId=0 (organized)
+<   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+<   mCurrentFocus=null
+<   mFocusedApp=ActivityRecord{af69ed1 u0 pl.grabiec.e60launcher/.HomeAlias t418}
+<       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+>       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+>   Display: mDisplayId=0 (organized)
+>   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+>   mCurrentFocus=Window{e3a4332 u0 pl.grabiec.e60launcher/pl.grabiec.e60launcher.HomeAlias}
+>   mFocusedApp=ActivityRecord{af69ed1 u0 pl.grabiec.e60launcher/.HomeAlias t418}
+=== 16:10:01
+>   Display: mDisplayId=0 (organized)
+>   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+>   mCurrentFocus=null
+>   mFocusedApp=ActivityRecord{af69ed1 u0 pl.grabiec.e60launcher/.HomeAlias t418}
+>       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+<       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+<   Display: mDisplayId=0 (organized)
+<   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+<   mCurrentFocus=Window{e3a4332 u0 pl.grabiec.e60launcher/pl.grabiec.e60launcher.HomeAlias}
+<   mFocusedApp=ActivityRecord{af69ed1 u0 pl.grabiec.e60launcher/.HomeAlias t418}
+=== 16:10:05
+<   mCurrentFocus=Window{2073fba u0 app.revanced.android.gms/org.microg.gms.auth.login.LoginActivity}
+<   mFocusedApp=ActivityRecord{b33dcfd u0 app.revanced.android.gms/org.microg.gms.auth.login.LoginActivity t420}
+>   mCurrentFocus=null
+>   mFocusedApp=ActivityRecord{631e963 u0 com.google.android.apps.maps/com.google.android.maps.MapsActivity t398}
+=== 16:10:07
+< [cache_key.display_info]: [-5089646705240908139]
+> [cache_key.display_info]: [-5089646705240908137]
+<   Display: mDisplayId=0 (organized)
+<   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+<   mCurrentFocus=null
+<   mFocusedApp=ActivityRecord{af69ed1 u0 pl.grabiec.e60launcher/.HomeAlias t418}
+<       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+>       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+>   Display: mDisplayId=0 (organized)
+>   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+>   mCurrentFocus=Window{e3a4332 u0 pl.grabiec.e60launcher/pl.grabiec.e60launcher.HomeAlias}
+>   mFocusedApp=ActivityRecord{af69ed1 u0 pl.grabiec.e60launcher/.HomeAlias t418}
+=== 16:10:16
+<   Display: mDisplayId=5 (organized)
+<   overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir sw400dp w1280dp h400dp 160dpi nrml long land ?uimode ?night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 400) mAppBounds=Rect(0, 0 - 1280, 400) mMaxBounds=Rect(0, 0 - 1280, 400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} ?fontWeightAdjustment}
+<   mCurrentFocus=null
+<   mFocusedApp=ActivityRecord{631e963 u0 com.google.android.apps.maps/com.google.android.maps.MapsActivity t398}
+<       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+<   mCurrentFocus=Window{e3a4332 u0 pl.grabiec.e60launcher/pl.grabiec.e60launcher.HomeAlias}
+>   mCurrentFocus=null
+>       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+>   Display: mDisplayId=5 (organized)
+>   overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir sw400dp w1280dp h400dp 160dpi nrml long land ?uimode ?night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 400) mAppBounds=Rect(0, 0 - 1280, 400) mMaxBounds=Rect(0, 0 - 1280, 400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} ?fontWeightAdjustment}
+>   mCurrentFocus=null
+>   mFocusedApp=ActivityRecord{110eae3 u0 app.revanced.manager.flutter/app.revanced.manager.MainActivity t421}
+=== 16:10:17
+< [cache_key.display_info]: [-5089646705240908137]
+> [cache_key.display_info]: [-5089646705240908125]
+< [cache_key.package_info]: [-5089646705240908147]
+> [cache_key.package_info]: [-5089646705240908129]
+=== 16:10:19
+<   mCurrentFocus=null
+>   mCurrentFocus=Window{9baa643 u0 app.revanced.manager.flutter/app.revanced.manager.MainActivity}
+=== 16:10:23
+< [cache_key.display_info]: [-5089646705240908125]
+> [cache_key.display_info]: [-5089646705240908123]
+<   mCurrentFocus=Window{9baa643 u0 app.revanced.manager.flutter/app.revanced.manager.MainActivity}
+<   mFocusedApp=ActivityRecord{110eae3 u0 app.revanced.manager.flutter/app.revanced.manager.MainActivity t421}
+>   mCurrentFocus=null
+>   mFocusedApp=ActivityRecord{631e963 u0 com.google.android.apps.maps/com.google.android.maps.MapsActivity t398}
+=== 16:10:26
+< [cache_key.is_compat_change_enabled]: [-5089646705240908148]
+> [cache_key.is_compat_change_enabled]: [-5089646705240908122]
+< [cache_key.package_info]: [-5089646705240908129]
+> [cache_key.package_info]: [-5089646705240908121]
+=== 16:10:41
+<   Display: mDisplayId=0 (organized)
+<   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+<   mCurrentFocus=null
+<   mFocusedApp=ActivityRecord{af69ed1 u0 pl.grabiec.e60launcher/.HomeAlias t418}
+<       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+>       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+>   Display: mDisplayId=0 (organized)
+>   overrideConfig={1.0 ?mcc0mnc [pl_PL] ldltr sw480dp w1280dp h420dp 160dpi nrml long land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 480) mAppBounds=Rect(0, 0 - 1280, 480) mMaxBounds=Rect(0, 0 - 1280, 480) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.126 fontWeightAdjustment=0}
+>   mCurrentFocus=Window{e3a4332 u0 pl.grabiec.e60launcher/pl.grabiec.e60launcher.HomeAlias}
+>   mFocusedApp=ActivityRecord{af69ed1 u0 pl.grabiec.e60launcher/.HomeAlias t418}
+=== 16:11:06
+< [sys.data.bt.state]: [1]
+< [sys.data.bt_status]: [1]
+> [sys.data.bt.state]: [2]
+> [sys.data.bt_status]: [2]

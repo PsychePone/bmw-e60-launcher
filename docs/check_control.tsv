@@ -1,0 +1,405 @@
+# Katalog Check Control: CC-ID | modul | priorytet (r = czerwony, y = zolty) | tekst PL | oryginal EN
+# Zrodlo: lista "BMW CCID Code List" z e90post.com/forums/showthread.php?t=658265 (wklejona przez Piotra 17.11.2026).
+# Lista jest wspolna dla BMW 2003-2016, NIE zweryfikowana na E60. Priorytety nadane przez nas (tekst listy ich nie ma).
+# Po zmianie: python launcher/tools/build_cc_catalog.py  (generuje launcher/app/src/main/assets/check_control.json)
+# Ten sam CC-ID kilka razy w zrodle: zostaje pierwszy wpis, reszta w polu "alt" (patrz docs/06).
+158|ACC|y|Aktywny tempomat wyłączony – błąd czujnika|Active Cruise Control Disabled, Sensor Error
+238|ACC|y|Aktywny tempomat wyłączony – zjazd ze wzniesienia|Active Cruise Control Disabled, Hill Descent
+441|ACC|y|Tempomat wyłączony|Cruise Control Deactivated
+442|ACC|r|Auto może się stoczyć|Vehicle may Roll Away
+443|ACC|r|Auto się stacza|Vehicle Rolling Away
+483|ACC|y|Aktywny tempomat chwilowo niedostępny|Active Cruise Control Temporarily Disabled
+76|ACSM|r|Moduł bezpieczeństwa – usterka|Crash Safety Module
+434|ACSM|y|Wymagana kalibracja fotela|Seat Calibration Required
+70|AFS|y|Servotronic – usterka|Servotronic Failed
+273|AFS|r|Usterka aktywnego układu kierowniczego|Active Steering Fault
+321|AFS|y|Aktywny układ kierowniczy wyłączony|Active Steering Deactivated
+4|AHM|y|Przyczepa: światło pozycyjne lewe|Trailer Parking Light Left
+5|AHM|y|Przyczepa: światło pozycyjne prawe|Trailer Parking Light Right
+6|AHM|y|Przyczepa: kierunkowskaz lewy|Trailer Indicator Left
+7|AHM|y|Przyczepa: kierunkowskaz prawy|Trailer Indicator Right
+8|AHM|y|Przyczepa: światła stopu|Trailer Brake Lights
+9|AHM|y|Przyczepa: światło przeciwmgielne|Trailer Fog Light
+75|AHM|y|Przyczepa: usterka instalacji|Trailer Electrics Failed
+90|AHM|y|Przyczepa: światło cofania|Trailer Reverse Light
+403|AHM|y|Przyczepa: światło tylne / tablicy|Trailer Rear Light/Numberplate Light
+404|AHM|y|Przyczepa: kierunkowskaz / stop lewy|Trailer Left Indicator/Brake Light
+405|AHM|y|Przyczepa: kierunkowskaz / stop prawy|Trailer Right Indicator/Brake Light
+406|AHM|r|Przyczepa: usterka hamulca elektrycznego|Trailer Electric Brake Failed
+423|AHM|r|Hak: zamek niezablokowany|Trailer Coupling Lock
+449|AHM|y|Hak: usterka instalacji|Trailer Coupling Electrics Failed
+10|ARS|y|Stabilizacja przechyłów – usterka|ARS Roll Malfunction
+11|ARS|r|Usterka układu kierowniczego|Steering Malfunction
+12|ARS|y|Dynamic Drive – usterka|Dynamic Drive Failed
+204|ARS|y|Dynamic Drive wyłączony|Dynamic Drive Disabled
+14|CAS|r|Otwarte drzwi przednie prawe|Door Open F/R
+15|CAS|r|Otwarte drzwi przednie lewe|Door Open F/L
+16|CAS|r|Otwarte drzwi tylne lewe|Door Open R/L
+17|CAS|r|Otwarte drzwi tylne prawe|Door Open R/R
+18|CAS|r|Otwarta maska|Bonnet open
+19|CAS|y|Otwarty bagażnik|Boot open
+21|CAS|y|Problem z zapłonem – wciśnij hamulec, aby uruchomić|Ignition Problem, Depress Brake to Start
+22|CAS|y|Problem z rozrusznikiem – silnika nie da się ponownie uruchomić|Starter Problem, Engine cannot Restart
+38|CAS|y|Niewłaściwy kluczyk|Wrong Remote Key
+40|CAS|y|Wciśnij hamulec, aby uruchomić|Press Brake to Start
+65|CAS|y|Wymień baterię kluczyka|Change Key, Key Battery Low
+66|CAS|y|Usterka pilota / kluczyka|Remote Control/Key Fault
+67|CAS|y|Rozładowana bateria pilota|Remote Control/Key Battery Discharged
+68|CAS|y|Słaba bateria pilota ogrzewania postojowego|Remote Key Stationary Function Battery Low
+186|CAS|r|Usterka blokady kierownicy – silnika nie da się ponownie uruchomić|ELV Steering Lock Fault. Engine cannot be restarted
+187|CAS|y|Blokada kierownicy aktywna – porusz kierownicą|ELV Steering Lock Active. Move Steering Wheel to Restart
+205|CAS|y|Brak kluczyka w aucie|Remote Key not Present
+206|CAS|y|Silnik uruchomi się przy następnym naciśnięciu|Engine Start on next Press
+208|CAS|y|Comfort Access wyłączony|Comfort Access Deactivated
+209|CAS|y|Kluczyk w aucie – zamknięcie niemożliwe|Remote Key in Vehicle, Locking not possible
+217|CAS|y|Brak pilota|No Remote Control
+303|CAS|y|Wciśnij sprzęgło, aby uruchomić|Depress Clutch to Start
+335|CAS|y|Zapłon włączony|Ignition Switched On
+347|CAS|y|Pozycje R/N/D niedostępne|Position R/N/D Not Possible
+348|CAS|r|Włącz P przed opuszczeniem auta|Engage Park Before Leaving Vehicle
+349|CAS|y|Włącz P przed wyłączeniem zapłonu|Engage Park Before Switching Ignition Off
+413|CAS|y|Kolumna kierownicy odblokowana|Steering Column Unlocked
+267|CTM|y|Dach: napęd tylnej szyby|Rear Window Drive
+268|CTM|y|Dach: pozycja przegrody bagażnika|Luggage Compartment Position
+270|CTM|r|Dach niezablokowany|Convertible Top Not Locked
+271|CTM|y|Dach: za duża prędkość|Convertible Top, Vehicle Speed
+272|CTM|y|Usterka dachu|Convertible Top Failure
+401|CTM|y|Usterka mechanizmu dachu|Roof Mechanism Failure
+416|CTM|y|Dach: przegroda bagażnika|Luggage Compartment Partition
+432|CTM|y|Dach: przeciążenie napędu|Roof Drive Overload
+445|CTM|y|Dach: auto nie stoi poziomo|Vehicle Not Level
+516|CTM|y|Ruch dachu przerwany|Roof Operation Cancelled
+518|CTM|r|Dach niezablokowany|Convertible Top Not Locked
+519|CTM|y|Ruch dachu niemożliwy|Roof Operation Not Possible
+558|CTM|y|Dach: błąd wykrywania pozycji|Roof Position Detection
+559|CTM|y|Dach: przegrzany napęd|Roof Drive Overheated
+560|CTM|y|Ruch dachu niemożliwy|Roof Operation Not Possible
+561|CTM|y|Dach: tryb awaryjny|Roof Emergency Operation
+562|CTM|r|Dach odblokowany|Roof Unlocked
+538|DKG|y|Usterka skrzyni biegów|Gearbox Malfunction
+539|DKG|y|Usterka skrzyni biegów (5–7)|Gearbox Malfunction 5-7
+540|DKG|y|Usterka skrzyni biegów (P)|Gearbox Malfunction P
+541|DKG|r|Usterka skrzyni – zwolnij blokadę parkingową ręcznie|Gearbox Malfunction Manually Release Parking Lock
+25|DME/DDE|y|Podgrzewanie, proszę czekać|Preheating, Please Wait
+26|DME/DDE|y|Usterka tempomatu|Cruise Control Defective
+27|DME/DDE|y|Niski poziom oleju|Engine Oil Level Low
+28|DME/DDE|r|Poziom oleju poniżej minimum|Engine Oil Level Below Minimum
+29|DME/DDE|y|Usterka silnika – zmniejszona moc|Engine Problem, Power Reduced
+30|DME/DDE|r|Usterka silnika – zatrzymaj silnik|Engine Problem, Stop Engine
+31|DME/DDE|y|Usterka silnika – zwiększona emisja spalin|Engine Problem, Increased Emissions
+32|DME/DDE|y|Otwarty korek wlewu paliwa|Fuel Cap Open
+33|DME/DDE|y|Usterka silnika – zmniejsz obciążenie|Engine Problem, Reduce Engine Load
+39|DME/DDE|r|Przegrzany silnik – zatrzymaj silnik|Engine Overheat, Stop Engine
+49|DME/DDE|y|Usterka filtra cząstek stałych|Particulate Filter Malfunction
+148|DME/DDE|y|Usterka sterowania światłami stopu|Brake Light Control Failed
+182|DME/DDE|y|Usterka czujnika poziomu oleju|Oil Level Sensor Malfunction
+212|DME/DDE|r|Ciśnienie oleju – zatrzymaj silnik|Engine Oil Pressure, Stop Engine
+213|DME/DDE|r|Akumulator nie jest ładowany|Battery Not Charged
+220|DME/DDE|y|Szybkie rozładowanie akumulatora|Battery Discharge Rate High
+229|DME/DDE|y|Niski poziom naładowania akumulatora|Battery Charge Low
+247|DME/DDE|y|Usterka monitorowania akumulatora|Battery Monitoring Failed
+257|DME/DDE|y|Wysoka temperatura silnika – jedź spokojnie|Engine Temperature Too High, Drive Moderately
+304|DME/DDE|y|Sprawdź stan akumulatora|Check Battery Condition
+305|DME/DDE|y|Sprawdź klemy akumulatora|Check Battery Terminals
+306|DME/DDE|y|Niski poziom naładowania akumulatora|Battery Charge Low
+367|DME/DDE|r|Za wysoka temperatura silnika|Engine Temperature Too High
+400|DME/DDE|y|Za wysoki poziom oleju|Engine Oil Level High
+427|DME/DDE|r|Niskie ciśnienie oleju|Engine Oil Pressure Low
+448|DME/DDE|y|Filtr paliwa|Fuel Filter
+450|DME/DDE|y|Automatyczny start wyłączony|Automatic Start Deactivated
+492|DME/DDE|y|Niski poziom AdBlue|AdBlue Reserve Low
+493|DME/DDE|r|Krytyczny poziom AdBlue|AdBlue Reserve Critical
+493|DME/DDE|r|Brak AdBlue|AdBlue Reserve Empty
+506|DME/DDE|y|Niewłaściwy płyn AdBlue|AdBlue Fluid Incorrect
+584|DME/DDE|y|Tryb transportowy aktywny|Transport Mode Active
+24|DSC|y|Usterka asystenta hamowania (DBC)|DBC Dynamic Brake Control Brake Assist Failed
+35|DSC|y|Usterka DSC|DSC Failed
+36|DSC|y|DSC/DTC wyłączone|DSC/DTC Deactivated
+42|DSC|y|Usterka DSC / regulacji wysokości|DSC Control System/Ride Height adjustment
+50|DSC|y|Usterka wskaźnika przebicia opony|Runflat Indicator Failed
+63|DSC|r|Uszkodzenie opony|Tyre Failure
+71|DSC|y|Zużyte klocki hamulcowe|Brake Pads Worn
+74|DSC|r|Niski poziom płynu hamulcowego|Brake Fluid Low
+184|DSC|y|DTC aktywne|Dynamic Traction Control Active
+215|DSC|y|DSC|Dynamic Stability Control
+236|DSC|r|Usterka hamulców i układów stabilizacji|Brake and Stability Systems Failure
+237|DSC|y|Usterka układów stabilizacji|Stability Systems Failure
+328|DSC|y|Czujnik zużycia klocków hamulcowych|Brake Pad Wear Sensor
+330|DSC|y|Asystent zjazdu (HDC) niedostępny|Hill Decent Control not Available
+331|DSC|y|Asystent zjazdu (HDC) aktywny|Hill Decent Control Active
+332|DSC|y|Asystent zjazdu (HDC) wyłączony|Hill Decent Control Deactivated
+333|DSC|y|Asystent zjazdu (HDC) niemożliwy|Hill Decent Control not Possible
+334|DSC|y|Wskaźnik przebicia opon wymaga inicjalizacji|Run Flat System Requires Standardisation
+336|DSC|y|DSC|Dynamic Stability Control
+352|DSC|y|Hamulce zbyt gorące|Brakes Too Hot
+353|DSC|r|Hamulce przegrzane|Brakes Overheated
+354|DSC|y|Asystent ruszania nieaktywny|Start Assist Inactive
+364|DSC|y|Inicjalizacja wskaźnika ciśnienia opon|RPA Initialisation
+382|DSC|y|DSC ograniczone – czujnik ciśnienia hamulca|DSC Restricted, Brake Pressure Sensor
+384|DSC|r|Wykryto przebicie opony|DSC Puncture Detected
+431|DSC|y|Za duże obciążenie hamulców|Brake Loading Too High
+608|DSC|r|Spadek ciśnienia w oponie przedniej lewej|Tyre Pressure Loss, Front Left
+609|DSC|r|Spadek ciśnienia w oponie przedniej prawej|Tyre Pressure Loss, Front Right
+608|DSC|r|Spadek ciśnienia w oponie tylnej prawej|Tyre Pressure Loss, Rear Right
+608|DSC|r|Spadek ciśnienia w oponie tylnej lewej|Tyre Pressure Loss, Rear Left
+42|DSC/CBC|y|Usterka układów hamowania i jazdy|Brake and Driving Control Failure
+50|DSC/RPA|y|Usterka monitorowania opon|Tyre Monitoring Failure
+63|DSC/RPA|r|Przebicie opony|Tyre Puncture
+350|DXC|y|Usterka napędu 4x4|4X4 System Failure
+351|DXC|y|Usterka 4x4 i DSC|4X4 and DSC Failure
+369|DXC|r|Usterka 4x4, DSC i ABS|4X4, DSC and ABS Failure
+370|DXC|r|Usterka 4x4, DSC, ABS i EBV|4X4, DSC, ABS and EBV Failure
+43|EDC-K|y|Usterka amortyzatorów (EDC)|Dynamic Damper Control Failed
+180|EDC-K|y|Błąd amortyzatorów (EDC)|Dynamic Damper Control Fault
+103|EGS/SSG|y|Skrzynia biegów przegrzana – jedź ostrożnie|Gearbox Overheating- Drive with Care
+104|EGS/SSG|y|Skrzynia biegów przegrzana – zmniejszona moc|Gearbox Overheating- Reduced Output
+105|EGS/SSG|r|Skrzynia biegów przegrzana – zatrzymaj auto|Gearbox Overheated - Stop Vehicle
+168|EGS/SMG|y|Usterka skrzyni biegów|Transmission Malfunction
+169|EGS/SMG|y|Skrzynia biegów w pozycji N|Transmission Position N
+170|EGS/SMG|y|Usterka skrzyni biegów – reset|Transmission Malfunction Reset
+171|EGS/SSG|y|Skrzynia biegów w trybie awaryjnym|Transmission Failsafe Active
+172|EGS/SSG|y|Usterka skrzyni biegów|Transmission Malfunction
+173|EGS/SMG|y|Skrzynia biegów: tylko pozycja D|Transmission Position D Only
+174|EGS/SMG|y|Skrzynia biegów: tylko pozycja P|Transmission Position P Only
+175|EGS/SMG|y|Usterka skrzyni biegów – pozycja P|Transmission Malfunction, Position P
+178|EGS/SSG|r|Skrzynia w N – zaciągnij hamulec postojowy|Transmission in Neutral, Engage Parking Brake
+179|EGS/SSG|y|Usterka skrzyni biegów|Transmission Malfunction
+203|EGS/SMG|y|Skrzynia biegów w pozycji N|Transmission Position in N
+248|EGS/SSG|y|Usterka sygnału hamulca – bieg można wybrać bez hamulca|Brake Signal Malfunction, Gears May Be Selected Without Brake
+250|EGS/SSG|y|Usterka sygnału hamulca – bieg można wybrać bez hamulca|Brake Signal Malfunction, Gears May Be Selected Without Brake
+251|EGS/SMG|y|Skrzynia biegów w pozycji P|Transmission Position P
+252|EGS/SMG|y|Usterka skrzyni biegów|Transmission Malfunction
+254|EGS/SSG|y|Usterka skrzyni – program awaryjny|Transmission Malfunction Emergency Program
+255|EGS/SSG|y|Usterka – R, N, D tylko przy pracującym silniku|Malfunction R,N,D Only With Engine Running
+287|EGS/SSG|y|Sprzęgło przegrzane|Clutch Overheated
+288|EGS/SSG|y|Usterka skrzyni – tryb awaryjny|Transmission Malfunction, Failsafe Activated
+289|EGS/SSG|y|Usterka skrzyni – tryb awaryjny|Transmission Malfunction, Failsafe Activated
+290|EGS/SSG|y|Usterka skrzyni – można ostrożnie kontynuować jazdę|Transmission Malfunction, Journey May Be Continued With Care
+291|EGS/SSG|y|Usterka skrzyni – tryb awaryjny|Transmission Malfunction, Failsafe Activated
+292|EGS/SSG|y|Usterka skrzyni – wybierz bieg ponownie|Transmission Malfunction, Re-Select Gear
+293|EGS/SSG|y|Wciśnij hamulec i wybierz N, aby uruchomić|Press Brake and Select Neutral to Start
+302|EGS/SSG|r|Nie włączono P|Park Not Engaged
+307|EGS/SSG|y|Usterka skrzyni – wiele błędów|Transmission Malfunction, Multiple Failures
+322|EGS/SSG|y|Adaptacja skrzyni biegów w toku|Transmission Teach-in Active
+323|EGS/SSG|y|Adaptacja sprzęgła w toku|Clutch Teach-in Active
+325|EGS/SSG|y|Skrzynia biegów w pozycji N|Transmission in Neutral
+326|EGS/SSG|y|Skrzynia biegów w pozycji D|Transmission in Drive
+363|EGS/SMG|y|Przeciążenie skrzyni biegów|Transmission Overload
+365|EGS/SMG|y|Skrzynia biegów w trybie awaryjnym|Transmission Failsafe
+366|EGS/SMG|y|Błąd skrzyni – tryb awaryjny|Transmission Fault, Failsafe
+368|EGS/SSG|y|Skrzynia biegów w trybie awaryjnym|Transmission Failsafe Active
+394|EGS/SMG|y|Dźwignia zmiany biegów|Gear Selector Lever
+398|EGS/SMG|y|Otwarta osłona komory silnika|Engine Bay Cover Open
+399|EGS/SMG|y|Stan SMG nieokreślony|SMG State Undetermined
+419|EGS/SSG|y|Usterka napędu|Drive Malfunction
+420|EGS/SSG|y|Usterka skrzyni biegów|Transmission Malfunction
+446|EGS/SMG|y|Launch Control|Launch Control
+557|EGS/SMG|r|Auto może się stoczyć – zabezpiecz je|Rolling Possible, Secure Vehicle
+565|EGS/SMG|y|Pozycja P tylko na postoju|Gearbox Position P only Available when Stationary
+439|EHB|y|Przeciążenie hamulca postojowego|Parking Brake Overload
+452|EHB|y|Zwolnij Autohold|Release Autohold
+45|EHC|y|Usterka regulacji poziomu zawieszenia|Level Control System Failure
+245|EHC|y|Usterka regulacji poziomu zawieszenia|Level Control System Failure
+216|EKP|y|Błąd pompy paliwa|Fuel Pump Fault
+309|EKP|y|Usterka pompy paliwa|Fuel Pump Malfunction
+48|EMF|y|Hamulec postojowy|Parking Brake
+51|EMF|y|Hamulec postojowy przegrzany|Parking Brake Overheated
+52|EMF|r|Usterka hamulca postojowego|Parking Brake Failed
+53|EMF|y|Usterka Autohold|Automatic Hold Malfunction
+54|EMF|y|Usterka hamulca postojowego|Parking Brake Malfunction
+55|EMF|y|Zwolnij hamulec postojowy|Parking Brake Release
+56|EMF|y|Hamulec postojowy|Parking Brake
+57|EMF|y|Hamulec postojowy|Parking Brake
+58|EMF|y|Hamulec postojowy|Parking Brake
+201|EMF|y|Autohold wyłączony|Automatic Hold Disabled
+210|EMF|r|Usterka hamulca postojowego|Parking Brake Failed
+211|EMF|r|Usterka hamulca postojowego|Parking Brake Failed
+239|EMF|r|Usterka hamulca postojowego|Parking Brake Failed
+240|EMF|r|Usterka hamulca postojowego|Parking Brake Failed
+241|EMF|r|Usterka hamulca postojowego|Parking Brake Failed
+242|EMF|r|Usterka hamulca postojowego|Parking Brake Failed
+243|EMF|r|Usterka hamulca postojowego|Parking Brake Failed
+253|EMF|r|Usterka hamulca postojowego|Parking Brake Failed
+395|EMF|y|Usterka hamulca postojowego|Parking Brake Malfunction
+402|EMF|y|Wciśnij hamulec|Apply Foot Brake
+410|EMF|y|Usterka hamulca postojowego|Parking Brake Malfunction
+465|EMF|r|Awaria hamulca postojowego|Parking Brake Failure
+480|EMF|y|Usterka hamulca postojowego|Parking Brake Malfunction
+481|EMF|y|Usterka hamulca postojowego|Parking Brake Malfunction
+482|EMF|r|Awaria hamulca postojowego|Parking Brake Failure
+73|EPS|r|Wspomaganie kierownicy nie działa|EPS Inoperative
+385|EPS|r|Awaria wspomagania kierownicy|Steering Assistance Failed
+374|FLA|y|Usterka asystenta świateł drogowych|Main Beam Assist Defective
+375|FLA|y|Asystent świateł drogowych nieaktywny|Main Beam Assist Not Active
+376|FLA|y|Asystent świateł drogowych nieaktywny|Main Beam Assist Not Active
+377|FLA|y|Asystent świateł drogowych – czułość|Main Beam Assist Sensativity
+87|FRM|y|Światło tylne prawe – usterka|Right Rear Light Failure
+88|FRM|y|Światło mijania lewe – usterka|Dipped Beam Left Failure
+89|FRM|y|Światło mijania prawe – usterka|Dipped Beam Right Failure
+111|FRM|y|Oświetlenie tablicy lewe – usterka|Number Plate Light Left Failure
+113|FRM|y|Włączone światła pozycyjne|Sidelights Switched On
+114|FRM|y|Tylne światło przeciwmgielne – usterka|Rear Fog Light Failure
+115|FRM|y|Światło cofania prawe – usterka|Reverse Light Right Failure
+116|FRM|y|Kierunkowskaz tylny lewy – usterka|Indicator Rear Left Failure
+117|FRM|y|Światło cofania lewe – usterka|Reverse Light Left Failure
+118|FRM|y|Światło tylne prawe – usterka|Rear Light Right Failure
+119|FRM|y|Kierunkowskaz przedni prawy – usterka|Indicator Front Right Failure
+120|FRM|y|Światło mijania lewe – usterka|Dipped Beam Left Failure
+121|FRM|y|Światło mijania prawe – usterka|Dipped Beam Right Failure
+122|FRM|y|Kierunkowskaz przedni prawy – usterka|Indicator Front Right Failure
+123|FRM|y|Światło tylne prawe – usterka|Rear Light Right Failure
+124|FRM|y|Kierunkowskaz prawy – usterka|Indicator Right Failure
+125|FRM|y|Kierunkowskaz tylny prawy – usterka|Indicator Rear Right Failure
+126|FRM|y|Światło przeciwmgielne prawe – usterka|Fog Light Right Failure
+127|FRM|y|Kierunkowskaz boczny lewy – usterka|Side Indicator Left Failure
+128|FRM|y|Światło drogowe lewe – usterka|Left High Beam Failure
+129|FRM|y|Tylne światło przeciwmgielne – usterka|Rear Fog Light Failure
+130|FRM|y|Światło drogowe prawe – usterka|Right High Beam Failure
+131|FRM|y|Światło postojowe przednie lewe – usterka|Parking Light Left Front Failure
+132|FRM|y|Światło pozycyjne przednie prawe – usterka|Front Right Side Light Failure
+133|FRM|y|Światło tylne prawe – usterka|Right Rear Light Failure
+134|FRM|y|Światło stopu prawe – usterka|Right Brake Light Failure
+135|FRM|y|Trzecie światło stopu – usterka|Centre Brake Light Failure
+136|FRM|y|Światło stopu lewe – usterka|Left Brake Light Failure
+137|FRM|y|Oświetlenie tablicy prawe – usterka|Number Plate Light Right Failure
+138|FRM|y|Światło przeciwmgielne lewe – usterka|Fog Light Left Failure
+196|FRM|y|Kierunkowskaz przedni prawy – usterka|Indicator Front Right Failure
+197|FRM|y|Kierunkowskaz przedni lewy – usterka|Indicator Front Left Failure
+231|FRM|y|Usterka oświetlenia|Light System Failure
+256|FRM|y|Usterka poziomowania reflektorów|Headlight Leveling System Failure
+259|FRM|y|Ochrona przed przytrzaśnięciem szyby wyłączona|Window Anti-Trap Deactivated
+261|FRM|y|Usterka ochrony przed przytrzaśnięciem szyby|Window Anti-Trap Failure
+345|FRM|y|Światło stopu / tylne prawe – usterka|Brake/Tail Light Failure Right
+346|FRM|y|Światło stopu / tylne lewe – usterka|Brake/Tail Light Failure Left
+371|FRM|y|Oświetlenie tablicy – usterka|Number Plate Light Failure
+372|FRM|y|Adaptacyjne światło stopu lewe – usterka|Brake Force Display Light Failure Left
+373|FRM|y|Adaptacyjne światło stopu prawe – usterka|Brake Force Display Light Failure Right
+378|FRM|y|Światło pozycyjne / dzienne lewe – usterka|Sidelight/Daytime Lights Defective- Left
+379|FRM|y|Światło pozycyjne / dzienne prawe – usterka|Sidelight/Daytime Lights Defective- Right
+380|FRM|y|Kierunkowskazy lewe – usterka|Turn Signal Lights Defective- Left
+381|FRM|y|Kierunkowskazy prawe – usterka|Turn Signal Lights Defective- Right
+295|FRM/ALC|y|Usterka doświetlania zakrętów|Adaptive Cornering Lights Failure
+437|FRM|y|Włączone światła postojowe|Parking Lights On
+393|GWS|y|Pozycja dźwigni zmiany biegów|Gear Selector Position
+467|GWS|y|Usterka / blokada dźwigni zmiany biegów|Gear Selector Malfunction/Locking
+422|HKL|y|Dolna klapa bagażnika|Luggage Compartment Lower Lid
+569|HYBRID|r|Usterka napędu – zatrzymaj auto|Drive Malfunction, Stop
+570|HYBRID|y|Mały zasięg napędu|Drive Range Low
+571|HYBRID|y|Napęd: tylko pełzanie do przodu|Drive, Only Forward Crawling Speed is Possible
+572|HYBRID|y|Napęd: tylko pełzanie do przodu i do tyłu|Drive, Only Forward and Reverse Crawling Speed is Possible
+573|HYBRID|y|Usterka skrzyni biegów|Gearbox Malfunction
+574|HYBRID|y|Brak odzysku energii hamowania|No Braking Energy Reclamation
+575|HYBRID|y|Tankowanie – czekaj|Refueling- Wait
+576|HYBRID|y|Tankowanie tylko na postoju|Refueling Only Possible When Standing
+577|HYBRID|y|Można tankować|Refueling Possible
+578|HYBRID|y|Otwarta klapka wlewu paliwa|Fuel Filler Flap Open
+579|HYBRID|y|Usterka układu paliwowego|Fuel System Malfunction
+585|HYBRID|r|Usterka układu wysokiego napięcia|High Voltage System Malfunction
+586|HYBRID|r|Usterka układu wysokiego napięcia|High Voltage System Malfunction
+587|HYBRID|y|Niski poziom baterii wysokiego napięcia|High Voltage Battery Low
+588|HYBRID|y|Bateria WN – włącz zapłon, aby ładować|High Voltage Battery, Switch Ignition on to Charge
+589|HYBRID|y|Ładowanie baterii wysokiego napięcia|High Voltage Battery Charging
+590|HYBRID|y|Auto gotowe do jazdy|Vehicle Ready
+591|HYBRID|y|Ładowanie baterii WN przerwane|High Voltage Battery Charging Aborted
+606|HYBRID|y|Ograniczona moc baterii WN|High Voltage Battery Output Restricted
+607|HYBRID|y|Bateria WN wymaga regeneracji|High Voltage Battery Regeneration Required
+474|ICM|y|Usterka sterowania dynamiką jazdy|Driving Performance Control Failed
+13|IKE|y|Kluczyk w stacyjce|Radio Key in Lock
+41|IKE|y|Termin serwisu|Service Due
+55|IKE|y|Hamulec postojowy zaciągnięty|Parking Brake Active
+60|IKE|y|Usterka prędkościomierza|Speedometer Failure
+62|IKE|y|Przekroczony limit prędkości|Vehicle Speed Limit Exceeded
+78|IKE|y|Przekroczony limit prędkości|Vehicle Speed Limit Exceeded
+79|IKE|y|Niska temperatura zewnętrzna|Low External Temperature
+165|IKE|y|Niska temperatura zewnętrzna|Low External Temperature
+167|IKE|y|Ustaw zegar|Reset Clock
+185|IKE|y|Usterka wskaźnika biegu|Gear Indicator Failed
+275|IKE|y|Rezerwa paliwa|Low Fuel
+279|IKE|r|Fotel kierowcy niezablokowany|Driver's Seat Insecure
+280|IKE|r|Fotel pasażera niezablokowany|Passenger's Seat Insecure
+281|IKE|y|Termin serwisu|Service Due
+282|IKE|y|Zestaw wskaźników|Instrument Cluster
+283|IKE|y|Zestaw wskaźników|Instrument Cluster
+284|IKE|y|Serwis przeterminowany|Service Overdue
+285|IKE|y|Serwis OK|Service OK
+286|IKE|y|Rezerwa paliwa / zasięg|Fuel Low / Range
+301|IKE|y|Usterka monitorowania oparcia|Seatback Monitoring Failed
+308|IKE|y|Hamulec postojowy zaciągnięty|Parking Brake Applied
+999|IKE|y|Usterka zestawu wskaźników|Instrument Cluster Fault
+164|JB|y|Niski poziom płynu do spryskiwaczy|Windscreen Washer Fluid Low
+166|JB|r|Niski poziom płynu chłodzącego|Engine Coolant Level Low
+183|JB|y|Usterka wycieraczek|Windscreen Wiper Malfunction
+207|JB|r|Usterka elektroniki centralnej – zatrzymaj auto|Central Electronics Failure, Stop Vehicle
+415|JB|y|Szybkie rozładowanie akumulatora|Battery Discharge Rate High
+430|JB|y|Tryb transportowy aktywny|Transport Mode Active
+1|LDM|y|Aktywny tempomat wyłączony – złe warunki|Active Cruise Control Disabled, Poor Conditions
+2|LDM|y|Aktywny tempomat wyłączony – słaby sygnał|Active Cruise Control Disabled, Poor Signal
+3|LDM|y|Usterka aktywnego tempomatu|Active Cruise Control Failure
+59|LDM|y|Aktywny tempomat wyłączony – hamulec postojowy|Active Cruise Control Disabled, Parking Brake
+69|LDM|y|Aktywny tempomat wyłączony – za mała prędkość|Active Cruise Control Disabled, Speed too Low
+85|LDM|y|Aktywny tempomat wyłączony – zjazd ze wzniesienia|Active Cruise Control Disabled, Hill Descent
+176|LDM|y|Aktywny tempomat wyłączony – błąd czujnika|Active Cruise Control Disabled, Sensor Error
+177|LDM|y|Usterka aktywnego tempomatu|Active Cruise Control Malfunction
+199|LDM|y|Usterka tempomatu|Cruise Control Failed
+246|LDM|y|Aktywny tempomat wyłączony – za mała prędkość|Active Cruise Control Disabled, Speed too Low
+276|LDM|y|Za wysokie obroty silnika|Engine Speed Too High
+277|LDM|y|Aktywny tempomat wyłączony – wybór biegu|Active Cruise Control Disabled, Gear Selection
+278|LDM|y|Za niskie obroty silnika|Engine Speed Too Low
+337|LDM|y|Usterka tempomatu|Dynamic Cruise Control Failure
+338|LDM|y|Tempomat wyłączony – hamulec postojowy|Dynamic Cruise Control Deactivated, Parking Brake
+339|LDM|y|Tempomat wyłączony – za mocne hamowanie|Dynamic Cruise Control Deactivated, Excessive Braking
+340|LDM|y|Tempomat wyłączony – złe warunki|Dynamic Cruise Control Deactivated, Poor Conditions
+341|LDM|y|Tempomat wyłączony – wybór biegu|Dynamic Cruise Control Deactivated, Gear Selection
+342|LDM|y|Tempomat wyłączony – za mała prędkość|Dynamic Cruise Control Deactivated, Speed Too Low
+453|LDM|y|Czujniki bliskiego zasięgu tempomatu wyłączone|Cruise Control Short Range Sensors Disabled
+454|LDM|y|Czujniki bliskiego zasięgu tempomatu zabrudzone|Cruise Control Short Range Sensors Soiled
+469|LDM|y|Tempomat wyłączony – czujniki zabrudzone|Cruise Control Deactivated, Sensors Soiled
+478|LDM|y|Tempomat wyłączony – strefa radioastronomii|Cruise Control Deactivated, Radio Astronomy Intervention
+260|MDS|y|Ochrona przed przytrzaśnięciem szyberdachu wyłączona|Sunroof Anti-Trap Deactivated
+262|MDS|y|Usterka ochrony przed przytrzaśnięciem szyberdachu|Sunroof Anti-Trap Failure
+46|MRS|r|Zapnij pasy|Fasten Seat Belt
+91|MRS|r|Zapnij pasy|Fasten Seat Belt
+92|MRS|r|Usterka napinacza pasa pasażera|Front Passenger Seat Belt Pretensioner Fault
+93|MRS|r|Usterka napinacza pasa kierowcy|Driver's Seat Belt Pretensioner Fault
+94|MRS|r|Usterka napinacza pasa tylnego lewego|Rear Left Seat Belt Pretensioner Fault
+95|MRS|r|Usterka napinacza pasa tylnego prawego|Rear Right Seat Belt Pretensioner Fault
+97|MRS|r|Usterka systemu poduszek powietrznych|Multiple Restraint System Fault
+106|MRS|r|Usterka bocznej poduszki tylnej lewej|Rear Left Side Airbag Fault
+107|MRS|r|Usterka bocznej poduszki tylnej prawej|Rear Right Side Airbag Fault
+108|MRS|r|Usterka poduszki kierowcy|Driver's Airbag Fault
+109|MRS|r|Usterka poduszki pasażera|Passenger Airbag Fault
+181|MRS|r|Test systemu nieudany|System Check Failed
+266|MRS|r|Usterka ochrony przy dachowaniu|Rollover Protection Malfunction
+389|MRS|r|Zapnij pas kierowcy|Fasten Driver's Seat Belt
+390|MRS|r|Zapnij pas pasażera|Fasten Passenger's Seat Belt
+391|MRS|r|System poduszek powietrznych|Multiple Restraint System
+392|MRS|r|Zapnij pasy|Fasten Seat Belt
+612|MRS|r|Czujniki przyspieszenia systemu poduszek|MRS Acceleration Sensors
+356|NVC|y|Usterka Night Vision|Night Vision Failure
+195|PDC|y|Usterka czujników parkowania|Park Distance Control Failure
+424|RFK|y|Kamera cofania zabrudzona|Reversing Camera Soiled
+425|RFK|y|Usterka kamery cofania|Reversing Camera Failure
+139|RDC|r|Ciśnienie w oponie przedniej lewej|Front Left Tyre Pressure
+140|RDC|r|Ciśnienie w oponie tylnej prawej|Rear Right Tyre Pressure
+141|RDC|r|Ciśnienie w oponie tylnej lewej|Rear Left Tyre Pressure
+142|RDC|y|Sprawdź ciśnienie w oponach|Check Tyre Pressures
+143|RDC|r|Ciśnienie w oponie przedniej prawej|Front Right Tyre Pressure
+144|RDC|y|Błąd monitorowania ciśnienia opon|Tyre Pressure Monitoring Fault
+145|RDC|y|Monitorowanie ciśnienia opon wyłączone|Tyre Pressure Monitoring Deactivated
+147|RDC|r|Wykryto przebicie opony|Tyre Puncture Detected
+149|RDC|y|Usterka monitorowania ciśnienia opon|Tyre Pressure Monitoring Failure
+192|RDC|y|Monitorowanie ciśnienia opon – inicjalizacja|Tyre Pressure Monitoring Deactivated, System Initialising
+265|RDC|y|Sprawdź ciśnienie w oponach – niezgodność|Check Tyre Pressures, Mismatch
+327|RDC|y|Monitorowanie ciśnienia opon – inicjalizacja|Tyre Pressure Monitoring Deactivated, System Initialising
+601|SBA|r|Usterka układu hamulcowego|Braking System Malfunction
+602|SBA|r|Usterka układu hamulcowego|Braking System Malfunction
+603|SBA|y|Usterka czujnika układu hamulcowego|Braking System Sensor Malfunction
+604|SBA|r|Awaria układu hamulcowego|Braking System Failure
+436|SIMO|y|Błąd wykrywania pozycji fotela|Seat Position Detection Fault
+296|TCU|y|SOS wyłączony – sprawdź telefon|SOS Deactivated, Check Phone
+297|TCU|y|BMW Assist wyłączony|BMW Assist Deactivated
+298|TCU|y|BMW Assist niedostępny|BMW Assist Not Possible
+299|TCU|y|Usterka systemu połączeń SOS|SOS Call System Failure
+300|TCU|y|BMW Assist wyłączony – sprawdź kartę SIM|BMW Assist Deactivated, Check SIM.
+435|TLC|y|Usterka ostrzegania o opuszczeniu pasa|Lane Departure Warning Fault
+428|VSW|y|Usterka kamery bocznej|Side Camera Defective

@@ -1,0 +1,12 @@
+--------- beginning of main
+11-19 15:44:37.013 I/E60Knob (21335): Rotate(steps=1)
+11-19 15:44:37.392 I/E60Knob (21335): Rotate(steps=1)
+11-19 15:44:37.751 I/E60Knob (21335): Rotate(steps=1)
+11-19 15:44:38.229 I/E60Knob (21335): Rotate(steps=1)
+11-19 15:44:38.866 I/E60Knob (21335): Rotate(steps=1)
+11-19 15:44:40.807 I/E60Knob (21335): Push(dir=UP)
+11-19 15:44:41.465 I/E60Knob (21335): Push(dir=RIGHT)
+11-19 15:44:42.042 I/E60Knob (21335): Push(dir=DOWN)
+11-19 15:44:42.701 I/E60Knob (21335): Push(dir=LEFT)
+11-19 15:44:43.678 I/E60Knob (21335): Press
+11-19 15:44:45.509 I/E60Knob (21335): Menu

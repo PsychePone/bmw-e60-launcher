@@ -1,0 +1,84 @@
+--------- beginning of main
+11-19 15:57:57.211 I/E60Knob (11883): Rotate(steps=1)
+11-19 15:57:57.630 I/E60Knob (11883): Rotate(steps=1)
+11-19 15:57:57.950 I/E60Knob (11883): Rotate(steps=1)
+11-19 15:57:58.429 I/E60Knob (11883): Rotate(steps=-1)
+11-19 15:57:58.557 I/E60Knob (11883): Rotate(steps=-1)
+11-19 15:57:58.686 I/E60Knob (11883): Rotate(steps=-1)
+11-19 15:57:59.702 I/E60Knob (11883): Rotate(steps=-1)
+11-19 15:57:59.941 I/E60Knob (11883): Rotate(steps=-1)
+11-19 15:58:00.163 I/E60Knob (11883): Rotate(steps=1)
+11-19 15:58:00.360 I/E60Knob (11883): Rotate(steps=1)
+11-19 15:58:00.579 I/E60Knob (11883): Rotate(steps=1)
+11-19 15:58:00.778 I/E60Knob (11883): Rotate(steps=1)
+11-19 15:58:00.917 I/E60Knob (11883): Rotate(steps=1)
+11-19 15:58:01.296 I/E60Knob (11883): Rotate(steps=-1)
+11-19 15:58:01.436 I/E60Knob (11883): Rotate(steps=-1)
+11-19 15:58:02.101 I/E60Knob (11883): Push(dir=UP)
+11-19 15:58:07.939 I/E60Knob (11883): Push(dir=DOWN)
+11-19 15:58:07.940 I/E60Knob (11883): blok: dock, element 0/5
+11-19 15:58:08.509 I/E60Knob (11883): Rotate(steps=1)
+11-19 15:58:08.916 I/E60Knob (11883): Press
+11-19 15:58:09.048 I/E60Knob (11883): PressUp
+11-19 15:58:12.163 I/E60Knob (11883): Push(dir=UP)
+11-19 15:58:12.168 I/E60Knob (11883): blok: panel, element 15/16
+11-19 15:58:14.215 I/E60Knob (11883): Push(dir=RIGHT)
+11-19 15:58:14.218 I/E60Knob (11883): blok: map, element 0/0
+11-19 15:58:19.256 I/E60Knob (11883): Push(dir=LEFT)
+11-19 15:58:19.258 I/E60Knob (11883): blok: panel, element 8/11
+11-19 15:58:20.332 I/E60Knob (11883): Push(dir=DOWN)
+11-19 15:58:20.334 I/E60Knob (11883): blok: dock, element 0/6
+11-19 15:58:21.747 I/E60Knob (11883): Push(dir=UP)
+11-19 15:58:21.752 I/E60Knob (11883): blok: panel, element 10/11
+11-19 15:58:22.476 I/E60Knob (11883): Rotate(steps=-1)
+11-19 15:58:22.855 I/E60Knob (11883): Rotate(steps=-1)
+11-19 15:58:23.333 I/E60Knob (11883): Rotate(steps=-1)
+11-19 15:58:23.433 I/E60Knob (11883): Rotate(steps=-1)
+11-19 15:58:23.533 I/E60Knob (11883): Rotate(steps=-1)
+11-19 15:58:23.595 I/E60Knob (11883): Rotate(steps=-2)
+11-19 15:58:23.641 I/E60Knob (11883): Rotate(steps=-1)
+11-19 15:58:24.170 I/E60Knob (11883): Rotate(steps=-1)
+11-19 15:58:24.728 I/E60Knob (11883): Rotate(steps=-1)
+11-19 15:58:25.087 I/E60Knob (11883): Rotate(steps=-1)
+11-19 15:58:25.406 I/E60Knob (11883): Rotate(steps=-1)
+11-19 15:58:25.644 I/E60Knob (11883): Rotate(steps=1)
+11-19 15:58:25.784 I/E60Knob (11883): Rotate(steps=1)
+11-19 15:58:25.983 I/E60Knob (11883): Rotate(steps=1)
+11-19 15:58:26.501 I/E60Knob (11883): Rotate(steps=1)
+11-19 15:58:26.621 I/E60Knob (11883): Rotate(steps=1)
+11-19 15:58:26.760 I/E60Knob (11883): Rotate(steps=1)
+11-19 15:58:26.814 I/E60Knob (11883): Rotate(steps=1)
+11-19 15:58:27.358 I/E60Knob (11883): Rotate(steps=-1)
+11-19 15:58:27.744 I/E60Knob (11883): Push(dir=DOWN)
+11-19 15:58:27.747 I/E60Knob (11883): blok: dock, element 0/6
+11-19 15:58:28.402 I/E60Knob (11883): Push(dir=LEFT)
+11-19 15:58:29.200 I/E60Knob (11883): Push(dir=LEFT)
+11-19 15:58:29.717 I/E60Knob (11883): Push(dir=UP)
+11-19 15:58:29.720 I/E60Knob (11883): blok: panel, element 10/11
+11-19 15:58:30.374 I/E60Knob (11883): Push(dir=LEFT)
+11-19 15:58:31.690 I/E60Knob (11883): Press
+11-19 15:58:31.801 I/E60Knob (11883): PressUp
+11-19 15:58:32.957 I/E60Knob (11883): Rotate(steps=1)
+11-19 15:58:33.455 I/E60Knob (11883): Rotate(steps=-1)
+11-19 15:58:34.153 I/E60Knob (11883): Rotate(steps=1)
+11-19 15:58:34.650 I/E60Knob (11883): Rotate(steps=1)
+11-19 15:58:36.991 I/E60Knob (11883): Push(dir=RIGHT)
+11-19 15:58:36.993 I/E60Knob (11883): blok: map, element 0/0
+11-19 15:58:48.189 I/E60Knob (11883): Push(dir=LEFT)
+11-19 15:58:48.196 I/E60Knob (11883): blok: panel, element 8/11
+11-19 15:58:48.837 I/E60Knob (11883): Rotate(steps=1)
+11-19 15:58:49.036 I/E60Knob (11883): Rotate(steps=1)
+11-19 15:58:49.355 I/E60Knob (11883): Rotate(steps=-1)
+11-19 15:58:49.654 I/E60Knob (11883): Rotate(steps=-1)
+11-19 15:58:50.332 I/E60Knob (11883): Rotate(steps=-1)
+11-19 15:58:50.870 I/E60Knob (11883): Rotate(steps=1)
+11-19 15:58:55.512 I/E60Knob (11883): Rotate(steps=1)
+11-19 15:58:55.672 I/E60Knob (11883): Rotate(steps=1)
+11-19 15:58:57.205 I/E60Knob (11883): Rotate(steps=-1)
+11-19 15:58:57.425 I/E60Knob (11883): Rotate(steps=-1)
+11-19 15:58:58.310 I/E60Knob (11883): Press
+11-19 15:58:58.361 I/E60Knob (11883): PressUp
+11-19 16:00:57.585 I/E60Knob (11883): Push(dir=RIGHT)
+11-19 16:00:57.593 I/E60Knob (11883): blok: map, element 0/0
+11-19 16:01:00.551 I/E60Knob (11883): Push(dir=LEFT)
+11-19 16:01:00.553 I/E60Knob (11883): blok: panel, element 8/11

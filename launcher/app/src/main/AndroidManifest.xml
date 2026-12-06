@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- flaga przejęcia gałki dla łatki EventCenter (Settings.Global e60_takeover_knob, LauncherTakeover.knob);
+         nadawane przez adb radia: pm grant … WRITE_SECURE_SETTINGS -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" tools:ignore="ProtectedPermissions" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- kamera cofania w kaflu mapy (ReverseCam.kt) -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- launcher wysuwa się nad inne aplikacje przy biegu R i przy rozmowie (kamera / telefon zamiast okien KSW);
+         nadawane przez adb radia: appops set … SYSTEM_ALERT_WINDOW allow -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Wi-Fi Direct dla BMW Link (RadioP2p.kt) -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" android:usesPermissionFlags="neverForLocation" tools:targetApi="s" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- panel na cały ekran: launcher na wierzch nad oknem Map (MainActivity.applyPanel) -->
+    <uses-permission android:name="android.permission.REORDER_TASKS" />
+    <!-- odinstalowywanie aplikacji z ekranu Aplikacje (Intent.ACTION_DELETE, systemowe okno potwierdzenia) -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+
+    <!-- K-CAN przez CANable (USB host, KCanLink.kt) -->
+    <uses-feature android:name="android.hardware.usb.host" android:required="false" />
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <!-- dane auta: usługa fabrycznego EventCenter (CarData.kt) -->
+        <package android:name="com.szchoiceway.eventcenter" />
+        <!-- sterowanie muzyką w telefonie: usługa aplikacji Bluetooth KSW (BtControl.kt) -->
+        <package android:name="com.szchoiceway.btsuite" />
+        <!-- przycisk głosu: rozpoznawanie mowy (VoiceNav.kt) -->
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+    </queries>
+
+    <!-- przycisk głosu na kierownicy: „nawiguj do …” (VoiceNav.kt); nadawane przez adb radia (LauncherTakeover.apply) -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <application
+        android:label="E60 Launcher"
+        android:icon="@mipmap/ic_launcher"
+        android:theme="@style/Theme.E60"
+        android:supportsRtl="false">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|navigation|uiMode"
+            android:resizeableActivity="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Tryb HOME: na radiu włączamy, na telefonie zostaje wyłączony -->
+        <activity-alias
+            android:name=".HomeAlias"
+            android:targetActivity=".MainActivity"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity
+            android:name=".UsbAttachActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+            </intent-filter>
+            <meta-data android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
+                android:resource="@xml/device_filter" />
+        </activity>
+
+        <!-- Gałka w obcych aplikacjach (Google Maps dla aut w kaflu) – AppA11y.kt, docs/09 8r.
+             Włączenie: settings put secure enabled_accessibility_services pl.grabiec.e60launcher/.AppA11y -->
+        <!-- kamera cofania (AIS) w osobnym procesie: awaria biblioteki KSW nie wywala launchera (AisCamera, CamService) -->
+        <!-- internet radia przez telefon (BMW Link, sieć Wi-Fi radia) – vpn/LinkVpnService.kt -->
+        <service
+            android:name=".vpn.LinkVpnService"
+            android:exported="false"
+            android:permission="android.permission.BIND_VPN_SERVICE">
+            <intent-filter>
+                <action android:name="android.net.VpnService" />
+            </intent-filter>
+        </service>
+        <service
+            android:name=".CamService"
+            android:exported="false"
+            android:process=":cam" />
+
+        <service
+            android:name=".AppA11y"
+            android:exported="false"
+            android:label="E60 Launcher – gałka w aplikacjach"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/a11y_knob" />
+        </service>
+
+        <service
+            android:name=".MediaListener"
+            android:exported="false"
+            android:label="E60 Launcher – media"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- Mapa w launcherze: punkt kontaktu dla helpera wirtualnego ekranu (mapdisplay/MapHelper.java).
+             Eksportowany, ale call() wpuszcza tylko root / system / shell. -->
+        <provider
+            android:name=".mapdisplay.MapDisplayProvider"
+            android:authorities="pl.grabiec.e60launcher.mapdisplay"
+            android:exported="true" />
+    </application>
+</manifest>

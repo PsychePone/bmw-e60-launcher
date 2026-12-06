@@ -1,0 +1,8 @@
+agent,verify_tok,fix_tok,uwagi
+af729799cece4a78f,1500,0,"log kamery: bez bledow, cytaty OK"
+a4d91dcff1cc21b62,800,0,"testy 11/11 za 1. razem"
+a03812f9375369aca,1500,0,"smali: pelna tabela, cytaty OK"
+a95373cb31bcfbc96,800,0,"smali (Sonnet): OK"
+a2894d940b921d5af,800,0,"log kamery (Explore): bez bledow, cytaty OK"
+a8e022c60372a7aae,1000,0,"przeglad docs/09: 8/8 linii OK, 1 pozycja z akapitu Zrobione (168)"
+aee1f60cfe00e6ce2,1500,0,"przeglad wydmuszek UI: 5/5 kluczy potwierdzone grepem, przydatne"

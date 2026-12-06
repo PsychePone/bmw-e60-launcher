@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- nadawane ręcznie: adb shell pm grant pl.grabiec.e60probe android.permission.READ_LOGS -->
+    <uses-permission android:name="android.permission.READ_LOGS" />
+
+    <uses-feature android:name="android.hardware.usb.host" android:required="false" />
+
+    <queries>
+        <package android:name="com.szchoiceway.eventcenter" />
+    </queries>
+
+    <application
+        android:label="E60 Probe"
+        android:theme="@android:style/Theme.Material.NoActionBar">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Bez filtra USB: CANable na stałe czyta launcher (KCanLink). Probe przejmuje go tylko
+                 po „Start K-CAN” (zgoda na USB okienkiem). -->
+        </activity>
+    </application>
+</manifest>

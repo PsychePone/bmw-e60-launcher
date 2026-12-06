@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ikona: auto na kole w kolorze akcentu (jak w projekcie FigCraft „BMW Link”) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48">
+    <path android:fillColor="#3E6AE1" android:pathData="M24,0a24,24 0,1 1,0 48a24,24 0,1 1,0 -48z" />
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="2.4" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M12,30 L12,24 L16,17 L32,17 L36,24 L36,30 Z M12,24 L36,24 M17,30 L17,33 M31,30 L31,33" />
+</vector>

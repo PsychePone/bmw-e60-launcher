@@ -1,0 +1,13 @@
+build/
+.gradle/
+local.properties
+*.apk
+.idea/
+*.iml
+captures/
+.kotlin/
+logs/
+*.blend1
+__pycache__/
+*.pyc
+hs_err_pid*.log
