@@ -71,4 +71,23 @@ class DtcTest {
         s2.start(); waitIdle(s2)
         assertEquals(listOf("60:1802FFFF", "78:1802FFFF"), asked)
     }
+
+    @Test fun kasowanieIPonownyOdczyt() {
+        if (!DtcScanner.CLEAR_ENABLED) return
+        val store = MemStore("78:0791:9C5C/61,9C4E/21;60:06E0:"); val asked = mutableListOf<String>()
+        var cleared = false
+        val s = DtcScanner(req = { a, p, _ ->
+            val q = "%02X:%s".format(a, p.joinToString("") { "%02X".format(it) }); asked += q
+            when (q) {
+                "78:14FFFF" -> { cleared = true; hex("54 FF FF") }
+                "78:1802FFFF" -> if (cleared) hex("58 01 9C 5C 61") else hex("58 02 9C 5C 61 9C 4E 21")
+                else -> null
+            }
+        }, store = store, now = { 2000L }, log = {})
+        s.clear(null); waitIdle(s)
+        assertEquals(listOf("78:14FFFF", "78:1802FFFF"), asked)          // tylko sterowniki z błędami
+        assertEquals(1, s.faultCount)
+        assertEquals("Skasowano 2 błędy · 1 wrócił – usterka trwa", s.clearInfo)
+        assertEquals("78:0791:9C5C/61;60:06E0:", store.list)
+    }
 }

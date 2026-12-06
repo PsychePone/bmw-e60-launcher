@@ -18,7 +18,8 @@ import java.io.File
  *    Lista znalezionych zapamiętana (preferencje „bledy”, w kopii ustawień) – kolejne sprawdzenia pytają tylko je.
  * 2. Odczyt: `18 02 FF FF` → `58 n [kod 2 B, status 1 B]…`. Status: bit 6 = występuje teraz, bit 5 = zapisany,
  *    bit 7 = zapala kontrolkę. Teksty: polskie tłumaczenie + oryginał z SP-Daten.
- * 3. Kasowanie `14 FF FF` – zapis do sterownika, WYŁĄCZONE (CLEAR_ENABLED) do zgody Piotra i testu na postoju.
+ * 3. Kasowanie `14 FF FF` → `54 FF FF` – zapis do sterownika (zgoda Piotra 07.12.2026), tylko na postoju, z potwierdzeniem;
+ *    po kasowaniu od razu ponowny odczyt (błąd, który wraca, = usterka trwa).
  *
  * Baza tekstów: assets/dtc/dtc_db.json (src/main, we wszystkich buildach; generator launcher/tools/sgbd) albo
  * nowszy plik Android/data/pl.grabiec.e60launcher/files/dtc_db.json. Bez bazy: same kody.
@@ -308,7 +309,7 @@ class DtcScanner(
                 }
                 val after = targets.sumOf { t -> list.first { it.addr == t.addr }.faults?.size ?: 0 }
                 finishRound(list)
-                post { clearInfo = "Skasowano ${plural(before, "błąd", "błędy", "błędów")}" + if (after > 0) " · $after wróciło – usterka trwa" else "" }
+                post { clearInfo = "Skasowano ${plural(before, "błąd", "błędy", "błędów")}" + if (after > 0) " · ${plural(after, "wrócił", "wróciły", "wróciło")} – usterka trwa" else "" }
             } finally {
                 hold(false); if (worker === me) worker = null; post { phase = Phase.IDLE }
             }
@@ -318,8 +319,8 @@ class DtcScanner(
 
     companion object {
         const val TAG = "E60Dtc"
-        /** Kasowanie (14 FF FF) = zapis do sterownika. Włączyć dopiero za zgodą Piotra, po teście na postoju (docs/15). */
-        const val CLEAR_ENABLED = false
+        /** Kasowanie (14 FF FF) = zapis do sterownika. Włączone za zgodą Piotra (07.12.2026), w UI tylko na postoju. */
+        const val CLEAR_ENABLED = true
         val IDENT = byteArrayOf(0x1A, 0x80.toByte())
         val READ = byteArrayOf(0x18, 0x02, 0xFF.toByte(), 0xFF.toByte())
         val CLEAR = byteArrayOf(0x14, 0xFF.toByte(), 0xFF.toByte())
