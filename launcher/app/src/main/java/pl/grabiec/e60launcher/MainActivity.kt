@@ -552,6 +552,7 @@ class MainActivity : ComponentActivity() {
                     }
                     NotificationOverlay()
                     LinkPairPopup()
+                    UpdatePopup()
                 }
             }
         }

@@ -371,3 +371,26 @@ fun LinkPairPopup() {
         }
     }
 }
+
+/** „Aktualizacja launchera” – w jeździe albo przy wyłączonej automatycznej instalacji (Updater.autoInstall). */
+@Composable
+fun UpdatePopup() {
+    val v = Updater.ask ?: return
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    androidx.activity.compose.BackHandler { Updater.answer(ctx, scope, false) }
+    KnobBlock("update-ask", modal = true, frame = false) { km ->
+        Box(km.at(0, 0).width(1920.dp).height(600.dp).background(Color.Black.copy(alpha = 0.45f))
+            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {}) {
+            Column(Modifier.at(600, 105).width(720.dp).shadow(24.dp, RoundedCornerShape(24.dp)).clip(RoundedCornerShape(24.dp))
+                .background(C.surface2).padding(36.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text("Aktualizacja launchera $v", style = ts(20.sp(), weight = FontWeight.Medium))
+                Text("Ekran uruchomi się od nowa na kilka sekund. Mapa i muzyka grają dalej.", style = ts(16.sp(), C.text2))
+                Row(Modifier.padding(top = 24.dp), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+                    PrimaryButton("Aktualizuj", Modifier.width(300.dp), accent = true) { Updater.answer(ctx, scope, true) }
+                    PrimaryButton("Później", Modifier.width(300.dp)) { Updater.answer(ctx, scope, false) }
+                }
+            }
+        }
+    }
+}

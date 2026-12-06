@@ -578,7 +578,7 @@ private fun UpdateRows() {
         }
         if (status != null) ListRow(status)
         var auto by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(Updater.autoOn(ctx)) }
-        ListRow("Instaluj automatycznie", if (auto) "Wł. – na postoju" else "Wył.") { auto = !auto; Updater.setAuto(ctx, auto) }
+        ListRow("Instaluj automatycznie", if (auto) "Wł. – na postoju sama, w jeździe pyta" else "Wył. – zawsze pyta") { auto = !auto; Updater.setAuto(ctx, auto) }
         // Token zawsze widoczny jako stan (Piotr 24.11.2026: na radiu nie było pola – token był już zapisany,
         // a pole znikało bez śladu); klik pozwala wkleić nowy, np. gdy GitHub odmawia dostępu.
         var hasToken by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(Updater.hasToken(ctx)) }

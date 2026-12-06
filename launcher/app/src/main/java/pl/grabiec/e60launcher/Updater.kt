@@ -67,17 +67,29 @@ object Updater {
     fun autoOn(ctx: Context) = prefs(ctx).getBoolean("auto", true)
     fun setAuto(ctx: Context, on: Boolean) { prefs(ctx).edit().putBoolean("auto", on).apply() }
 
-    /** Co minutę, gdy jest nowa wersja: instaluje sama, jeśli wolno ([speed] = km/h z auta, null = nie wiadomo). */
+    /** Pytanie „Zaktualizować?” (UpdatePopup w E60Link.kt) – wersja albo null. */
+    var ask by mutableStateOf<String?>(null); private set
+    /** „Później” – o tę wersję nie pytamy do restartu launchera (na postoju i tak zainstaluje się sama). */
+    private var declined: String? = null
+
+    fun answer(ctx: Context, scope: CoroutineScope, yes: Boolean) {
+        val v = ask; ask = null
+        Log.i(TAG, "pytanie o $v: ${if (yes) "aktualizuj" else "później"}")
+        if (yes) install(ctx, scope) else declined = v
+    }
+
+    /**
+     * Co minutę, gdy jest nowa wersja (Piotr 06.12.2026): na postoju instaluje sama, w każdej sieci (też internet
+     * z telefonu); w jeździe – albo gdy „Instaluj automatycznie” wyłączone – pyta oknem. [speed] = km/h, null = nie wiadomo.
+     */
     fun autoInstall(ctx: Context, scope: CoroutineScope, speed: Int?) {
         val a = state as? State.Available ?: return
-        val why = when {
-            !autoOn(ctx) -> "wyłączona"
-            speed != null && speed > 0 -> "auto jedzie"
-            !MapDisplay.connected.value -> "pomocnik map nie działa"
-            else -> null
+        if (!MapDisplay.connected.value) { Log.i(TAG, "aktualizacja ${a.version} czeka: pomocnik map nie działa"); return }
+        if ((speed != null && speed > 0) || !autoOn(ctx)) {
+            if (ask == null && declined != a.version) { ask = a.version; Log.i(TAG, "pytam o aktualizację ${a.version}") }
+            return
         }
-        if (why != null) { Log.i(TAG, "automatyczna instalacja ${a.version} czeka: $why"); return }
-        Log.i(TAG, "automatyczna instalacja ${a.version}")
+        Log.i(TAG, "automatyczna instalacja ${a.version} (postój)")
         install(ctx, scope)
     }
     fun hasToken(ctx: Context) = prefs(ctx).getString("token", null) != null

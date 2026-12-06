@@ -48,6 +48,8 @@ object RadioNet {
         ctx = c.applicationContext
         if (thread != null) return
         thread = Thread({
+            // najpierw szansa dla Wi-Fi Direct (RadioP2p zakłada grupę od razu) – własna sieć to zapas
+            try { Thread.sleep(30_000) } catch (_: InterruptedException) { return@Thread }
             while (true) {
                 try { ensure() } catch (e: Exception) { Log.w(TAG, "sieć: $e") }
                 try { tailscaleBack() } catch (e: Exception) { Log.w(TAG, "Tailscale: $e") }
@@ -78,11 +80,22 @@ object RadioNet {
         apOn = now != null
         if (!enabled()) { if (now != null) stop(); return }
         if (now != null) return
+        // 06.12.2026: Wi-Fi radia KSW nie umie naraz własnej sieci i bycia w innej – sieć radia stawiana co minutę
+        // odcinała radio od domowego Wi-Fi (adb, aktualizacje). Własna sieć tylko jako zapas: gdy radio nie jest
+        // w żadnym Wi-Fi i nie działa grupa Wi-Fi Direct (RadioP2p – podstawowa droga telefonu od 0.10).
+        if (staConnected(c)) { Log.i(TAG, "radio w sieci Wi-Fi – bez własnej sieci"); return }
+        if (RadioP2p.address() != null) { Log.i(TAG, "działa Wi-Fi Direct – bez własnej sieci"); return }
         // pasmo 2,4 GHz – radio KSW i stary moduł Wi-Fi; jeśli nie ruszy, log
         val ok = MapDisplay.rootShell(c, "cmd wifi start-softap '${ssid}' wpa2 '${pass}' -b 2", "sieć Wi-Fi radia")
         Thread.sleep(3_000)
         apOn = apAddress() != null
         Log.i(TAG, "sieć „$ssid”: ${if (apOn) "działa (${apAddress()?.first})" else "nie ruszyła (adb $ok)"}")
+    }
+
+    @Suppress("DEPRECATION")
+    private fun staConnected(c: Context): Boolean {
+        val cm = c.getSystemService(ConnectivityManager::class.java) ?: return false
+        return cm.allNetworks.any { cm.getNetworkCapabilities(it)?.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI) == true }
     }
 
     fun stop() {
