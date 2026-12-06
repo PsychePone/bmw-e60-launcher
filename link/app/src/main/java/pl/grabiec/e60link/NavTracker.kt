@@ -109,7 +109,14 @@ object NavTracker {
     }
 
     /** Po (ponownym) połączeniu z radiem. */
-    fun resend() { if (active) send() }
+    /**
+     * Po (ponownym) połączeniu z radiem. 06.12.2026 (Piotr: „zakończenie nawi w tel nie zamyka jej w aucie”): koniec trasy
+     * w czasie przerwy w połączeniu ginął i radio zostawało z trasą – teraz bez nawigacji radio dostaje nav_end.
+     */
+    fun resend() {
+        if (active) send()
+        else if (Link.store.navOn) Link.send(LinkProto.obj("t" to "nav_end", "sid" to 0))
+    }
 
     fun onCarNavigating(d: String) {
         if (!active || inCar) return

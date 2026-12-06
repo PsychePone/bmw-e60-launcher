@@ -915,9 +915,15 @@ class MainActivity : ComponentActivity() {
             val skipRise = skip and wheelSkipPrev.inv()
             wheelSkipPrev = skip
             if (skipRise and 0x01 != 0) runOnUiThread { onWheelPhone() }
+            // 06.12.2026 (Piotr: „next przeskakuje 2 piosenki”): radio KSW przekazuje już klawisze do telefonu samo (AVRCP,
+            // ~0,3 s przed nami), więc dwa razy. Wysyłamy tylko, gdy po 0,8 s utwór się nie zmienił (KSW tego nie zrobiło).
             if (skipRise != 0 && media.bt != null) runOnUiThread {
-                if (skipRise and 0x20 != 0) { media.next(); Log.i("E60Media", "kierownica: następny → telefon") }
-                if (skipRise and 0x10 != 0) { media.prev(); Log.i("E60Media", "kierownica: poprzedni → telefon") }
+                val before = media.bt?.title
+                knobHandler.postDelayed({
+                    if (media.bt?.title != before) { Log.i("E60Media", "kierownica: utwór zmieniony przez radio – bez drugiego klawisza"); return@postDelayed }
+                    if (skipRise and 0x20 != 0) { media.next(); Log.i("E60Media", "kierownica: następny → telefon") }
+                    if (skipRise and 0x10 != 0) { media.prev(); Log.i("E60Media", "kierownica: poprzedni → telefon") }
+                }, 800)
             }
             val b1 = data.getOrNull(1)?.toInt()?.and(0xFF) ?: return
             val pressed = b1 and 0x51   // 0x01 = głos (mówienie)
