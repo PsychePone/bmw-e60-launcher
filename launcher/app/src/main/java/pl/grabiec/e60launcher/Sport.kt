@@ -41,7 +41,8 @@ import kotlin.math.sin
  *  - moment: `0x0A8` 12 bitów ze znakiem (starszy półbajt B3 + B4) × 0,5 Nm – **do potwierdzenia w jeździe**
  *    (w nagraniach tylko postój: od −40 do +20 Nm),
  *  - moc = moment × obroty / 9549 (kW), 1 kW = 1,36 KM,
- *  - temperatury oleju i płynu: `0x1D0` (Computer.coolantC / oilC).
+ *  - temperatury oleju i płynu: `0x1D0` (Computer.coolantC / oilC),
+ *  - temperatura skrzyni, napięcie, poziom oleju: diagnostyka silnika i skrzyni (EngineDiag, docs/15).
  * Ramki przychodzą ~27 razy/s – stan Compose odświeżany najwyżej co 100 ms.
  */
 object EngineLive {
@@ -119,6 +120,12 @@ fun SportScreen(computer: Computer, speedKmh: Int?, gear: Gear? = null, onBack: 
         EdgeCard(1920f, 1920f - 25.5f) {
             BackButton("Auto", Modifier.at(32, 32), onBack)
             Text("Sport", style = ts(24.sp(), weight = FontWeight.Medium), modifier = Modifier.at(214, 46))
+            // z diagnostyki silnika (EnginePoller, gdy włączony w Ustawieniach › Jazda) – napięcie i poziom oleju z czujnika
+            val diagLine = listOfNotNull(
+                EngineDiag.batteryV?.let { "Napięcie %.1f V".format(it).replace('.', ',') },
+                EngineDiag.oilLevel?.let { "poziom oleju %.0f mm".format(it) },
+            ).joinToString(" · ")
+            if (diagLine.isNotEmpty()) Text(diagLine, style = ts(14.sp(), C.text3), modifier = Modifier.at(370, 56))
             Box(Modifier.at(1920 - 32 - 260, 32).width(260.dp).height(72.dp).clip(RoundedCornerShape(16.dp)).background(C.surface2)
                 .press { EngineLive.resetPeaks() }, contentAlignment = Alignment.Center) {
                 Text("Zeruj szczyty", style = ts(16.sp(), weight = FontWeight.Medium))
@@ -135,10 +142,14 @@ fun SportScreen(computer: Computer, speedKmh: Int?, gear: Gear? = null, onBack: 
                 Dial("Moment", EngineLive.torqueNm?.let { "%d".format(Math.round(max(0.0, it))) } ?: "–", "Nm",
                     (max(0.0, EngineLive.torqueNm ?: 0.0) / EngineLive.NM_MAX).toFloat(), (EngineLive.peakTorqueNm / EngineLive.NM_MAX).toFloat(),
                     peakText = "max ${Math.round(EngineLive.peakTorqueNm)} Nm")
-                Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     fun t(c: Int?) = c?.let { "%d".format(Math.round(u.temp(it.toFloat()))) } ?: "–"
                     val tu = if (u.fahrenheit) "°F" else "°C"
-                    SportTile("Olej", t(computer.oilC), tu, warn = (computer.oilC ?: 0) >= 130)
+                    // olej z K-CAN 0x1D0, a gdy go nie ma – z czujnika DME (EngineDiag)
+                    val oil = computer.oilC ?: EngineDiag.oilC?.let { Math.round(it) }
+                    SportTile("Olej", t(oil), tu, warn = (oil ?: 0) >= 130)
+                    // skrzynia GS19: olej zwykle 70–90 °C, od ~120 °C tryb ochronny
+                    SportTile("Skrzynia", t(EngineDiag.gearboxC), tu, warn = (EngineDiag.gearboxC ?: 0) >= 120)
                     SportTile("Płyn chłodzący", t(computer.coolantC), tu, warn = (computer.coolantC ?: 0) >= 115)
                     // bieg z EventCenter (P / N / D / R) obok prędkości – Piotr, 20.11.2026
                     SportTile("Prędkość · bieg", speedKmh?.let { "%d".format(Math.round(u.speed(it.toDouble()))) } ?: "–",
@@ -156,7 +167,7 @@ fun SportScreen(computer: Computer, speedKmh: Int?, gear: Gear? = null, onBack: 
 @Composable
 private fun SportTile(label: String, value: String, unit: String, warn: Boolean = false) {
     Column(
-        Modifier.width(400.dp).height(96.dp).clip(RoundedCornerShape(16.dp)).background(C.surface2).padding(horizontal = 24.dp, vertical = 14.dp),
+        Modifier.width(400.dp).height(80.dp).clip(RoundedCornerShape(16.dp)).background(C.surface2).padding(horizontal = 24.dp, vertical = 9.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         Text(label, style = ts(14.sp(), if (warn) C.warning else C.text3, FontWeight.Medium))

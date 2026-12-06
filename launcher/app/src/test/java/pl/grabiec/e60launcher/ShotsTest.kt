@@ -90,6 +90,16 @@ class ShotsTest {
     @Test fun dtcBrak() = shot(Screen.AUTO, "DTC_BRAK") { _, _ ->
         DtcScreen(dtc("00:0BD0:;01:0A70:;40:0690:;60:06E0:;70:07B0:;72:0BB0:;78:0791:", System.currentTimeMillis()), true) {}
     }
+    @Test fun sportDiagnostyka() = shot(Screen.AUTO, "AUTO_SPORT_DIAG") { _, _ ->
+        EngineLive.demo(); EngineDiag.demo()
+        val c = Computer(object : Store {
+            override fun getLong(k: String, d: Long) = d
+            override fun getInt(k: String, d: Int) = d
+            override fun getBool(k: String, d: Boolean) = d
+            override fun put(values: Map<String, Any>) {}
+        }).apply { oilC = 104; coolantC = 92 }
+        SportScreen(c, 87, null) {}
+    }
     @Test fun komputer() {
         for (tab in 0..2) shot(Screen.AUTO, "AUTO_KOMPUTER_$tab") { _, _ ->
             val c = Computer(object : Store {

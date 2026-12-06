@@ -19,6 +19,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.draw.clipToBounds
@@ -54,6 +55,8 @@ class MainActivity : ComponentActivity() {
     private lateinit var kcan: KCanLink
     private lateinit var diag: KCanDiag
     private lateinit var ihka: IhkaPoller
+    private lateinit var engine: EnginePoller
+    @Volatile private var engineHold = false
     /** Błędy sterowników (Dtc.kt): skan, odczyt, zapamiętana lista. */
     private lateinit var dtc: DtcScanner
     /** Ostatni stan z 0x338 dla każdego CC-ID (02 aktywny, 04 przywołany, 01 zgaszony). */
@@ -198,9 +201,17 @@ class MainActivity : ComponentActivity() {
         dtc = DtcScanner(
             req = { a, p, t -> diag.request(a, p, t) }, store = DtcPrefs(this),
             // na czas skanu adapter zostaje w trybie normalnym (bez przełączania co zapytanie); potem jak przed skanem
-            hold = { on -> kcan.holdNormal = on || (ihka.enabled && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)) },
+            hold = { on -> kcan.holdNormal = on || engineHold || (ihka.enabled && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)) },
             post = { r -> runOnUiThread(r) },
         )
+        // Silnik i skrzynia na ekranie Sport (Ustawienia › Jazda, docs/15) – co 2 s, gdy Sport otwarty
+        engine = EnginePoller(
+            req = { a, p, t -> diag.request(a, p, t, quiet = true) },
+            hold = { on -> engineHold = on; kcan.holdNormal = on || (ihka.enabled && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)) },
+            post = { r -> runOnUiThread(r) },
+        )
+        state.settings.onEngineRead = { on -> engine.enabled = on }
+        engine.enabled = state.settings.engineRead
         // Przełącznik w Ustawieniach › Klimatyzacja (z adb: IHKA_POLL zapisuje to samo ustawienie)
         state.settings.onClimateRead = ::setClimateRead
         // Ustawienia auta (CKM): zapis do auta dopiero po teście (Ckm.txEnabled); inaczej wartość wraca do stanu z auta
@@ -528,7 +539,10 @@ class MainActivity : ComponentActivity() {
                             Sub.AUTO_SERVICE -> ServiceScreen(entry = { DtcEntryButton(dtc) { s.open(Sub.AUTO_DTC) } }) { s.sub = null }
                             Sub.AUTO_DTC -> DtcScreen(dtc, parked = (car.speed ?: 0) == 0) { s.open(Sub.AUTO_SERVICE) }
                             Sub.WEBASTO -> WebastoScreen(s.climate, s.settings, s.control) { s.sub = null }
-                            Sub.AUTO_SPORT -> SportScreen(computer, car.speed, car.gear) { s.sub = null }
+                            Sub.AUTO_SPORT -> {
+                                DisposableEffect(Unit) { engine.visible = true; onDispose { engine.visible = false } }
+                                SportScreen(computer, car.speed, car.gear) { s.sub = null }
+                            }
                             Sub.PARK -> KnobBlock("park", Modifier.fillMaxSize(), modal = true, frame = false,
                                 // gałka na ekranie postoju: dowolny ruch = Start (Piotr: „opcja przejścia do pełnego”)
                                 onEvent = { s.sub = null; true }) { km ->
@@ -1225,19 +1239,19 @@ class MainActivity : ComponentActivity() {
 
     // onStart, nie onResume: otwarcie okna Map nie zatrzymuje launchera (nie ma pętli), a powrót
     // z pełnoekranowej aplikacji (Android Auto, ustawienia) – tak.
-    override fun onStart() { super.onStart(); if (ihka.enabled) { kcan.holdNormal = true; ihka.start() }; window.decorView.postDelayed({ openMapsWindow() }, 600) }
+    override fun onStart() { super.onStart(); engine.started = true; if (ihka.enabled) { kcan.holdNormal = true; ihka.start() }; window.decorView.postDelayed({ openMapsWindow() }, 600) }
 
     /** Odczyt klimy wł. / wył.; startuje od razu tylko, gdy launcher jest widoczny (inaczej w onStart). */
     private fun setClimateRead(on: Boolean) {
         if (on == ihka.enabled) return
         ihka.enabled = on
         Log.i("E60Diag", "stały odczyt klimy: ${if (on) "włączony" else "wyłączony"}")
-        if (!on) { ihka.stop(); kcan.holdNormal = false; state.climate.setpointLive = false; state.climate.fanPct = -1 }
+        if (!on) { ihka.stop(); kcan.holdNormal = engineHold; state.climate.setpointLive = false; state.climate.fanPct = -1 }
         else if (lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)) { kcan.holdNormal = true; ihka.start() }
     }
 
     // holdNormal jest wspólne (jeden K-CAN na proces) – onStop starej aktywności przychodzi po onStart nowej
-    override fun onStop() { super.onStop(); ihka.stop(); if (canOwner === this) kcan.holdNormal = false }
+    override fun onStop() { super.onStop(); ihka.stop(); engine.started = false; if (canOwner === this) kcan.holdNormal = false }
 
     override fun onResume() { super.onResume(); media.start() }
 

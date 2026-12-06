@@ -81,3 +81,30 @@ To lista dla całej serii (diesle, USA, Japonia, M5, kabriolet) – w 530i z CCC
 - **Baza tekstów** `launcher/app/src/main/assets/dtc/dtc_db.json` (~2 MB) – od 0.20 we wszystkich buildach, także `github` i w publicznym repo. Przebudowa: `cd launcher/tools/sgbd && python build_dtc_db.py ../../../spdaten/E60/ecu ../../app/src/main/assets/dtc/dtc_db.json`. Nowszy plik w `Android/data/pl.grabiec.e60launcher/files/dtc_db.json` ma pierwszeństwo (bez nowej wersji).
 - **Debug:** `adb shell am broadcast -a pl.grabiec.e60launcher.DTC_SCAN [--ez full true]`, log `E60Dtc` (indeksy, kody, statusy).
 - **Do sprawdzenia w aucie:** które sterowniki odpowiadają (czy PT-CAN – silnik, skrzynia, DSC – przez bramkę), czy indeks z bajtów 10–11 pasuje u innych sterowników niż IHKA, czy silnik (0x12) wybiera dobry plik (kilka kandydatów, rozstrzyga zgodność kodów), czas skanu.
+
+## Co jeszcze siedzi w SP-Daten (07.12.2026, przegląd jobów)
+Opisy jobów są w plikach SGBD otwartym tekstem po XOR 0xF7 (`JOBNAME:` / `JOBCOMMENT:` / `RESULT:` / `ARG:`); komentarz zwykle podaje usługę KWP. Przejrzane sterowniki z auta: KOMB60, MSV70, LM_60, CAS, KGM_60, KBM_60, SZM_60, SGM_60_2, DSC_60, GS19A, SHZH_E65, CCC_60.
+Wszystko poniżej to **tylko odczyt** na tym samym `0x6F1` co skan błędów (bez nowych ID nadawania), ale każda nowa usługa wymaga poszerzenia `KCanDiag.allowed`. Format odpowiedzi i skale trzeba potwierdzić w aucie (bajtów nie widać w opisach, siedzą w kodzie BEST2) – oprócz silnika, który ma tabelę skal.
+
+| # | Co | Skąd (adres, usługa) | Po co w launcherze |
+|---|---|---|---|
+| 1 | **Przepalone żarówki** – osobno każda lampa (mijania, drogowe, pozycyjne, mgłowe, kierunki, stop…) | LM `0x70`, `30 0B 01` (`STATUS_LAMPEN_DEFEKTE`) | Auto › Stan: „Przepalona: kierunek lewy tył” z miejscem na rysunku auta |
+| 2 | **Bateria w kluczyku** | CAS `0x40`, `21 …` (`STATUS_SCHLUESSEL_BATTERIEZUSTAND`, tylko gdy kluczyk w stacyjce) | ostrzeżenie w doku „Wymień baterię w kluczyku” |
+| 3 | **Olej: temperatura, poziom, wiek w miesiącach, km i paliwo od wymiany** | DME `0x12`, ID z tabeli `MESSWERTETAB`: `0x4402` temp. oleju (×0,1 °C), `0x4409` poziom, `0x4412` wiek oleju, `0x4404` km od serwisu, `0x460A` napięcie (×0,015 V), `0x460F` obciążenie aku | Auto › Sport (temp. oleju) i Serwis; skale są w tabeli, więc tylko sprawdzić czy DME odpowiada zza bramki PT-CAN i na jaką usługę (`22 44 02` albo blok `2C F0`) |
+| 4 | **Temperatura oleju skrzyni** | EGS `0x18`, `21 …` (`STATUS_GETRIEBETEMPERATUR`) | Auto › Sport |
+| 5 | **Historia Check Control z przebiegiem** + aktywne CC-ID wprost z zegarów | KOMBI `0x60`, `21 0F` historia (ID + km), `21 09` aktywne | ekran „Historia komunikatów”; przy okazji weryfikacja katalogu `check_control.tsv` na E60 |
+| 6 | **Poziom płynu chłodzącego i spryskiwaczy, tankowanie w litrach (dwa pływaki), napięcie zegarów** | KOMBI `0x60`, `21 24`, `21 23`, `21 0A`, `21 21` | Komfort/Stan: płyny; dokładny poziom paliwa w litrach |
+| 7 | **CBS w szczegółach** (dostępność %, licznik serwisów, termin) | KOMBI `0x60` `21 B1…BF`, DSC `0x29` `22 …` | dokładniejszy Serwis niż ramki z K-CAN |
+| 8 | **RPA – stan kalibracji** (czy zakończona, w jakim zakresie prędkości) | DSC `0x29`, `21 05` | Ustawienia › RPA: „kalibracja w toku / gotowa” po zerowaniu |
+| 9 | **Webasto: liczba startów, czas pracy** | SHZH `0x7A`, `BETRIEBSDATEN_LESEN`, `STARTZAEHLER_LESEN` | Komfort › Webasto: „pracowało 312 h, 840 startów” |
+| 10 | Szyby (każda: otwarta / zamknięta / jedzie) i zamki z KGM | KGM `0x00`, `30 25 01`, `30 27 01` | to już częściowo idzie po K-CAN (`KCanBody`), diagnoza tylko jako uzupełnienie |
+
+**Zapis (zmiana w aucie) – jest, ale nie ruszamy bez decyzji:** rejestracja nowego akumulatora (DME `31 30 00 10 00`, `STEUERN_BATTERIETAUSCH_REGISTRIEREN` – potrzebne po wymianie aku), zerowanie CBS (`CBS_RESET` w KOMBI/DSC/DME), test zegarów (wskazówki, lampki), zerowanie adaptacji skrzyni. Kodowanie (`daten/`, NCS) – poza zakresem.
+
+**Pomijamy:** immobilizer / klucze (CAS: EWS, transpondery), poduszki (SGM: rollover, notruf), sterowanie elementami wykonawczymi silnika i ABS (`STEUERN_*` w DME/DSC), flash.
+
+### W launcherze (0.22): skrzynia, olej i napięcie na ekranie Sport – w aucie niesprawdzone
+- `EngineDiag.kt`: zapytania i przeliczenia rozkodowane z kodu jobów (BEST2, disasembler w scratchpadzie sesji): skrzynia `0x18` `21 01` → T − 40 °C; silnik `0x12` `30 0E 01` → olej (bajty 3–4 ze znakiem × 0,1 °C) i poziom (bajt 5 × 0,293, prawdopodobnie mm); `30 1C 01` → napięcie DME (bajt 5 × 0,1016 V). `KCanDiag.allowed` przepuszcza tylko te trzy.
+- `EnginePoller`: co 2 s, tylko gdy włączone w Ustawieniach › Jazda („Odczyt silnika i skrzyni na ekranie Sport”, domyślnie wył.), Sport otwarty i launcher widoczny; adapter w tym czasie w trybie normalnym. Log `E60Diag` „silnik/skrzynia: …” co ~30 s.
+- Sport: kafel „Skrzynia” (ostrzeżenie od 120 °C), olej z DME, gdy z `0x1D0` nic nie przychodzi, linia „Napięcie … · poziom oleju … mm” obok tytułu.
+- Do sprawdzenia w aucie: czy DME i EGS (PT-CAN) odpowiadają na K-CAN przez bramkę, czy wartości mają sens (skrzynia po jeździe 70–90 °C, napięcie ~14 V przy pracującym silniku), czy nie wracają fałszywe „drzwi otwarte”.

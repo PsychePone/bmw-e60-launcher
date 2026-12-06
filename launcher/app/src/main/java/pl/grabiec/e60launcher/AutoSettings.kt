@@ -174,6 +174,9 @@ val SETTING_CATEGORIES = listOf(
     )),
     SettingCategory("Jazda", listOf(
         SettingItem.Rows(listOf(SettingItem.Row("Asystent zjazdu ze wzniesienia (HDC)", "hdc", OFF_ON))),
+        // Piotr, 07.12.2026: temperatura skrzyni, napięcie i poziom oleju z diagnostyki (EnginePoller, docs/15)
+        SettingItem.Rows(listOf(SettingItem.Row("Odczyt silnika i skrzyni na ekranie Sport", CarSettings.K_ENGINE_READ, OFF_ON))),
+        SettingItem.Desc("Gdy ekran Sport jest otwarty, launcher co 2 s pyta silnik i skrzynię o temperaturę oleju skrzyni, napięcie i poziom oleju. Nadawanie na K-CAN potrafiło dawać fałszywe „drzwi otwarte” – jeśli to wróci, wyłącz."),
     )),
     // Piotr, 19.11.2026: odczyt klimy do przełączania w trakcie jazdy (IhkaPoller, docs/07, docs/09 punkt 2a)
     SettingCategory("Klimatyzacja", listOf(
@@ -287,6 +290,10 @@ class CarSettings {
     /** Wywoływane po każdej zmianie ustawień z wartością odczytu klimy (MainActivity włącza / wyłącza IhkaPoller). */
     var onClimateRead: ((Boolean) -> Unit)? = null
 
+    /** Odczyt silnika i skrzyni na ekranie Sport (Jazda); domyślnie wyłączony. */
+    val engineRead get() = get(K_ENGINE_READ, 0) == 1
+    var onEngineRead: ((Boolean) -> Unit)? = null
+
     /** Wybór motywu: 0 ciemny, 1 jasny, 2 automatyczny. */
     val theme get() = get(K_THEME, 0)
 
@@ -305,6 +312,7 @@ class CarSettings {
         UnitPrefs.current = units
         onTheme?.invoke(theme)
         onClimateRead?.invoke(climateRead)
+        onEngineRead?.invoke(engineRead)
     }
 
     companion object {
@@ -313,6 +321,7 @@ class CarSettings {
         const val K_CLOCK_SYNC = "zegar_auto"
         /** 0 = wył. (domyślnie), 1 = wł. – kolejność jak OFF_ON. */
         const val K_CLIMATE_READ = "klima_odczyt"
+        const val K_ENGINE_READ = "silnik_odczyt"
         fun allKeys(): List<String> = SETTING_CATEGORIES.flatMap { c ->
             c.items.flatMap { i ->
                 when (i) {
