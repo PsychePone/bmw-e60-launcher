@@ -35,6 +35,8 @@ object RadioP2p {
     private const val CHECK_MS = 20_000L
 
     var on by mutableStateOf(false); private set
+    @Volatile private var band5Failed = false
+    @Volatile private var moved5 = false
     var status by mutableStateOf("uruchamiam…"); private set
     /** Ustawienia › BMW Link › Wi-Fi Direct. */
     var enabled: () -> Boolean = { true }
@@ -103,8 +105,14 @@ object RadioP2p {
         try {
             m.requestGroupInfo(k) { g ->
                 when {
+                    // grupa na 2,4 GHz (stara albo pasmo AUTO) – raz na życie procesu próba przeniesienia na 5 GHz
+                    g != null && g.isGroupOwner && g.networkName == name && g.frequency in 1..4999 && !band5Failed && !moved5 -> {
+                        moved5 = true
+                        Log.i(TAG, "grupa na ${g.frequency} MHz (pasmo Bluetooth) – zakładam od nowa na 5 GHz")
+                        m.removeGroup(k, null)
+                    }
                     g != null && g.isGroupOwner && g.networkName == name -> {
-                        if (!on) Log.i(TAG, "grupa „$name” działa (${g.`interface`}, klienci: ${g.clientList.size})")
+                        if (!on) Log.i(TAG, "grupa „$name” działa (${g.`interface`}, ${g.frequency} MHz, klienci: ${g.clientList.size})")
                         on = true; status = "działa · ${g.clientList.size} urz."
                     }
                     g != null -> { on = false; status = "Wi-Fi Direct zajęte (${g.networkName})"; Log.i(TAG, "inna grupa: ${g.networkName}, właściciel=${g.isGroupOwner}") }
@@ -117,8 +125,12 @@ object RadioP2p {
     private fun create(c: Context, m: WifiP2pManager, k: WifiP2pManager.Channel, name: String, pass: String) {
         creating = true
         val staBefore = staConnected(c)
+        // 06.12.2026 (Piotr: „po zmianie piosenki audio się przez pierwsze sekundy ścina”): grupa stała na 2412 MHz, czyli
+        // w paśmie Bluetooth, którym gra muzyka – paczka okładki i kolejki zagłuszała A2DP. Najpierw 5 GHz; gdy radio albo
+        // jego Wi-Fi nie da rady – AUTO (do restartu launchera).
+        val band = if (band5Failed) WifiP2pConfig.GROUP_OWNER_BAND_AUTO else WifiP2pConfig.GROUP_OWNER_BAND_5GHZ
         val cfg = WifiP2pConfig.Builder().setNetworkName(name).setPassphrase(pass)
-            .setGroupOperatingBand(WifiP2pConfig.GROUP_OWNER_BAND_AUTO).enablePersistentMode(false).build()
+            .setGroupOperatingBand(band).enablePersistentMode(false).build()
         try {
             m.createGroup(k, cfg, object : WifiP2pManager.ActionListener {
                 override fun onSuccess() {
@@ -129,6 +141,7 @@ object RadioP2p {
                 }
                 override fun onFailure(reason: Int) {
                     creating = false
+                    if (band == WifiP2pConfig.GROUP_OWNER_BAND_5GHZ) { band5Failed = true; Log.w(TAG, "grupa na 5 GHz nie ruszyła ($reason) – pasmo AUTO") }
                     status = "nie ruszyło (${when (reason) { WifiP2pManager.P2P_UNSUPPORTED -> "brak P2P"; WifiP2pManager.BUSY -> "zajęte"; else -> "błąd $reason" }})"
                     Log.w(TAG, "createGroup: $reason")
                 }
