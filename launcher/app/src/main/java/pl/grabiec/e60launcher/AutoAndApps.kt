@@ -294,7 +294,7 @@ private fun ServiceRow(s: ServiceItem, onClick: () -> Unit) {
 
 /** Auto › Serwis (FigCraft „Auto › Serwis – lista"): pełna lista CBS w dwóch kolumnach. */
 @Composable
-fun ServiceScreen(services: List<ServiceItem> = SERVICE_DEMO, onBack: () -> Unit) {
+fun ServiceScreen(services: List<ServiceItem> = SERVICE_DEMO, entry: @Composable () -> Unit = {}, onBack: () -> Unit) {
     var reset by remember { mutableStateOf<ServiceItem?>(null) }
     Box(Modifier.fillMaxSize()) {
         Column(
@@ -302,7 +302,11 @@ fun ServiceScreen(services: List<ServiceItem> = SERVICE_DEMO, onBack: () -> Unit
                 .padding(56.dp),   // bez zaokrągleń, od krawędzi do docka; treść jak w starej karcie (24 + 32)
             verticalArrangement = Arrangement.spacedBy(28.dp),
         ) {
-            SubHeader("Auto", "Serwis", onBack)
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                SubHeader("Auto", "Serwis", onBack)
+                Spacer(Modifier.weight(1f))
+                entry()   // „Błędy sterowników · 3 ›” (DtcScreen.kt)
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(96.dp)) {
                 services.chunked((services.size + 1) / 2).forEach { col ->
                     Column(Modifier.width(600.dp), verticalArrangement = Arrangement.spacedBy(36.dp)) {

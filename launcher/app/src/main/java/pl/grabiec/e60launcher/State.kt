@@ -17,6 +17,8 @@ enum class Sub(val parent: Screen) {
     AUTO_SETTINGS(Screen.AUTO),
     AUTO_COMPUTER(Screen.AUTO),
     AUTO_SERVICE(Screen.AUTO),
+    /** Auto › Serwis › Błędy sterowników (DtcScreen.kt). */
+    AUTO_DTC(Screen.AUTO),
     /** Ekran Sport: obroty, moc, moment, temperatury (Sport.kt). */
     AUTO_SPORT(Screen.AUTO),
     /** Radio FM / AM (tuner KSW), RadioScreen.kt – rozmiar M obok mapy. */

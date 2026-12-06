@@ -54,6 +54,8 @@ class MainActivity : ComponentActivity() {
     private lateinit var kcan: KCanLink
     private lateinit var diag: KCanDiag
     private lateinit var ihka: IhkaPoller
+    /** Błędy sterowników (Dtc.kt): skan, odczyt, zapamiętana lista. */
+    private lateinit var dtc: DtcScanner
     /** Ostatni stan z 0x338 dla każdego CC-ID (02 aktywny, 04 przywołany, 01 zgaszony). */
     private val ccState = java.util.concurrent.ConcurrentHashMap<Int, Int>()
     /** Lista aktywnych CC z 0x336 (strona → CC-ID) i ich suma. */
@@ -193,6 +195,12 @@ class MainActivity : ComponentActivity() {
         diagDebug = diag.registerDebug(this)
         // Nastawy temperatur i dmuchawa z panelu klimy – stały odczyt co 0,5 s, gdy launcher widoczny (onStart / onStop)
         ihka = IhkaPoller(diag) { lid, d -> runOnUiThread { KCanDecode.ihka(lid, d, state.climate) } }
+        dtc = DtcScanner(
+            req = { a, p, t -> diag.request(a, p, t) }, store = DtcPrefs(this),
+            // na czas skanu adapter zostaje w trybie normalnym (bez przełączania co zapytanie); potem jak przed skanem
+            hold = { on -> kcan.holdNormal = on || (ihka.enabled && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)) },
+            post = { r -> runOnUiThread(r) },
+        )
         // Przełącznik w Ustawieniach › Klimatyzacja (z adb: IHKA_POLL zapisuje to samo ustawienie)
         state.settings.onClimateRead = ::setClimateRead
         // Ustawienia auta (CKM): zapis do auta dopiero po teście (Ckm.txEnabled); inaczej wartość wraca do stanu z auta
@@ -204,6 +212,7 @@ class MainActivity : ComponentActivity() {
                 Ckm.fromCar[key]?.let { v -> knobHandler.postDelayed({ s.setFromCar(key, v) }, 600) }
             }
         }
+        diag.onDtcScan = { full -> runOnUiThread { dtc.start(full) } }
         diag.onPollToggle = { on -> runOnUiThread { state.settings.set(CarSettings.K_CLIMATE_READ, if (on) 1 else 0) } }
         loadTimers()
         // Ustawienia z pamięci trwałej; motyw ustawiany przy każdym starcie (tryb nocny systemu nie przetrwa
@@ -516,7 +525,8 @@ class MainActivity : ComponentActivity() {
                             Sub.AUTO_SETTINGS -> AutoSettingsScreen(s.settings) { s.sub = null }
                             Sub.AUTO_COMPUTER -> ComputerScreen(computer, computer.values(car.rangeKm), car.speed,
                                 s.computerTab, { s.computerTab = it }) { s.sub = null }
-                            Sub.AUTO_SERVICE -> ServiceScreen { s.sub = null }
+                            Sub.AUTO_SERVICE -> ServiceScreen(entry = { DtcEntryButton(dtc) { s.open(Sub.AUTO_DTC) } }) { s.sub = null }
+                            Sub.AUTO_DTC -> DtcScreen(dtc, parked = (car.speed ?: 0) == 0) { s.open(Sub.AUTO_SERVICE) }
                             Sub.WEBASTO -> WebastoScreen(s.climate, s.settings, s.control) { s.sub = null }
                             Sub.AUTO_SPORT -> SportScreen(computer, car.speed, car.gear) { s.sub = null }
                             Sub.PARK -> KnobBlock("park", Modifier.fillMaxSize(), modal = true, frame = false,

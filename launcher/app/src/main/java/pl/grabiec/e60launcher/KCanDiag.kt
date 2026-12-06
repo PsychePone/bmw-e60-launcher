@@ -25,8 +25,9 @@ import java.util.Locale
  * (28 bajtów: nastawy, temperatura wnętrza, zewnętrzna, siła nawiewu). Wszystkie to $30 <LID> $01
  * (InputOutputControlByLocalIdentifier, ReportCurrentState) – identyfikatory LID nieznane, do znalezienia skanem.
  *
- * Blokady w kodzie: tylko adres 0x78, tylko usługi odczytu: $1A (identyfikacja), $21 (odczyt po LID),
- * $30 z parametrem $01 (raport stanu). Żadnego sterowania ($30 … $07) ani zapisu.
+ * Blokady w kodzie: panel klimy 0x78 – usługi odczytu $1A (identyfikacja), $21 (odczyt po LID), $30 z parametrem $01
+ * (raport stanu), $18 02 FF FF (błędy). Inne adresy (błędy sterowników, Dtc.kt) – tylko $1A 80 i $18 02 FF FF.
+ * Kasowanie błędów $14 FF FF tylko przy DtcScanner.CLEAR_ENABLED (zgoda Piotra). Żadnego sterowania ($30 … $07).
  *
  * Debug (adb, tylko wersja debug):
  *   adb shell am broadcast -a pl.grabiec.e60launcher.DIAG --es req 1A80           # pojedyncze zapytanie (hex)
@@ -35,6 +36,8 @@ import java.util.Locale
  */
 class KCanDiag(private val send: (List<KCanLink.Tx>) -> Boolean) {
     private val lock = Object()
+    /** Jedno zapytanie naraz (stały odczyt klimy i skan błędów z dwóch wątków; lock.wait zwalnia tylko `lock`). */
+    private val serial = Object()
     private var expect = -1
     private var total = 0
     private var buf: ByteArrayOutputStream? = null
@@ -74,12 +77,13 @@ class KCanDiag(private val send: (List<KCanLink.Tx>) -> Boolean) {
 
     /** Jedno zapytanie (blokuje, nie na wątku głównym). Zwraca odpowiedź bez adresu i PCI albo null przy braku. */
     fun request(addr: Int, payload: ByteArray, timeoutMs: Long = 1000, quiet: Boolean = false): ByteArray? {
-        require(addr == IHKA) { "diagnostyka: tylko IHKA (0x78)" }
+        require(addr in 0..0xFF) { "diagnostyka: zły adres" }
         require(payload.isNotEmpty() && payload.size <= 6) { "diagnostyka: 1–6 bajtów" }
-        val sid = payload[0].toInt() and 0xff
-        require(sid == 0x1A || sid == 0x21 || (sid == 0x30 && payload.size >= 3 && payload[2].toInt() == 0x01)) {
-            "diagnostyka: dozwolony tylko odczyt (\$1A, \$21, \$30 xx \$01)"
-        }
+        require(allowed(addr, payload)) { "diagnostyka: niedozwolone zapytanie ${payload.hex()} do 0x%02X".format(addr) }
+        synchronized(serial) { return send1(addr, payload, timeoutMs, quiet) }
+    }
+
+    private fun send1(addr: Int, payload: ByteArray, timeoutMs: Long, quiet: Boolean): ByteArray? {
         synchronized(lock) {
             expect = addr; result = null; buf = null; pending = true; this.quiet = quiet
             if (!send(listOf(KCanLink.Tx(0x6F1, byteArrayOf(addr.toByte(), payload.size.toByte()) + payload, log = !quiet)))) {
@@ -116,6 +120,8 @@ class KCanDiag(private val send: (List<KCanLink.Tx>) -> Boolean) {
 
     /** Debug: włączenie / wyłączenie stałego odczytu klimy (IhkaPoller.enabled). */
     var onPollToggle: ((Boolean) -> Unit)? = null
+    /** Debug: skan błędów sterowników (DtcScanner.start). */
+    var onDtcScan: ((Boolean) -> Unit)? = null
 
     /** Odbiornik adb (tylko debug). */
     fun registerDebug(ctx: Context): BroadcastReceiver? {
@@ -133,14 +139,24 @@ class KCanDiag(private val send: (List<KCanLink.Tx>) -> Boolean) {
                     }
                     ACTION_SCAN -> scan(ctx, i.getIntExtra("from", 0), i.getIntExtra("to", 255))
                     ACTION_POLL -> onPollToggle?.invoke(i.getBooleanExtra("on", true))
+                    DtcScanner.ACTION_SCAN -> onDtcScan?.invoke(i.getBooleanExtra("full", false))
                 }
             }
         }
-        ContextCompat.registerReceiver(ctx, r, IntentFilter(ACTION_DIAG).apply { addAction(ACTION_SCAN); addAction(ACTION_POLL) }, ContextCompat.RECEIVER_EXPORTED)
+        ContextCompat.registerReceiver(ctx, r, IntentFilter(ACTION_DIAG).apply { addAction(ACTION_SCAN); addAction(ACTION_POLL); addAction(DtcScanner.ACTION_SCAN) }, ContextCompat.RECEIVER_EXPORTED)
         return r
     }
 
     companion object {
+        /** Odczyt: identyfikacja i błędy wszędzie; reszta usług tylko do panelu klimy; kasowanie za zgodą (CLEAR_ENABLED). */
+        fun allowed(addr: Int, p: ByteArray): Boolean {
+            val h = p.joinToString("") { "%02X".format(it) }
+            if (h == "1A80" || h == "1802FFFF") return true
+            if (h == "14FFFF") return DtcScanner.CLEAR_ENABLED
+            if (addr != IHKA) return false
+            val sid = p[0].toInt() and 0xff
+            return sid == 0x1A || sid == 0x21 || (sid == 0x30 && p.size >= 3 && p[2].toInt() == 0x01)
+        }
         private const val TAG = "E60Diag"
         const val TESTER = 0xF1
         const val IHKA = 0x78

@@ -65,6 +65,31 @@ class ShotsTest {
         AutoScreen(services = SERVICE_DEMO.map { if (it.name == "Płyn hamulcowy") it.copy(due = "za miesiąc", left = .05f) else it })
     }
     @Test fun autoSerwis() = shot(Screen.AUTO, "AUTO_SERWIS") { _, _ -> ServiceScreen {} }
+
+    // Błędy sterowników (DtcScreen.kt) – stany jak w FigCraft (rząd y 11592); baza tekstów z src/model, gdy jest
+    private fun dtc(list: String?, time: Long = 0L) = DtcScanner(req = { _, _, _ -> null }, store = object : DtcStore {
+        override fun load() = list to time
+        override fun save(list: String, time: Long) {}
+    }, log = {}).apply {
+        db = java.io.File("src/model/assets/dtc/dtc_db.json").takeIf { it.exists() }?.let { DtcDb(org.json.JSONObject(it.readText())) }
+    }
+    private val dtcList = "78:0791:9C5C/61,9C4E/21;70:07B0:9C10/21;00:0BD0:;01:0A70:;40:0690:;60:06E0:;72:0BB0:;63:0B10:;65:0C40:"
+    @Test fun autoSerwisWejscieBledy() = shot(Screen.AUTO, "AUTO_SERWIS_BLEDY") { _, _ ->
+        ServiceScreen(entry = { DtcEntryButton(dtc(dtcList, 1L)) {} }) {}
+    }
+    @Test fun dtcPierwsze() = shot(Screen.AUTO, "DTC_PIERWSZE") { _, _ -> DtcScreen(dtc(null), true) {} }
+    @Test fun dtcSzukanie() = shot(Screen.AUTO, "DTC_SZUKANIE") { _, _ ->
+        DtcScreen(dtc(null).apply {
+            phase = DtcScanner.Phase.FINDING; step = 31
+            found = DtcParse.decode("00:0BD0:;01:0A70:;40:0690:;60:06E0:;70:07B0:9C10/21;72:0BB0:?;78:0791:?").let { l ->
+                l.mapIndexed { i, f -> if (i == 5) f.copy(reading = true) else f }
+            }
+        }, true) {}
+    }
+    @Test fun dtcLista() = shot(Screen.AUTO, "DTC_LISTA") { _, _ -> DtcScreen(dtc(dtcList, System.currentTimeMillis()), true) {} }
+    @Test fun dtcBrak() = shot(Screen.AUTO, "DTC_BRAK") { _, _ ->
+        DtcScreen(dtc("00:0BD0:;01:0A70:;40:0690:;60:06E0:;70:07B0:;72:0BB0:;78:0791:", System.currentTimeMillis()), true) {}
+    }
     @Test fun komputer() {
         for (tab in 0..2) shot(Screen.AUTO, "AUTO_KOMPUTER_$tab") { _, _ ->
             val c = Computer(object : Store {

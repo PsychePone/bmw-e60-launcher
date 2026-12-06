@@ -52,7 +52,15 @@ class KCanDiagTest {
         KCanDiag { true }.request(0x78, hex("301307"), 100)                         // $30 … $07 = sterowanie
     }
 
-    @Test(expected = IllegalArgumentException::class) fun innySterownikZablokowany() {
-        KCanDiag { true }.request(0x12, hex("1A80"), 100)
+    @Test(expected = IllegalArgumentException::class) fun innySterownikTylkoIdentIBledy() {
+        KCanDiag { true }.request(0x12, hex("2101"), 100)                           // $21 tylko do panelu klimy
+    }
+
+    @Test fun dozwoloneZapytania() {
+        assertEquals(true, KCanDiag.allowed(0x12, hex("1A80")))
+        assertEquals(true, KCanDiag.allowed(0x60, hex("1802FFFF")))
+        assertEquals(DtcScanner.CLEAR_ENABLED, KCanDiag.allowed(0x78, hex("14FFFF")))   // kasowanie = zapis, za zgodą
+        assertEquals(false, KCanDiag.allowed(0x60, hex("301307")))
+        assertEquals(false, KCanDiag.allowed(0x78, hex("301307")))
     }
 }

@@ -12,7 +12,7 @@ import java.io.File
  */
 object SettingsBackup {
     /** Pliki SharedPreferences w kopii – bez „aktualizacja” (token) i „mapdisplay” (stan pomocnika, nie ustawienia). */
-    val FILES = listOf("ustawienia", "komputer", "aplikacje", "kcan", "muzyka", "kamera_kalibracja")
+    val FILES = listOf("ustawienia", "komputer", "aplikacje", "kcan", "muzyka", "kamera_kalibracja", DtcPrefs.PREFS)
     const val FILE = "e60-ustawienia.json"
 
     fun file(ctx: Context): File = File(ctx.getExternalFilesDir(null) ?: ctx.filesDir, FILE)
