@@ -23,3 +23,6 @@ cd link && ./gradlew assembleDebug
 Szczegóły (emulator 1280×480, wgrywanie na radio, uprawnienia przez adb): `CLAUDE.md`, `START.md`.
 
 **Uwaga:** projekt jest pisany pod jedno konkretne auto i radio. Nadawanie na K-CAN zmienia stan auta – rób to tylko, jeśli wiesz, co robisz.
+
+## Licencja
+Apache License 2.0 – plik [LICENSE](LICENSE). Kod przekaźnika i tunelu w `launcher/.../vpn/` i `link/.../relay/` pochodzi z [gnirehtet](https://github.com/Genymobile/gnirehtet) (Genymobile, Apache 2.0, licencja w tych katalogach).
