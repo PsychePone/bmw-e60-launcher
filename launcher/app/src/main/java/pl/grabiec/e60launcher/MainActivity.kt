@@ -89,9 +89,15 @@ class MainActivity : ComponentActivity() {
         media = MediaRepo(applicationContext)
         startMusicResume()
         // Aktualizacje same (Piotr, 20.11.2026): sprawdzenie minutę po starcie i co 6 h; gdy jest nowa wersja – powiadomienie
-        // (Updater), instalacja jednym kliknięciem w Ustawienia › Aplikacje radia › Aktualizacja launchera (nie w trakcie jazdy samo)
+        // (Updater) i instalacja sama na postoju w Wi-Fi (06.12.2026) albo kliknięciem w Ustawienia › Aplikacje radia › Aktualizacja launchera
         knobHandler.postDelayed(object : Runnable {
-            override fun run() { Updater.check(this@MainActivity, lifecycleScope); knobHandler.postDelayed(this, 6 * 3600_000L) }
+            override fun run() {
+                // Piotr 06.12.2026: instalacja też sama – na postoju, w Wi-Fi bez limitu (Updater.autoInstall)
+                if (Updater.state is Updater.State.Available) Updater.autoInstall(this@MainActivity, lifecycleScope, car.speed)
+                else Updater.check(this@MainActivity, lifecycleScope)
+                val st = Updater.state
+                knobHandler.postDelayed(this, if (st is Updater.State.Available || st is Updater.State.Checking) 60_000L else 6 * 3600_000L)
+            }
         }, 60_000L)
         knobHandler.post(noteRules)
         knobHandler.post(btSource)

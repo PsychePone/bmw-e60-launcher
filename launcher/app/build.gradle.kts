@@ -11,14 +11,26 @@ android {
         applicationId = "pl.grabiec.e60launcher"
         minSdk = 28
         targetSdk = 35
-        versionCode = 9
-        versionName = "0.9"
+        versionCode = 10
+        versionName = "0.10"
         // Domyślnie tylko radio (arm64-v8a) i emulator (x86_64) – jedno APK dla obu, ten sam kod; odpadają
         // armeabi-v7a i x86 (~35 MB bibliotek MapLibre i Filamentu, których nic nie używa; docs/09).
         // Jedno ABI (np. tylko radio): ./gradlew assembleDebug -Pabi=arm64-v8a
         ndk { abiFilters += ((project.findProperty("abi") as String?) ?: "arm64-v8a,x86_64").split(",") }
     }
-    buildTypes { release { isMinifyEnabled = false } }
+    buildTypes {
+        release { isMinifyEnabled = false }
+        // Wydanie na GitHub (publiczne repo bmw-e60-launcher, auto-aktualizacja – Updater.kt): jak debug (ten sam
+        // klucz co launcher na radiu), ale BEZ modelu 3D auta (cudzy mod, nie wolno go rozpowszechniać) i renderów
+        // z niego. Model leży na radiu osobno: /sdcard/Android/data/pl.grabiec.e60launcher/files/car|seat/*.glb
+        // (CarScene.readAsset). Budowanie: ./gradlew assembleGithub -Pabi=arm64-v8a
+        create("github") { initWith(getByName("debug")); matchingFallbacks += "debug" }
+    }
+    // Model 3D i rendery z niego (src/model) – w buildach lokalnych, nie w wydaniu na GitHub
+    sourceSets["debug"].assets.srcDir("src/model/assets")
+    sourceSets["debug"].res.srcDir("src/model/res")
+    sourceSets["release"].assets.srcDir("src/model/assets")
+    sourceSets["release"].res.srcDir("src/model/res")
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true }

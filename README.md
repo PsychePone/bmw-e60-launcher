@@ -10,7 +10,7 @@ Dokumentacja (po polsku): `CLAUDE.md` (architektura i środowisko), `docs/01`–
 
 ## Czego tu nie ma
 To publiczna kopia prywatnego repozytorium, bez plików, których nie można rozpowszechniać:
-- **model 3D auta, kabiny i fotela** (`renders/car2/source`, `launcher/app/src/main/assets/car/*.glb`, `assets/seat/`) – pochodzi z cudzego moda; bez niego ekrany Auto / Komfort / Fotel są bez auta (zapasowe rendery w `res/drawable-nodpi` też zastąpione pustymi obrazami). Skrypty składania i eksportu (`renders/car2/*.py`) są.
+- **model 3D auta, kabiny i fotela** (`renders/car2/source`, `car/e60.glb`, `car/cabin.glb`, `seat/seats.glb`) – pochodzi z cudzego moda; bez niego ekrany Auto / Komfort / Fotel są bez auta (zapasowe rendery w `src/model/res` to puste obrazy). Launcher czyta model z pamięci radia: `/sdcard/Android/data/pl.grabiec.e60launcher/files/car/` i `…/files/seat/` (wgrany raz przez adb, zostaje po aktualizacjach), a gdy go tam nie ma – z `src/model/assets`. Skrypty składania i eksportu (`renders/car2/*.py`) są.
 - **`libcamera_utils.so`** (kamera AIS) – biblioteka z firmware radia KSW; wyciągnij ją z `EventCenter.apk` swojego radia do `launcher/app/src/main/jniLibs/arm64-v8a/`. Bez niej kamera cofania w launcherze jest wyłączona.
 - zrzuty ekranów do testów Paparazzi (`./gradlew recordPaparazziDebug` tworzy je od nowa).
 
@@ -20,6 +20,8 @@ JDK 21, Android SDK (platforma 35):
 cd launcher && ./gradlew assembleDebug
 cd link && ./gradlew assembleDebug
 ```
+Wydanie launchera (bez modelu 3D, tylko radio): `cd launcher && ./gradlew assembleGithub -Pabi=arm64-v8a`. Wydania: [Releases](https://github.com/PsychePone/bmw-e60-launcher/releases) – launcher sprawdza je sam (Ustawienia › Aplikacje radia › Aktualizacja launchera) i instaluje na postoju.
+
 Szczegóły (emulator 1280×480, wgrywanie na radio, uprawnienia przez adb): `CLAUDE.md`, `START.md`.
 
 **Uwaga:** projekt jest pisany pod jedno konkretne auto i radio. Nadawanie na K-CAN zmienia stan auta – rób to tylko, jeśli wiesz, co robisz.

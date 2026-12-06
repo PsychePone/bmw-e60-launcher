@@ -384,8 +384,13 @@ object CarEngine {
         if (drawn < 3) Log.w(TAG, "rozgrzewka: narysowano tylko %d klatek z 3".format(drawn))
     }
 
+    /**
+     * Najpierw plik z pamięci radia (/sdcard/Android/data/pl.grabiec.e60launcher/files/<path>), potem z APK. Wydanie
+     * z GitHuba nie ma modelu 3D (cudzy mod) – na radiu wgrywa się go raz przez adb i zostaje po aktualizacjach.
+     */
     private fun readAsset(context: Context, path: String): ByteBuffer {
-        val bytes = context.assets.open(path).use { it.readBytes() }
+        val f = context.getExternalFilesDir(null)?.let { java.io.File(it, path) }
+        val bytes = if (f != null && f.canRead()) f.readBytes() else context.assets.open(path).use { it.readBytes() }
         return ByteBuffer.allocateDirect(bytes.size).order(ByteOrder.nativeOrder()).put(bytes).also { it.rewind() }
     }
 

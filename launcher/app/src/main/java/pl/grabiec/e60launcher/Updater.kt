@@ -24,8 +24,13 @@ import java.net.URL
  * potem pomocnik map (uid shell / root) robi `pm install -r` i uruchamia launcher od nowa
  * (`MapHelper.T_INSTALL`). Aplikacje nie mają `su`, a zwykła instalacja wymagałaby klikania okna systemu.
  *
- * Repo jest prywatne – API GitHuba wymaga tokenu (fine-grained, tylko odczyt „Contents” tego repo). Token NIE
- * jest w kodzie ani w gicie: Piotr wpisuje go raz przez adb (tylko uid shell / root może go ustawić):
+ * Od 0.10 (06.12.2026) wydania są w publicznym repo bmw-e60-launcher – bez tokenu. Wydanie nie ma modelu 3D
+ * (build `github`, app/build.gradle.kts); model leży na radiu osobno i zostaje po aktualizacji.
+ * Automatycznie (Piotr, 06.12.2026): sprawdzenie minutę po starcie i co 6 h, instalacja sama, gdy auto stoi
+ * i działa pomocnik map – w każdej sieci, także na hotspocie / tunelu telefonu (Piotr: „na hotspocie też”; APK ~80 MB).
+ * Wyłączenie: Ustawienia › Aplikacje radia › Aktualizacja launchera › „Instaluj automatycznie”.
+ *
+ * Inne (np. prywatne) repo z tokenem – przez adb (tylko uid shell / root może je ustawić):
  *   adb shell content call --uri content://pl.grabiec.e60launcher.mapdisplay --method update_token --arg <TOKEN>
  * Inne repo z wydaniami (np. publiczne): `--method update_repo --arg właściciel/nazwa`.
  *
@@ -34,8 +39,10 @@ import java.net.URL
  */
 object Updater {
     private const val TAG = "E60Update"
-    /** Prywatne repo z kodem (Piotr, 20.11.2026: prywatne + token) – wydania `vX.Y` z plikiem APK. */
-    const val DEFAULT_REPO = "(dawne prywatne repo)"
+    /** Publiczne repo (od 0.10) – wydania `vX.Y` z plikiem APK. */
+    const val DEFAULT_REPO = "PsychePone/bmw-e60-launcher"
+    /** Dawne prywatne repo – zapisane na radiu przed 0.10, pomijane. */
+    private const val OLD_REPO = "(dawne prywatne repo)"
     private const val PREFS = "aktualizacja"
 
     sealed interface State {
@@ -55,7 +62,24 @@ object Updater {
         ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName ?: "?"
 
     private fun prefs(ctx: Context) = ctx.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-    fun repo(ctx: Context): String = prefs(ctx).getString("repo", null) ?: DEFAULT_REPO
+    fun repo(ctx: Context): String = prefs(ctx).getString("repo", null)?.takeIf { it != OLD_REPO } ?: DEFAULT_REPO
+
+    fun autoOn(ctx: Context) = prefs(ctx).getBoolean("auto", true)
+    fun setAuto(ctx: Context, on: Boolean) { prefs(ctx).edit().putBoolean("auto", on).apply() }
+
+    /** Co minutę, gdy jest nowa wersja: instaluje sama, jeśli wolno ([speed] = km/h z auta, null = nie wiadomo). */
+    fun autoInstall(ctx: Context, scope: CoroutineScope, speed: Int?) {
+        val a = state as? State.Available ?: return
+        val why = when {
+            !autoOn(ctx) -> "wyłączona"
+            speed != null && speed > 0 -> "auto jedzie"
+            !MapDisplay.connected.value -> "pomocnik map nie działa"
+            else -> null
+        }
+        if (why != null) { Log.i(TAG, "automatyczna instalacja ${a.version} czeka: $why"); return }
+        Log.i(TAG, "automatyczna instalacja ${a.version}")
+        install(ctx, scope)
+    }
     fun hasToken(ctx: Context) = prefs(ctx).getString("token", null) != null
 
     /** Z MapDisplayProvider (adb, uid shell / root) albo z pola w Ustawieniach (wklejony na radiu). Token nigdy nie trafia do logu. */
@@ -77,7 +101,8 @@ object Updater {
             setRequestProperty("X-GitHub-Api-Version", "2022-11-28")
             setRequestProperty("User-Agent", "e60-launcher")
             val t = prefs(ctx).getString("token", null)
-            if (auth && t != null) setRequestProperty("Authorization", "Bearer $t")
+            // publiczne repo bez tokenu (stary token do prywatnego repo mógł wygasnąć – 401)
+            if (auth && t != null && repo(ctx) != DEFAULT_REPO) setRequestProperty("Authorization", "Bearer $t")
         }
 
     fun check(ctx: Context, scope: CoroutineScope) {

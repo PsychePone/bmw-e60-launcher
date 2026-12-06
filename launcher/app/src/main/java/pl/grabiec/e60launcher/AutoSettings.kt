@@ -577,12 +577,16 @@ private fun UpdateRows() {
             is Updater.State.Error -> st.msg
         }
         if (status != null) ListRow(status)
+        var auto by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(Updater.autoOn(ctx)) }
+        ListRow("Instaluj automatycznie", if (auto) "Wł. – na postoju" else "Wył.") { auto = !auto; Updater.setAuto(ctx, auto) }
         // Token zawsze widoczny jako stan (Piotr 24.11.2026: na radiu nie było pola – token był już zapisany,
         // a pole znikało bez śladu); klik pozwala wkleić nowy, np. gdy GitHub odmawia dostępu.
         var hasToken by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(Updater.hasToken(ctx)) }
         var editToken by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
-        if (hasToken && !editToken) ListRow("Token GitHuba", "zapisany · zmień ›") { editToken = true }
-        else TokenField(ctx) { hasToken = true; editToken = false }
+        if (Updater.repo(ctx) != Updater.DEFAULT_REPO) {   // publiczne repo – bez tokenu
+            if (hasToken && !editToken) ListRow("Token GitHuba", "zapisany · zmień ›") { editToken = true }
+            else TokenField(ctx) { hasToken = true; editToken = false }
+        }
         when (st) {
             is Updater.State.Available -> PrimaryButton("Pobierz i zainstaluj ${st.version}") { Updater.install(ctx, scope) }
             Updater.State.Checking, is Updater.State.Downloading, Updater.State.Installing -> {}
