@@ -703,11 +703,11 @@ class MainActivity : ComponentActivity() {
             if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
                 val canAlive = android.os.SystemClock.uptimeMillis() - lastCanAt < CAN_ALIVE_MS
                 when (event.keyCode) {
-                    KeyEvent.KEYCODE_MEDIA_NEXT -> if (!canAlive) media.next()
-                    KeyEvent.KEYCODE_MEDIA_PREVIOUS -> if (!canAlive) media.prev()
+                    // następny / poprzedni robi radio KSW samo (06.12.2026) – tylko połykamy klawisz
+                    KeyEvent.KEYCODE_MEDIA_NEXT, KeyEvent.KEYCODE_MEDIA_PREVIOUS -> {}
                     else -> media.playPause()
                 }
-                Log.i("E60Media", "klawisz ${KeyEvent.keyCodeToString(event.keyCode)} → telefon (K-CAN ${if (canAlive) "żyje" else "milczy"})")
+                Log.i("E60Media", "klawisz ${KeyEvent.keyCodeToString(event.keyCode)} (K-CAN ${if (canAlive) "żyje" else "milczy"})")
             }
             return true
         }
@@ -915,18 +915,8 @@ class MainActivity : ComponentActivity() {
             val skipRise = skip and wheelSkipPrev.inv()
             wheelSkipPrev = skip
             if (skipRise and 0x01 != 0) runOnUiThread { onWheelPhone() }
-            // 06.12.2026 (Piotr: „next przeskakuje 2 piosenki”): radio KSW przekazuje już klawisze do telefonu samo (AVRCP,
-            // ~0,6 s po ramce K-CAN), więc dwa razy. Wysyłamy tylko, gdy po 1,5 s utwór się nie zmienił (KSW tego nie zrobiło;
-            // 0,8 s było za mało – tytuł z telefonu dochodził później, 0.15).
-            if (skipRise != 0 && media.bt != null) runOnUiThread {
-                fun title() = "${media.bt?.title}|${media.now?.title}"
-                val before = title()
-                knobHandler.postDelayed({
-                    if (title() != before) { Log.i("E60Media", "kierownica: utwór zmieniony przez radio – bez drugiego klawisza"); return@postDelayed }
-                    if (skipRise and 0x20 != 0) { media.next(); Log.i("E60Media", "kierownica: następny → telefon") }
-                    if (skipRise and 0x10 != 0) { media.prev(); Log.i("E60Media", "kierownica: poprzedni → telefon") }
-                }, 1500)
-            }
+            // Następny / poprzedni (0x20 / 0x10): od 06.12.2026 tylko radio KSW – samo wysyła je do telefonu (AVRCP).
+            // Launcher wysyłał drugi raz i przeskakiwały 2 utwory (Piotr: „niech KSW sam steruje BT”).
             val b1 = data.getOrNull(1)?.toInt()?.and(0xFF) ?: return
             val pressed = b1 and 0x51   // 0x01 = głos (mówienie)
             val rising = pressed and wheelPrev.inv()
