@@ -137,7 +137,13 @@ class MainActivity : ComponentActivity() {
             Notifier.post(Note("link:nav", NZone.CONFIRM, NLevel.INFO, "Trasa z telefonu: $dest", showMs = Notifier.CONFIRM_MS))
         }
         // koniec trasy w telefonie: Mapy w kaflu od nowa (helper uruchamia je sam po pustym ekranie) – tylko gdy trasa była z telefonu
-        E60Link.onRouteEnded = { Thread { MapDisplay.rootShell(applicationContext, "am force-stop ${MapDisplay.MAPS}", "koniec trasy z telefonu") }.start() }
+        // Koniec trasy z telefonu: Mapy nie mają polecenia „zakończ nawigację” – zamknięcie i od razu start od nowa w kaflu
+        // (06.12.2026, Piotr: „zamknięcie nawigacji z tel wywala apkę w radiu” – kafel zostawał pusty po force-stop).
+        E60Link.onRouteEnded = { Thread {
+            MapDisplay.rootShell(applicationContext, "am force-stop ${MapDisplay.MAPS}", "koniec trasy z telefonu")
+            Thread.sleep(700)
+            try { MapDisplay.start(MapDisplay.MAPS) } catch (e: Exception) { Log.w("E60Link", "Mapy po końcu trasy: $e") }
+        }.start() }
         // podwójny głos (telefon przez BT + Mapy w radiu): przy trasie z telefonu Mapy w radiu bez dźwięku (appops PLAY_AUDIO),
         // po końcu trasy / utracie telefonu z powrotem. Na starcie zawsze „allow” – zostałoby wyciszone po awarii launchera.
         fun mapsAudio(on: Boolean) = Thread { MapDisplay.rootShell(applicationContext,
