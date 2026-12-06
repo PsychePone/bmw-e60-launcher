@@ -34,7 +34,10 @@ class LinkService : Service() {
         }
     }
 
-    private fun keep() = InCar.bt(this) || Link.connected || Link.status == Link.Status.PAIRING || appOpen
+    // Piotr 06.12.2026: rozłączony Bluetooth auta = koniec sesji (po ~2 min), także gdy telefon i radio są dalej
+    // w jednej sieci Wi-Fi (dom). Samo połączenie z radiem trzyma sesję tylko, gdy auto nie jest jeszcze znane z BT.
+    private fun keep() = InCar.bt(this) || (Link.connected && CarBt.known(this).isEmpty()) ||
+        Link.status == Link.Status.PAIRING || appOpen
 
     override fun onBind(intent: Intent?): IBinder? = null
 
