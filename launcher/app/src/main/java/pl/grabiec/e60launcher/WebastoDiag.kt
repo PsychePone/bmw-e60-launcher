@@ -147,6 +147,9 @@ class WebastoDiag(
     var starts by mutableStateOf<Int?>(null); internal set
     var hours by mutableStateOf<Int?>(null); internal set
     var faults by mutableStateOf<List<DtcFault>?>(null); internal set
+    /** Ostatni odczyt błędów się nie udał – [faults] to lista z [faultsAt]. */
+    var faultsStale by mutableStateOf(false); internal set
+    var faultsAt by mutableStateOf(0L); internal set
     var time by mutableStateOf(0L); internal set
     var message by mutableStateOf<String?>(null); internal set
     // test pracy
@@ -201,12 +204,26 @@ class WebastoDiag(
         val cod = WebastoParse.coding(ask(WebastoParse.Q_CODING))
         val st = WebastoParse.starts(ask(WebastoParse.Q_STARTS))
         val h = WebastoParse.hours(ask(WebastoParse.Q_HOURS))
-        val f = DtcParse.faults(ask(WebastoParse.Q_FAULTS, 1500))
+        val f = readFaults()
         log("stan ${WebastoParse.code(s.state)} (${WebastoParse.stateText(s.state)}), płyn ${s.coolantC} °C, ${"%.1f".format(s.voltage)} V, " +
             "kodowanie $cod, starty $st, godziny $h, błędy ${f?.joinToString { it.codeHex + "/" + "%02X".format(it.status) }}")
         post {
-            responding = true; status = s; relays = rel; coding = cod; starts = st; hours = h; faults = f; time = now()
+            responding = true; status = s; relays = rel; coding = cod; starts = st; hours = h; time = now()
+            // nieudany odczyt błędów nie kasuje ostatniej znanej listy (w aucie 07.12.2026 lista raz była, raz „nie podał”)
+            if (f != null) { faults = f; faultsStale = false; faultsAt = time } else if (faults != null) faultsStale = true
         }
+    }
+
+    /** Błędy (18 02 FF FF): do 3 prób, dłuższy czas; odmowa (7F 18 …) albo cisza → kolejna próba, w logu surowa odpowiedź. */
+    private fun readFaults(): List<DtcFault>? {
+        for (i in 1..3) {
+            if (stopReq) return null
+            val r = ask(WebastoParse.Q_FAULTS, FAULTS_TIMEOUT_MS)
+            DtcParse.faults(r)?.let { return it }
+            log("błędy: próba $i nieudana – ${r?.joinToString(" ") { "%02X".format(it) } ?: "cisza"}")
+            try { Thread.sleep(tickMs * 2 / 5) } catch (_: InterruptedException) { return null }
+        }
+        return null
     }
 
     /** Zdjęcie blokady po nieudanych startach (31 25), potem ponowny odczyt. */
@@ -280,6 +297,7 @@ class WebastoDiag(
     companion object {
         const val SGBD = "SHZH_E65"
         const val TIMEOUT_MS = 1000L
+        const val FAULTS_TIMEOUT_MS = 2500L
         const val TEST_MS = 180_000L
         const val TEST_MAX_MS = 210_000L
     }

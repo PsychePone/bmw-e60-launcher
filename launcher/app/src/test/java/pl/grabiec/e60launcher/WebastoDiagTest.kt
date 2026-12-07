@@ -72,6 +72,26 @@ class WebastoDiagTest {
         assertFalse(sent.any { it.startsWith("31") })           // odczyt niczego nie uruchamia
     }
 
+    @Test fun nieudanyOdczytBledowZostawiaOstatniaListe() {
+        val sent = java.util.concurrent.CopyOnWriteArrayList<String>()
+        var faultsOk = true
+        val base = mapOf("2104" to "61 04 BE A3 31 6C 00 00", "300201" to "70 02 01 10")
+        val d = WebastoDiag({ a, p, t ->
+            val k = p.joinToString("") { "%02X".format(it) }
+            if (k == "1802FFFF") { sent += k; hex(if (faultsOk) "58 02 9B 32 61 9B 28 61" else "7F 18 21") }
+            else answers(base, sent)(a, p, t)
+        }, hold = {}, post = { it.run() }, log = {}, tickMs = 1)
+        d.read(); waitIdle(d)
+        assertEquals(listOf(0x9B32, 0x9B28), d.faults!!.map { it.code })
+        assertFalse(d.faultsStale)
+        faultsOk = false; sent.clear()
+        d.read(); waitIdle(d)
+        assertEquals(3, sent.count { it == "1802FFFF" })            // trzy próby
+        assertEquals(listOf(0x9B32, 0x9B28), d.faults!!.map { it.code })   // lista nie znika
+        assertTrue(d.faultsStale)
+        assertEquals(150, d.status!!.coolantC)                      // 0xBE − 40, jak w aucie 07.12.2026
+    }
+
     @Test fun brakOdpowiedzi() {
         val sent = java.util.concurrent.CopyOnWriteArrayList<String>()
         val d = WebastoDiag(answers(emptyMap(), sent), hold = {}, post = { it.run() }, log = {})

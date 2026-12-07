@@ -244,6 +244,7 @@ private fun StateRight(d: WebastoDiag, modifier: Modifier, onTest: () -> Unit) {
     Column(modifier.fillMaxHeight().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         if (f.isNotEmpty()) {
             SectionLabel("Błędy · ${f.size}")
+            StaleNote(d)
             Spacer(Modifier.height(4.dp))
             f.forEach { FaultRow(d, it) }
             if (d.locked || f.any { it.code == 0x9B29 || it.code == 0x9B2A })
@@ -253,7 +254,7 @@ private fun StateRight(d: WebastoDiag, modifier: Modifier, onTest: () -> Unit) {
             SectionLabel("Historia i błędy")
             InfoRow("Udane uruchomienia", d.starts?.let { "%,d".format(it).replace(',', ' ') } ?: "–")
             InfoRow("Czas pracy", d.hours?.let { "$it h" } ?: "–")
-            InfoRow("Błędy", if (d.faults == null) "nie podał" else "Brak")
+            InfoRow("Błędy", when { d.faults == null -> "nie podał – sprawdź ponownie"; d.faultsStale -> "Brak (odczyt z ${hhmm(d.faultsAt)})"; else -> "Brak" })
             Spacer(Modifier.height(4.dp))
             PrimaryButton("Test: uruchom na 3 min", Modifier.width(450.dp), onClick = onTest)
             Text("Tylko na postoju. Webasto zapali się i samo zgaśnie.", style = ts(14.sp(), C.text3))
@@ -346,6 +347,8 @@ private fun TestRight(d: WebastoDiag, modifier: Modifier) {
         if (d.testResult != null && d.testResult != WebastoDiag.TestResult.FLAME && f.isNotEmpty()) {
             SectionLabel("Błędy · ${f.size}")
             Spacer(Modifier.height(4.dp))
+            StaleNote(d)
+            Spacer(Modifier.height(4.dp))
             f.sortedByDescending { it.present }.forEach { FaultRow(d, it) }
         } else {
             SectionLabel(if (d.testResult == null) "Na żywo" else "Ostatni odczyt")
@@ -354,6 +357,7 @@ private fun TestRight(d: WebastoDiag, modifier: Modifier) {
             InfoRow("Pompka paliwa", s?.let { "%.1f Hz".format(it.pumpHz).replace('.', ',') } ?: "–")
             InfoRow("Płyn · napięcie", s?.let { "${it.coolantC} °C · " + "%.1f V".format(it.voltage).replace('.', ',') } ?: "–")
             if (d.testResult == null) Text("W czasie testu Webasto nie słucha poleceń z auta.", style = ts(14.sp(), C.text3))
+            else if (d.faults == null) InfoRow("Błędy", "nie podał – sprawdź ponownie")
         }
     }
 }
@@ -380,3 +384,11 @@ private fun ConfirmPopup(title: String, body: String, note: String, action: Stri
         }
     }
 }
+
+/** Ostatni odczyt błędów nie przeszedł – lista pochodzi z wcześniejszego. */
+@Composable
+private fun StaleNote(d: WebastoDiag) {
+    if (d.faultsStale) Text("Ostatni odczyt błędów nie przeszedł – lista z ${hhmm(d.faultsAt)}", style = ts(14.sp(), C.warning))
+}
+
+private fun hhmm(t: Long) = java.text.SimpleDateFormat("HH:mm", java.util.Locale.ROOT).format(java.util.Date(t))
