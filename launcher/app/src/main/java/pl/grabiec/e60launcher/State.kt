@@ -14,6 +14,8 @@ enum class Sub(val parent: Screen) {
     SEAT_PASS(Screen.KOMFORT),
     /** Komfort › Webasto (WebastoScreen.kt) – cały ekran. */
     WEBASTO(Screen.KOMFORT),
+    /** Komfort › Webasto › Diagnostyka (WebastoDiagScreen.kt). */
+    WEBASTO_DIAG(Screen.KOMFORT),
     AUTO_SETTINGS(Screen.AUTO),
     AUTO_COMPUTER(Screen.AUTO),
     AUTO_SERVICE(Screen.AUTO),

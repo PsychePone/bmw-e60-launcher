@@ -153,7 +153,7 @@ class KCanDiag(private val send: (List<KCanLink.Tx>) -> Boolean) {
             val h = p.joinToString("") { "%02X".format(it) }
             if (h == "1A80" || h == "1802FFFF") return true
             if (h == "14FFFF") return DtcScanner.CLEAR_ENABLED
-            if (EngineDiag.allowed(addr, p)) return true
+            if (EngineDiag.allowed(addr, p) || WebastoParse.allowed(addr, p)) return true
             if (addr != IHKA) return false
             val sid = p[0].toInt() and 0xff
             return sid == 0x1A || sid == 0x21 || (sid == 0x30 && p.size >= 3 && p[2].toInt() == 0x01)

@@ -57,6 +57,9 @@ class MainActivity : ComponentActivity() {
     private lateinit var ihka: IhkaPoller
     private lateinit var engine: EnginePoller
     @Volatile private var engineHold = false
+    @Volatile private var webastoHold = false
+    private lateinit var webasto: WebastoDiag
+    @Volatile private var lastGear: String? = null
     /** Błędy sterowników (Dtc.kt): skan, odczyt, zapamiętana lista. */
     private lateinit var dtc: DtcScanner
     /** Ostatni stan z 0x338 dla każdego CC-ID (02 aktywny, 04 przywołany, 01 zgaszony). */
@@ -201,13 +204,19 @@ class MainActivity : ComponentActivity() {
         dtc = DtcScanner(
             req = { a, p, t -> diag.request(a, p, t) }, store = DtcPrefs(this),
             // na czas skanu adapter zostaje w trybie normalnym (bez przełączania co zapytanie); potem jak przed skanem
-            hold = { on -> kcan.holdNormal = on || engineHold || (ihka.enabled && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)) },
+            hold = { on -> kcan.holdNormal = on || engineHold || webastoHold || (ihka.enabled && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)) },
             post = { r -> runOnUiThread(r) },
         )
         // Silnik i skrzynia na ekranie Sport (Ustawienia › Jazda, docs/15) – co 2 s, gdy Sport otwarty
         engine = EnginePoller(
             req = { a, p, t -> diag.request(a, p, t, quiet = true) },
-            hold = { on -> engineHold = on; kcan.holdNormal = on || (ihka.enabled && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)) },
+            hold = { on -> engineHold = on; kcan.holdNormal = on || webastoHold || (ihka.enabled && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)) },
+            post = { r -> runOnUiThread(r) },
+        )
+        // Komfort › Webasto › Diagnostyka (WebastoDiag.kt) – odczyt na wejście, odblokowanie / test za potwierdzeniem
+        webasto = WebastoDiag(
+            req = { a, p, t -> diag.request(a, p, t, quiet = true) },
+            hold = { on -> webastoHold = on; kcan.holdNormal = on || engineHold || (ihka.enabled && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)) },
             post = { r -> runOnUiThread(r) },
         )
         state.settings.onEngineRead = { on -> engine.enabled = on }
@@ -538,7 +547,8 @@ class MainActivity : ComponentActivity() {
                                 s.computerTab, { s.computerTab = it }) { s.sub = null }
                             Sub.AUTO_SERVICE -> ServiceScreen(entry = { DtcEntryButton(dtc) { s.open(Sub.AUTO_DTC) } }) { s.sub = null }
                             Sub.AUTO_DTC -> DtcScreen(dtc, parked = (car.speed ?: 0) == 0) { s.open(Sub.AUTO_SERVICE) }
-                            Sub.WEBASTO -> WebastoScreen(s.climate, s.settings, s.control) { s.sub = null }
+                            Sub.WEBASTO -> WebastoScreen(s.climate, s.settings, s.control, diag = { WebastoDiagButton(webasto) { s.open(Sub.WEBASTO_DIAG) } }) { s.sub = null }
+                            Sub.WEBASTO_DIAG -> WebastoDiagScreen(webasto, parked = (car.speed ?: 0) == 0) { s.open(Sub.WEBASTO) }
                             Sub.AUTO_SPORT -> {
                                 DisposableEffect(Unit) { engine.visible = true; onDispose { engine.visible = false } }
                                 SportScreen(computer, car.speed, car.gear) { s.sub = null }
@@ -935,6 +945,11 @@ class MainActivity : ComponentActivity() {
             }
             return
         }
+        if (id == 0x1D2) {   // dźwignia, tryb Sport i bieg ze skrzyni – ekran Sport (docs/03)
+            val g = KCanDecode.gearText(data)
+            if (g != lastGear) { lastGear = g; runOnUiThread { EngineLive.gearText = g }; Log.i("E60Gear", "skrzynia: ${g ?: "?"} (${data.joinToString(" ") { "%02X".format(it) }})") }
+            return
+        }
         if (id == 0x0AA) { KCanDecode.rpm(data)?.let(EngineLive::onRpm); return }        // obroty – ekran Sport
         if (id == 0x0A8) { KCanDecode.torqueNm(data)?.let(EngineLive::onTorque); return }  // moment – ekran Sport
         if (id == 0x1D6) {   // klawisze kierownicy: ◆ / ✱ z funkcją z Ustawień (B1: 0x40 ◆, 0x10 ✱; spoczynek C0)
@@ -1246,7 +1261,7 @@ class MainActivity : ComponentActivity() {
         if (on == ihka.enabled) return
         ihka.enabled = on
         Log.i("E60Diag", "stały odczyt klimy: ${if (on) "włączony" else "wyłączony"}")
-        if (!on) { ihka.stop(); kcan.holdNormal = engineHold; state.climate.setpointLive = false; state.climate.fanPct = -1 }
+        if (!on) { ihka.stop(); kcan.holdNormal = engineHold || webastoHold; state.climate.setpointLive = false; state.climate.fanPct = -1 }
         else if (lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)) { kcan.holdNormal = true; ihka.start() }
     }
 

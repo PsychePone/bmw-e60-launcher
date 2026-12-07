@@ -97,7 +97,7 @@
 | Dane | Status |
 |---|---|
 | Prędkość | `0x1A0` |
-| Bieg | `0x304`, `0x3B0` |
+| Bieg | `0x304`, `0x3B0`; dźwignia, bieg i tryb Sport – `0x1D2` (niżej) |
 | Temperatura zewnętrzna | `0x2CA` |
 | Przebieg i zasięg | `0x330` |
 | Paliwo | `0x349` |
@@ -107,6 +107,15 @@
 | Pasy i zajęcie foteli | `0x2FA` |
 | Zapłon | `0x130` |
 | VIN | `0x380` |
+
+### `0x1D2` – dźwignia, bieg, Sport (EGS → zegary, 6 bajtów, ~5 razy/s)
+Opis z otwartej bazy ramek E8x/E9x (opendbc dzid26, `bmw_e9x_e8x.dbc`, „TransmissionDataDisplay”), zgodny z naszym nagraniem E60 w P (`E1 0F FF xC F0 FF`, 18.11.2026):
+- B0 młodszy półbajt = dźwignia: 1 P, 2 R, 4 N, 8 D (0 wył.); starszy = negacja (P → `E1`, D → `78`).
+- B1 starszy półbajt = bieg rzeczywisty + 4 (5 = 1., 10 = 6.; 0 = brak – w P u nas `0`).
+- B3 starszy półbajt = licznik 0–14 (u nas się zgadza); bit 26 (B3, bit 2) = przycisk Sport – w P u nas `1`, do sprawdzenia.
+- B4 bity 0–1 = tryb: 0 normalny (D), 1 Sport (DS), 2 ręczny (M / łopatki); u nas `F0` → 0.
+Do potwierdzenia w jeździe: D, DS, M i zmiany biegów (nagranie `KCAN_LOG`). Odczyt bez nadawania – bez ryzyka.
+W launcherze od 0.23: `KCanDecode.gearText` → kafel „Prędkość · bieg” na ekranie Sport (P / R / N / „D 3” / „DS 4” / „M2”), zmiana w logu `E60Gear`.
 
 ## Nie ruszamy
 Moment obrotowy, hamulce, kierownica, skrzynia, tempomat, DSC (`0x316`), alarm i klakson (`0x2B6`), crash (`0x1FE`).

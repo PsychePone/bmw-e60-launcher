@@ -6,12 +6,15 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -26,7 +29,7 @@ import androidx.compose.ui.unit.dp
  * timerów nie ma na magistrali w znanej formie – zmiana w CCC; wiersze to podgląd z podpowiedzią.
  */
 @Composable
-fun WebastoScreen(c: Climate, settings: CarSettings, control: KCanControl?, onBack: () -> Unit) {
+fun WebastoScreen(c: Climate, settings: CarSettings, control: KCanControl?, diag: (@Composable () -> Unit)? = null, onBack: () -> Unit) {
     val ctx = LocalContext.current
     fun hint(t: String) = Toast.makeText(ctx, t, Toast.LENGTH_SHORT).show()
     val mode = settings.get(K_WEBASTO_MODE, 1)   // 0 ogrzewanie, 1 wentylacja (jedyna, którą launcher umie uruchomić)
@@ -35,7 +38,11 @@ fun WebastoScreen(c: Climate, settings: CarSettings, control: KCanControl?, onBa
             Modifier.at(0, 0).width(1920.dp).height(TILE_H.dp).background(C.surface).padding(56.dp),
             verticalArrangement = Arrangement.spacedBy(28.dp),
         ) {
-            SubHeader("Komfort", "Webasto", onBack)
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                SubHeader("Komfort", "Webasto", onBack)
+                Spacer(Modifier.weight(1f))
+                diag?.invoke()
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(48.dp)) {
                 Column(Modifier.width(880.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
                     Text("Tryb", style = ts(16.sp(), C.text3))

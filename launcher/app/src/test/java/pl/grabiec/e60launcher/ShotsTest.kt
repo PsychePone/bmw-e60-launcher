@@ -90,6 +90,25 @@ class ShotsTest {
     @Test fun dtcBrak() = shot(Screen.AUTO, "DTC_BRAK") { _, _ ->
         DtcScreen(dtc("00:0BD0:;01:0A70:;40:0690:;60:06E0:;70:07B0:;72:0BB0:;78:0791:", System.currentTimeMillis()), true) {}
     }
+    // Komfort › Webasto › Diagnostyka (WebastoDiagScreen.kt) – stany jak w FigCraft (rząd y 12558)
+    private fun webasto(kind: String) = WebastoDiag({ _, _, _ -> null }, {}, {}, log = {}).apply {
+        db = java.io.File("src/main/assets/dtc/dtc_db.json").takeIf { it.exists() }?.let { DtcDb(org.json.JSONObject(it.readText())) }
+        demo(kind)
+    }
+    @Test fun webastoDiag() {
+        for (k in listOf("sprawne", "zablokowane", "test", "brak", "dogrzewacz")) shot(Screen.KOMFORT, "WEBASTO_DIAG_${k.uppercase()}") { _, _ ->
+            WebastoDiagScreen(webasto(k), parked = true) {}
+        }
+    }
+    @Test fun webastoNieZapalilo() = shot(Screen.KOMFORT, "WEBASTO_DIAG_NIE_ZAPALILO") { _, _ ->
+        WebastoDiagScreen(webasto("test").apply {
+            phase = WebastoDiag.Phase.IDLE; testResult = WebastoDiag.TestResult.NO_FLAME; testElapsedMs = 96_000
+            status = WebastoParse.Status(9, 12.0f, 0x3C, 0, 0, 0f); faults = listOf(DtcFault(0x9B29, 0x21))
+        }, parked = true) {}
+    }
+    @Test fun webastoWejscie() = shot(Screen.KOMFORT, "WEBASTO_WEJSCIE") { s, _ ->
+        WebastoScreen(s.climate, s.settings, null, diag = { WebastoDiagButton(webasto("zablokowane")) {} }) {}
+    }
     @Test fun sportDiagnostyka() = shot(Screen.AUTO, "AUTO_SPORT_DIAG") { _, _ ->
         EngineLive.demo(); EngineDiag.demo()
         val c = Computer(object : Store {

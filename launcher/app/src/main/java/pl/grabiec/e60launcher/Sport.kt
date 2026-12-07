@@ -52,6 +52,8 @@ object EngineLive {
     var peakPowerKw by mutableStateOf(0.0); private set
     var peakTorqueNm by mutableStateOf(0.0); private set
     var peakRpm by mutableStateOf(0); private set
+    /** Dźwignia, tryb i bieg z `0x1D2` („D 3”, „DS 3”, „M3”, „P”) – KCanDecode.gearText. */
+    var gearText by mutableStateOf<String?>(null)
 
     @Volatile private var rawRpm: Int? = null
     @Volatile private var rawTorque: Double? = null
@@ -97,7 +99,7 @@ object EngineLive {
     }
 
     // --- dane przykładowe (Paparazzi / podgląd) ---
-    fun demo() { rpm = 4200; torqueNm = 288.0; powerKw = 126.6; peakPowerKw = 182.0; peakTorqueNm = 298.0; peakRpm = 6500; sprintMs = 6900 }
+    fun demo() { gearText = "DS 3"; rpm = 4200; torqueNm = 288.0; powerKw = 126.6; peakPowerKw = 182.0; peakTorqueNm = 298.0; peakRpm = 6500; sprintMs = 6900 }
 
     // Skale dla N52B30 (530i E60 przedlift, 03/2005–03/2007): 190 kW (258 KM) przy 6600 obr/min, 300 Nm przy
     // 2500–4000 obr/min, czerwone pole od 7000 obr/min. Skala z małym zapasem, żeby maksimum nie było końcem łuku.
@@ -153,7 +155,7 @@ fun SportScreen(computer: Computer, speedKmh: Int?, gear: Gear? = null, onBack: 
                     SportTile("Płyn chłodzący", t(computer.coolantC), tu, warn = (computer.coolantC ?: 0) >= 115)
                     // bieg z EventCenter (P / N / D / R) obok prędkości – Piotr, 20.11.2026
                     SportTile("Prędkość · bieg", speedKmh?.let { "%d".format(Math.round(u.speed(it.toDouble()))) } ?: "–",
-                        u.speedUnit + (gear?.let { " · ${it.name}" } ?: ""))
+                        u.speedUnit + ((EngineLive.gearText ?: gear?.name)?.let { " · $it" } ?: ""))
                     SportTile("0–100 km/h", when {
                         EngineLive.sprintRunning -> "…"
                         else -> EngineLive.sprintMs?.let { "%.1f".format(it / 1000.0).replace('.', ',') } ?: "–"

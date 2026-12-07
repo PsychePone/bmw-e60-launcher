@@ -108,3 +108,21 @@ Wszystko poniżej to **tylko odczyt** na tym samym `0x6F1` co skan błędów (be
 - `EnginePoller`: co 2 s, tylko gdy włączone w Ustawieniach › Jazda („Odczyt silnika i skrzyni na ekranie Sport”, domyślnie wył.), Sport otwarty i launcher widoczny; adapter w tym czasie w trybie normalnym. Log `E60Diag` „silnik/skrzynia: …” co ~30 s.
 - Sport: kafel „Skrzynia” (ostrzeżenie od 120 °C), olej z DME, gdy z `0x1D0` nic nie przychodzi, linia „Napięcie … · poziom oleju … mm” obok tytułu.
 - Do sprawdzenia w aucie: czy DME i EGS (PT-CAN) odpowiadają na K-CAN przez bramkę, czy wartości mają sens (skrzynia po jeździe 70–90 °C, napięcie ~14 V przy pracującym silniku), czy nie wracają fałszywe „drzwi otwarte”.
+
+### W launcherze (0.23): diagnostyka Webasto – w aucie niesprawdzone
+Komfort › Webasto › „Diagnostyka ›” (`WebastoDiag.kt`, `WebastoDiagScreen.kt`, projekt FigCraft rząd y 12558). Moduł `SHZH_E65`, adres `0x7A`, zapytania z kodu jobów (BEST2):
+
+| Co | Usługa | Odpowiedź |
+|---|---|---|
+| Stan pracy (`STATUS_LESEN`) | `21 04` | `61 04` + płyn (B2 − 40 °C), napięcie (B3 × 0,06826 V), stan (B4, tabela `ZUSTANDTEXTE`), dmuchawa % (B5), świeca % (B6), pompka (10000 / B7 / 100 Hz) |
+| Przekaźniki / płomień | `30 02 01` | `70 02 01 xx`: 0x01 grzanie, 0x04 pompka paliwa, 0x08 pompa wody, 0x10 dmuchawa, 0x20 świeca, 0x40 zawór, 0x80 płomień |
+| Kodowanie | `22 30 00` | B3: bit 0 = ogrzewanie postojowe (0 = tylko dogrzewacz), bit 7 = wyłączone |
+| Udane starty / godziny | `21 03` / `21 02` | B6·256 + B5 / B7·256 + B6 |
+| Błędy | `18 02 FF FF` | jak w skanie (`DtcParse`); teksty z `dtc_db` (`SHZH_E65`) |
+| **Odblokowanie** (blokada HGV po nieudanych startach, błąd 9B2E) | `31 25` | `71 …` = przyjęte |
+| **Test pracy** wł. / wył. | `31 21` / `31 22` | `71 …`; potem co 1 s stan i przekaźniki, koniec po zgaśnięciu (po 20 s), stopie albo 3,5 min |
+
+- Wejście = tylko odczyt (stan zapytany do 3 razy; brak odpowiedzi → ekran „Webasto nie odpowiada” z listą do sprawdzenia).
+- Odblokowanie i test: popup z potwierdzeniem, przycisk tylko na postoju (prędkość 0). W teście ekran pokazuje etapy rozruchu (przedmuch → żarzenie → paliwo → płomień), czas płomienia i wartości na żywo; wynik: płomień po N s / nie zapaliło (z błędami i podpowiedziami) / polecenie odrzucone.
+- `KCanDiag.allowed` przepuszcza do `0x7A` tylko te usługi; inne testy wykonawcze (`31 23`…) i zapis kodowania są zablokowane. Adapter w trybie normalnym na czas odczytu / testu. Log `E60Webasto`.
+- Do sprawdzenia w aucie: czy `0x7A` odpowiada, stan i kodowanie, potem (na zewnątrz, ≥ ¼ baku) odblokowanie i test.

@@ -64,6 +64,29 @@ object KCanDecode {
      * (`mapa-2`) 87 / 84 °C; 19.11 na postoju 69 / 64 °C. Fabryczne radio i zegary E60 tego nie pokazują.
      * 0xFF = brak wartości. Zwraca (płyn, olej).
      */
+    /**
+     * `0x1D2` dane skrzyni dla zegarów (EGS, ~5/s) – opis z opendbc E8x/E9x „TransmissionDataDisplay”, zgodny z nagraniem
+     * E60 w P (docs/03): B0 młodszy półbajt = dźwignia (1 P, 2 R, 4 N, 8 D), starszy = jego negacja; B1 starszy półbajt =
+     * bieg + 4 (5 = 1.); B4 bity 0–1 = tryb (0 D, 1 Sport, 2 ręczny). Zwraca tekst jak na zegarach: „P”, „D 3”, „DS 3”, „M3”.
+     * W jeździe niesprawdzone.
+     */
+    fun gearText(d: ByteArray): String? {
+        if (d.size < 5) return null
+        val b0 = u(d, 0)
+        val lever = b0 and 0xF
+        if (b0 shr 4 != lever xor 0xF) return null
+        val gear = ((u(d, 1) shr 4) - 4).takeIf { it in 1..6 }
+        return when (lever) {
+            1 -> "P"; 2 -> "R"; 4 -> "N"
+            8 -> when (u(d, 4) and 3) {
+                1 -> "DS" + (gear?.let { " $it" } ?: "")
+                2 -> "M" + (gear?.toString() ?: "")
+                else -> "D" + (gear?.let { " $it" } ?: "")
+            }
+            else -> null
+        }
+    }
+
     fun engineTemps(d: ByteArray): Pair<Int?, Int?>? {
         if (d.size < 2) return null
         fun t(i: Int) = u(d, i).takeIf { it != 0xFF && it != 0 }?.minus(48)

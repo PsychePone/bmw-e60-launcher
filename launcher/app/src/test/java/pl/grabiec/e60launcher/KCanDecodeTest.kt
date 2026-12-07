@@ -145,4 +145,14 @@ class KCanDecodeTest {
     @Test fun tripAverages() {
         assertEquals(25.1 to 19.0, KCanDecode.tripAverages(hex("FBE00BFDC009E5")))
     }
+    /** 0x1D2: P z nagrania 18.11.2026, reszta wg opendbc E9x (docs/03). */
+    @Test fun skrzyniaBieg() {
+        assertEquals("P", KCanDecode.gearText(hex("E10FFFDCF0FF")))
+        assertEquals("D 3", KCanDecode.gearText(hex("787FFF0CF0FF")))
+        assertEquals("DS 4", KCanDecode.gearText(hex("788FFF0CF1FF")))
+        assertEquals("M2", KCanDecode.gearText(hex("786FFF0CF2FF")))
+        assertEquals("D", KCanDecode.gearText(hex("780FFF0CF0FF")))
+        assertEquals("R", KCanDecode.gearText(hex("D20FFF0CF0FF")))
+        assertEquals(null, KCanDecode.gearText(hex("710FFF0CF0FF")))   // zła negacja
+    }
 }
