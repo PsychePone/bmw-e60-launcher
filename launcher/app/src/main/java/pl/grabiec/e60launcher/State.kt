@@ -78,6 +78,13 @@ class Climate {
     var recircAuto by mutableStateOf(false)
     /** Wentylacja postojowa (Webasto „Independent ventilation") pracuje. */
     var webastoVent by mutableStateOf(false)
+    /** Ogrzewanie postojowe pracuje – z `0x2F0` B0 bity 0–1 (hipoteza, tylko wentylację widzieliśmy w nagraniu). */
+    var webastoHeat by mutableStateOf(false)
+    /** Ostatnie polecenie Webasto z launchera – czekamy na potwierdzenie w `0x2F0` (WebastoAck). */
+    data class WebastoTarget(val heat: Boolean, val on: Boolean, val at: Long)
+    var webastoTarget by mutableStateOf<WebastoTarget?>(null)
+    /** Webasto pracuje (wentylacja albo grzanie). */
+    val webastoOn get() = webastoVent || webastoHeat
     /** Timery Webasto: godzina i wł./wył. – znane dopiero po zmianie w CCC. */
     var timer1 by mutableStateOf<Pair<String, Boolean>?>(null)
     var timer2 by mutableStateOf<Pair<String, Boolean>?>(null)

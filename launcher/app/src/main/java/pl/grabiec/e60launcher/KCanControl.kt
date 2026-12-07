@@ -56,6 +56,14 @@ object KCanFrames {
         KCanLink.Tx(0x2A2, b(if (on) 0xC9 else 0xC5, 0xFC), 200), KCanLink.Tx(0x2A2, b(0xC0, 0xFC)),
     )
 
+    /**
+     * Ogrzewanie postojowe Webasto (0x2A2): wł. = C6 – tak wysyła CCC (nagranie 18.11.2026, docs/03; CCC powtarza je,
+     * dopóki Webasto nie potwierdzi). Wył. = C5 jak przy wentylacji (hipoteza: wspólne „wyłącz”, do sprawdzenia w aucie).
+     */
+    fun webastoHeat(on: Boolean) = listOf(
+        KCanLink.Tx(0x2A2, b(if (on) 0xC6 else 0xC5, 0xFC), 200), KCanLink.Tx(0x2A2, b(0xC0, 0xFC)),
+    )
+
     /** Ustawienie zegara i daty auta (0x39E), układ jak 0x2F8. */
     fun clock(h: Int, m: Int, s: Int, day: Int, month: Int, year: Int) =
         KCanLink.Tx(0x39E, b(h, m, s, day, (month shl 4) or 0x0F, year and 0xFF, year shr 8, 0xF2))
@@ -118,7 +126,9 @@ class KCanControl(private val link: KCanLink, private val c: Climate) {
 
     fun autoProgram(level: Int) = sendLatest(KCanFrames.autoProgram(level))
 
-    fun webastoVent(on: Boolean) = send(KCanFrames.webastoVent(on))
+    fun webastoVent(on: Boolean) { c.webastoTarget = Climate.WebastoTarget(false, on, System.currentTimeMillis()); send(KCanFrames.webastoVent(on)) }
+
+    fun webastoHeat(on: Boolean) { c.webastoTarget = Climate.WebastoTarget(true, on, System.currentTimeMillis()); send(KCanFrames.webastoHeat(on)) }
 
     companion object { const val THROTTLE_MS = 150L }
 

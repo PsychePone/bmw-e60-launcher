@@ -52,6 +52,8 @@ class KCanDecodeTest {
         apply(c, 0x3DF, "9FB9FC"); assertEquals(2, c.autoIntensity)
         apply(c, 0x2F0, "78F0"); assertTrue(c.webastoVent)
         apply(c, 0x2F0, "74F0"); assertFalse(c.webastoVent)
+        assertFalse(c.webastoHeat)
+        apply(c, 0x2F0, "34F0"); assertFalse(c.webastoHeat)
         apply(c, 0x5E2, "1103000104 04FCFF".replace(" ", "")); assertEquals("04:04" to false, c.timer1)
         apply(c, 0x5E2, "110300020202FDFF"); assertEquals("02:02" to true, c.timer2)
     }

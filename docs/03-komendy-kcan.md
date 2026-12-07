@@ -18,7 +18,7 @@
 | Rozdział powietrza kierowca / pasażer | `0x1D8` / `0x1E0` | `0x2E6` / `0x2EA` |
 | Programy dodatkowe: REST, czyli ciepło resztkowe | `0x25C` | `0x2EE` |
 | Webasto, wentylacja postojowa | `0x2A2` | `0x2F0` |
-| Webasto, ogrzewanie postojowe (z nagrania CCC 18.11.2026) | `0x2A2` B0 `C6` (CCC powtarza 4× co ~0,6 s, bo Webasto nie odpowiedziało) | `0x2F0` – przy grzaniu nie zmienił się (Webasto nie ruszyło) |
+| Webasto, ogrzewanie postojowe (z nagrania CCC 18.11.2026) | `0x2A2` B0 `C6` (CCC powtarza 4× co ~0,6 s, bo Webasto nie odpowiedziało) | `0x2F0` – przy grzaniu nie zmienił się (Webasto nie ruszyło). **Launcher 0.25:** przycisk Webasto w trybie Ogrzewanie wysyła `C6` (wył. `C5` – hipoteza); stan grzania = `0x2F0` B0 bity 0–1 (hipoteza), każda zmiana B0 w logu `E60Webasto`; bez potwierdzenia w 5 s komunikat |
 | Timery Webasto (tylko przy zmianie w CCC) | ? – kto nadaje `0x5E2`, nie wiadomo | `0x5E2` `11 03 00 TT HH MM SS FF`: TT timer 1/2, HH:MM, SS `FD` wł. / `FC` wył. (potwierdzone w CCC: 04:04 i 02:02) |
 | Ogrzewanie dodatkowe, pompa wody | `0x2F4` | `0x2EC`, `0x2CF` |
 | Sterowanie zdalne (pilot) | `0x1DA` | |

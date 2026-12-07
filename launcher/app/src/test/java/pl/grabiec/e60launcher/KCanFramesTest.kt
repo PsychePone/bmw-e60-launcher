@@ -29,6 +29,8 @@ class KCanFramesTest {
         assertEquals("3DE#95C0FC", hex(KCanFrames.autoProgram(2)))
         assertEquals(listOf("2A2#C9FC", "2A2#C0FC"), KCanFrames.webastoVent(true).map(::hex))
         assertEquals("2A2#C5FC", hex(KCanFrames.webastoVent(false)[0]))
+        assertEquals(listOf("2A2#C6FC", "2A2#C0FC"), KCanFrames.webastoHeat(true).map(::hex))   // jak CCC, nagranie 18.11.2026
+        assertEquals("2A2#C5FC", hex(KCanFrames.webastoHeat(false)[0]))
         assertEquals("39E#12330012BFEA07F2", hex(KCanFrames.clock(18, 51, 0, 18, 11, 2026)))  // z nagrania CCC
     }
 

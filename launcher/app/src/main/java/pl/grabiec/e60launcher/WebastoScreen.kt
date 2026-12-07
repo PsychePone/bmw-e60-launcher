@@ -47,20 +47,21 @@ fun WebastoScreen(c: Climate, settings: CarSettings, control: KCanControl?, diag
                 Column(Modifier.width(880.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
                     Text("Tryb", style = ts(16.sp(), C.text3))
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        OptionChip("Ogrzewanie postojowe", mode == 0) {
-                            settings.set(K_WEBASTO_MODE, 0)
-                            hint("Ogrzewanie z launchera – po nagraniu ramki startu w aucie; dziś z CCC albo pilota")
-                        }
+                        OptionChip("Ogrzewanie postojowe", mode == 0) { settings.set(K_WEBASTO_MODE, 0) }
                         OptionChip("Wentylacja postojowa", mode == 1) { settings.set(K_WEBASTO_MODE, 1) }
                     }
                     Text("Ogrzewanie grzeje silnik i kabinę. Wentylacja tylko przewietrza kabinę latem.",
                         style = ts(16.sp(), C.text3))
                     Text("Czas pracy", style = ts(16.sp(), C.text3))
                     ListRow("Po uruchomieniu pracuje przez", "jak w CCC") { hint("Czas pracy ustawia się w CCC (Webasto › czas pracy)") }
-                    ListRow(if (c.webastoVent) "Wentylacja pracuje" else "Wentylacja wyłączona", if (c.webastoVent) "Wyłącz" else "Włącz",
-                        selected = c.webastoVent) {
-                        if (control != null) control.webastoVent(!c.webastoVent) else c.webastoVent = !c.webastoVent
-                    }
+                    val heat = mode == 0
+                    val on = if (heat) c.webastoHeat else c.webastoVent
+                    val waiting = c.webastoTarget?.let { it.heat == heat && it.on != on } == true
+                    ListRow(
+                        (if (heat) "Ogrzewanie " else "Wentylacja ") + when { waiting -> if (on) "– wyłączam…" else "– włączam…"; on -> "pracuje"; heat -> "wyłączone"; else -> "wyłączona" },
+                        if (on) "Wyłącz" else "Włącz", selected = on,
+                    ) { webastoToggle(settings, c, control) }
+                    WebastoAck(c)
                 }
                 Column(Modifier.width(880.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
                     Text("Timery", style = ts(16.sp(), C.text3))
@@ -80,3 +81,35 @@ fun WebastoScreen(c: Climate, settings: CarSettings, control: KCanControl?, diag
 
 /** Tryb przycisku Webasto (0 ogrzewanie, 1 wentylacja) – Ustawienia launchera. */
 const val K_WEBASTO_MODE = "webasto_tryb"
+
+/** Przycisk Webasto (Komfort, ekran Webasto): wentylacja albo ogrzewanie wg trybu, wł. ↔ wył. */
+fun webastoToggle(settings: CarSettings, c: Climate, control: KCanControl?) {
+    val heat = settings.get(K_WEBASTO_MODE, 1) == 0
+    val on = !(if (heat) c.webastoHeat else c.webastoVent)
+    when {
+        control == null -> if (heat) c.webastoHeat = on else c.webastoVent = on      // bez K-CAN (emulator)
+        heat -> control.webastoHeat(on)
+        else -> control.webastoVent(on)
+    }
+}
+
+/**
+ * Potwierdzenie z auta (Piotr 24.11.2026): po poleceniu czekamy ~5 s na zmianę `0x2F0`; bez niej komunikat. Webasto
+ * nie potwierdziło grzania też przy poleceniu z CCC (18.11.2026) – wtedy warto zajrzeć do Diagnostyki.
+ */
+@Composable
+fun WebastoAck(c: Climate) {
+    val ctx = LocalContext.current
+    val t = c.webastoTarget
+    val done = t != null && (if (t.heat) c.webastoHeat else c.webastoVent) == t.on
+    androidx.compose.runtime.LaunchedEffect(t, done) {
+        if (t == null) return@LaunchedEffect
+        if (done) { c.webastoTarget = null; return@LaunchedEffect }
+        kotlinx.coroutines.delay(5000)
+        if (c.webastoTarget === t) {
+            c.webastoTarget = null
+            android.util.Log.i("E60Webasto", "brak potwierdzenia: ${if (t.heat) "grzanie" else "wentylacja"} ${if (t.on) "wł." else "wył."}")
+            Toast.makeText(ctx, "Webasto nie potwierdziło" + if (t.on && t.heat) " – sprawdź Webasto › Diagnostyka" else "", Toast.LENGTH_LONG).show()
+        }
+    }
+}

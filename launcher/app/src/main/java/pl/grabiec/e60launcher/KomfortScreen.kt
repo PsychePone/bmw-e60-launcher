@@ -198,15 +198,12 @@ fun KomfortScreen(state: AppState, onSeat: (SeatSide) -> Unit = {}, compact: Boo
             // webasto
             // klik: wentylacja postojowa Webasto wł./wył. (z autem); przytrzymanie albo klik w godzinę – Komfort › Webasto
             val openWebasto = { state.open(Sub.WEBASTO) }
-            // tryb z Komfort › Webasto: wentylacja – wł./wył.; ogrzewanie – startu z launchera jeszcze nie ma (docs/09)
-            val webastoClick: () -> Unit = {
-                if (state.settings.get(K_WEBASTO_MODE, 1) == 0)
-                    android.widget.Toast.makeText(ctx, "Ogrzewanie Webasto – z CCC albo pilota (start z launchera po nagraniu ramki)", android.widget.Toast.LENGTH_SHORT).show()
-                else ctl?.webastoVent(!c.webastoVent)
-            }
+            // tryb z Komfort › Webasto: wentylacja albo ogrzewanie wł./wył. (0x2A2); potwierdzenie z auta – WebastoAck
+            val webastoClick: () -> Unit = { webastoToggle(state.settings, c, ctl) }
+            WebastoAck(c)
             Box(Modifier.at(924.5 - 870, 84).size(88.dp).clip(CircleShape).press(webastoClick, openWebasto, radius = 44.dp),
                 contentAlignment = Alignment.Center) {
-                Icon(painterResource(R.drawable.ic_webasto), null, tint = if (c.webastoVent) C.accent else C.text2, modifier = Modifier.size(40.dp))
+                Icon(painterResource(R.drawable.ic_webasto), null, tint = if (c.webastoOn || c.webastoTarget?.on == true) C.accent else C.text2, modifier = Modifier.size(40.dp))
             }
             val now = java.util.Calendar.getInstance()
             Text(c.webastoText(now.get(java.util.Calendar.HOUR_OF_DAY) * 60 + now.get(java.util.Calendar.MINUTE)), style = ts(18.sp(), C.text2),

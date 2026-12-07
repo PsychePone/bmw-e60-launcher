@@ -1071,11 +1071,16 @@ class MainActivity : ComponentActivity() {
                 return
             }
         }
+        if (id == 0x2F0 && data.isNotEmpty() && (data[0].toInt() and 0xff) != last2F0) {   // Webasto: który bit = grzanie (docs/03)
+            last2F0 = data[0].toInt() and 0xff
+            Log.i("E60Webasto", "0x2F0 B0 = %02X".format(last2F0))
+        }
         runOnUiThread {
             KCanDecode.climate(id, data, state.climate)
             if (id == 0x5E2) saveTimers()
         }
     }
+    @Volatile private var last2F0 = -1
 
     @Volatile private var clockSynced = false
     private var clockNextTry = 0L

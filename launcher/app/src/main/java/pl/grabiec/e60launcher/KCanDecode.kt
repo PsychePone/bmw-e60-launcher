@@ -198,7 +198,10 @@ object KCanDecode {
                 0x5 -> c.autoIntensity = 1
                 0x9 -> c.autoIntensity = 2
             }
-            0x2F0 -> c.webastoVent = bit(d, 0, 3)        // Status_Klima_Standfunktionen: wentylacja postojowa
+            0x2F0 -> {                                   // Status_Klima_Standfunktionen: B0 34 nic, 38/78 wentylacja, 74 wyłączanie
+                c.webastoVent = bit(d, 0, 3)
+                c.webastoHeat = !c.webastoVent && u(d, 0) and 0x03 != 0   // grzanie: hipoteza, do sprawdzenia w aucie (log E60Webasto)
+            }
             0x5E2 -> {                                   // timery Webasto (Dienste_45), tylko przy zmianie w CCC
                 if (u(d, 0) != 0x11 || u(d, 1) != 0x03 || d.size < 7) return false
                 val t = "%02d:%02d".format(u(d, 4), u(d, 5)) to (u(d, 6) == 0xFD)
