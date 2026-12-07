@@ -11,8 +11,8 @@ android {
         applicationId = "pl.grabiec.e60launcher"
         minSdk = 28
         targetSdk = 35
-        versionCode = 26
-        versionName = "0.26"
+        versionCode = 27
+        versionName = "0.27"
         // Domyślnie tylko radio (arm64-v8a) i emulator (x86_64) – jedno APK dla obu, ten sam kod; odpadają
         // armeabi-v7a i x86 (~35 MB bibliotek MapLibre i Filamentu, których nic nie używa; docs/09).
         // Jedno ABI (np. tylko radio): ./gradlew assembleDebug -Pabi=arm64-v8a

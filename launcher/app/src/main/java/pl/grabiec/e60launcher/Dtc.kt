@@ -243,15 +243,22 @@ class DtcScanner(
             if (search) {
                 post { phase = Phase.FINDING; step = 0; found = emptyList(); clearInfo = null }
                 val list = ArrayList<DtcFound>()
+                var misses = 0
                 for ((i, a) in addresses.withIndex()) {
                     if (worker !== me) return
                     post { step = i + 1 }
-                    val d = DtcParse.diagIndex(ask(a, IDENT, IDENT_MS)) ?: continue
-                    log("0x%02X %s: indeks %04X".format(a, dtcModule(a).short, d))
+                    // Każda odpowiedź (też odmowa 7F 1A …) = sterownik jest. W aucie 07.12.2026 skan znalazł tylko 2 –
+                    // wcześniej odpowiedź bez indeksu przepadała bez śladu w logu.
+                    val r = ask(a, IDENT, IDENT_MS)
+                    if (r == null) { misses++; continue }
+                    val d = DtcParse.diagIndex(r) ?: 0
+                    log("0x%02X %s: ".format(a, dtcModule(a).short) +
+                        if (d != 0) "indeks %04X".format(d) else "bez indeksu (${r.joinToString(" ") { "%02X".format(it) }})")
                     val f = readFaults(DtcFound(a, d), me) ?: return
                     list += f
                     post { found = list.toList() }
                 }
+                log("szukanie: ${list.size} odpowiedziało, $misses cisza")
                 finishRound(list)
             } else {
                 val list = found.map { it.copy(faults = null, reading = false, error = false) }.toMutableList()
@@ -325,7 +332,9 @@ class DtcScanner(
         val READ = byteArrayOf(0x18, 0x02, 0xFF.toByte(), 0xFF.toByte())
         val CLEAR = byteArrayOf(0x14, 0xFF.toByte(), 0xFF.toByte())
         /** Sterownik odpowiada w ~25 ms; zapas na ciszę na magistrali. Brak sterownika = pełny limit, stąd krótko. */
-        const val IDENT_MS = 450L
+        const val IDENT_MS = 600L
+        /** Mniej sterowników = najpewniej zapłon wyłączony (większość K-CAN śpi). W E60 z CCC jest ich kilkanaście. */
+        const val FEW = 6
         const val READ_MS = 1500L
         const val ACTION_SCAN = "pl.grabiec.e60launcher.DTC_SCAN"
 

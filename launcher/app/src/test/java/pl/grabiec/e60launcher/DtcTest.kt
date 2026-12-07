@@ -48,6 +48,8 @@ class DtcTest {
                 "78:1802FFFF" -> hex("58 01 9C 5C 61")
                 "60:1A80" -> hex("5A 80 00 00 06 98 31 25 01 01 06 E0")
                 "60:1802FFFF" -> hex("58 00")
+                "12:1A80" -> hex("7F 1A 12")                     // odmowa identyfikacji – sterownik i tak jest
+                "12:1802FFFF" -> hex("58 00")
                 else -> null
             }
         },
@@ -60,16 +62,16 @@ class DtcTest {
         val store = MemStore(); val asked = mutableListOf<String>()
         val s = scanner(store, asked)
         s.start(); waitIdle(s)
-        assertEquals(listOf(0x60, 0x78), s.found.map { it.addr })
+        assertEquals(listOf(0x12, 0x60, 0x78), s.found.map { it.addr })   // 0x12 odmówił 1A 80, ale jest
         assertEquals(1, s.faultCount)
-        assertEquals("60:06E0:;78:0791:9C5C/61", store.list)
+        assertEquals("12:0000:;60:06E0:;78:0791:9C5C/61", store.list)
         assertEquals(1000L, s.time)
         // drugie sprawdzenie: tylko zapamiętane sterowniki, bez szukania
         asked.clear()
         val s2 = scanner(store, asked)
-        assertEquals(2, s2.found.size)
+        assertEquals(3, s2.found.size)
         s2.start(); waitIdle(s2)
-        assertEquals(listOf("60:1802FFFF", "78:1802FFFF"), asked)
+        assertEquals(listOf("12:1802FFFF", "60:1802FFFF", "78:1802FFFF"), asked)
     }
 
     @Test fun kasowanieIPonownyOdczyt() {

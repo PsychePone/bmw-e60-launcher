@@ -189,6 +189,9 @@ private fun ModuleList(scan: DtcScanner, sel: Int?, expanded: Boolean, onToggle:
         Spacer(Modifier.height(21.dp))
         Text("W aucie " + DtcScanner.plural(scan.found.size, "sterownik", "sterowniki", "sterowników") + " (zapamiętane)",
             style = ts(14.sp(), C.text3), modifier = Modifier.padding(start = 24.dp))
+        if (scan.found.size < DtcScanner.FEW && !scan.busy)
+            Text("Mało? Przy wyłączonym zapłonie większość sterowników śpi. Włącz zapłon i szukaj od nowa.",
+                style = ts(14.sp(), C.warning), modifier = Modifier.padding(start = 24.dp, top = 6.dp).width(900.dp))
         if (!scan.busy) Box(Modifier.padding(top = 6.dp).clip(RoundedCornerShape(16.dp)).press({ scan.start(full = true) }).padding(horizontal = 24.dp, vertical = 12.dp)) {
             Text("Szukaj sterowników od nowa", style = ts(14.sp(), C.text2, FontWeight.Medium))
         }
