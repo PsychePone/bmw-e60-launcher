@@ -25,7 +25,7 @@ import androidx.compose.ui.unit.dp
  *
  * Co działa naprawdę: timery czytane z auta (`0x5E2`, przychodzą przy zmianie w CCC – Climate.timer1/2), wentylacja
  * postojowa wł./wył. (`0x2A2`, przycisk na Komforcie). Tryb wybiera, co uruchamia przycisk Webasto na Komforcie –
- * ramki startu ogrzewania jeszcze nie znamy (docs/09), więc dziś ogrzewanie tylko z CCC / pilota. Czasu pracy i zapisu
+ * ogrzewanie: CCC wysyła `0x2A2` B0 `C6` (nagranie 18.11.2026, docs/03) – z launchera po naprawie Webasto i zgodzie Piotra; dziś z CCC / pilota. Czasu pracy i zapisu
  * timerów nie ma na magistrali w znanej formie – zmiana w CCC; wiersze to podgląd z podpowiedzią.
  */
 @Composable

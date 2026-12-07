@@ -219,6 +219,11 @@ class MainActivity : ComponentActivity() {
             hold = { on -> webastoHold = on; kcan.holdNormal = on || engineHold || (ihka.enabled && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)) },
             post = { r -> runOnUiThread(r) },
         )
+        // RPA w Ustawieniach › Opony (Rpa.kt) – odczyt przy wejściu, zerowanie z potwierdzeniem
+        Rpa.req = { a, p, t -> diag.request(a, p, t, quiet = true) }
+        Rpa.hold = { on -> webastoHold = on; kcan.holdNormal = on || engineHold || (ihka.enabled && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)) }
+        Rpa.post = { r -> runOnUiThread(r) }
+        Rpa.parked = { (car.speed ?: 0) == 0 }
         state.settings.onEngineRead = { on -> engine.enabled = on }
         engine.enabled = state.settings.engineRead
         // Przełącznik w Ustawieniach › Klimatyzacja (z adb: IHKA_POLL zapisuje to samo ustawienie)

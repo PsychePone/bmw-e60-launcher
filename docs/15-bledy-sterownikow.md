@@ -126,3 +126,10 @@ Komfort › Webasto › „Diagnostyka ›” (`WebastoDiag.kt`, `WebastoDiagScr
 - Odblokowanie i test: popup z potwierdzeniem, przycisk tylko na postoju (prędkość 0). W teście ekran pokazuje etapy rozruchu (przedmuch → żarzenie → paliwo → płomień), czas płomienia i wartości na żywo; wynik: płomień po N s / nie zapaliło (z błędami i podpowiedziami) / polecenie odrzucone.
 - `KCanDiag.allowed` przepuszcza do `0x7A` tylko te usługi; inne testy wykonawcze (`31 23`…) i zapis kodowania są zablokowane. Adapter w trybie normalnym na czas odczytu / testu. Log `E60Webasto`.
 - Do sprawdzenia w aucie: czy `0x7A` odpowiada, stan i kodowanie, potem (na zewnątrz, ≥ ¼ baku) odblokowanie i test.
+
+### W launcherze (0.24): RPA przez diagnostykę DSC – w aucie niesprawdzone
+Ustawienia › Opony (`Rpa.kt`). Joby z `DSC_60.prg` (DSC `0x29`, PT-CAN – zależy od bramki, jak DME i EGS):
+- `STATUS_RPA` `21 05` → `61 05`: B2 bit 0 kalibracja (Standardisierung) w toku, bit 1 ostrzeżenie; B3 bit 0 faza odrzucenia, bit 1 system aktywny, bit 2 faza ślepa; B4–B5 przejechane od kalibracji; B6–B9 surowe sygnały kół (×8 imp/s); B10–B13 półbajtami 7 zakresów (15 = zakończony): ogólny, 25–110, 110–135, 135–160, 160–185, 185–210, > 210 km/h.
+- `RPA_SCHREIBEN 01` `3B 05 01` „Standardisierung starten” = „Set tyre pressure” w CCC; odpowiedź `7B 05`. Launcher: przycisk „Zapisz ciśnienie w oponach” z potwierdzeniem w miejscu, tylko na postoju; potem ponowny odczyt.
+- Nie ruszamy: `3B 06` (kasowanie danych Fasta), `3B 07–09` (dane kalibracji), `RPA_DEFAULT`, kodowanie RPA. `KCanDiag.allowed` przepuszcza tylko `21 05` i `3B 05 01`.
+- Na K-CAN: `0x31D` Status_Reifenpannenanzeige (DSC → zegary; w nagraniach stale `00 FE`, bez ostrzeżenia), `0x319` Bedienung_Taster_RDC – kandydat na ramkę zerowania z CCC (nienagrane; do nagrania przy „Set tyre pressure” w CCC). Ostrzeżenie RPA i tak przyjdzie jako Check Control.

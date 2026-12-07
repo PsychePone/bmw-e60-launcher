@@ -58,6 +58,10 @@ class ShotsTest {
         ))
     }
     @Test fun autoUstawienia() = shot(Screen.AUTO, "AUTO_USTAWIENIA") { st, _ -> AutoSettingsScreen(st.settings) {} }
+    @Test fun autoUstawieniaOpony() = shot(Screen.AUTO, "AUTO_USTAWIENIA_OPONY") { st, _ ->
+        Rpa.demo(RpaParse.Status(calibrating = true, warning = false, active = true, ranges = listOf(15, 9, 0, 0, 0, 0, 0)))
+        st.settings.category = SETTING_CATEGORIES.indexOfFirst { it.name == "Opony" }; AutoSettingsScreen(st.settings) {}
+    }
     @Test fun autoUstawieniaSwiatla() = shot(Screen.AUTO, "AUTO_USTAWIENIA_SWIATLA") { st, _ ->
         st.settings.category = 2; AutoSettingsScreen(st.settings) {}
     }

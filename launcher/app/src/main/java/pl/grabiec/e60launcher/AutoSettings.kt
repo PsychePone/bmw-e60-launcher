@@ -85,6 +85,8 @@ sealed interface SettingItem {
     data object Bluetooth : SettingItem
     /** BMW Link – telefon, parowanie (E60Link.kt, FigCraft „Auto › Ustawienia – BMW Link”). */
     data object Link : SettingItem
+    /** RPA: stan kalibracji i zerowanie przez diagnostykę DSC (Rpa.kt). */
+    data object Rpa : SettingItem
 }
 
 data class SettingCategory(val name: String, val items: List<SettingItem>)
@@ -161,9 +163,8 @@ val SETTING_CATEGORIES = listOf(
         SettingItem.Desc("Stan czytany z auta; zmiana z launchera po teście w aucie – do tego czasu w CCC."),
     )),
     SettingCategory("Opony", listOf(
-        SettingItem.Rows(listOf(SettingItem.Row("Wskaźnik ciśnienia (RPA)", "rpa", listOf("Aktywny")))),
-        SettingItem.Action("Zapisz ciśnienie w oponach"),
-        SettingItem.Desc("Po dopompowaniu opon albo zmianie koła. Tylko na postoju, z włączonym zapłonem lub silnikiem."),
+        SettingItem.Rpa,
+        SettingItem.Desc("Po dopompowaniu opon albo zmianie koła. Tylko na postoju, z włączonym zapłonem lub silnikiem. Potem auto uczy się ciśnienia w czasie jazdy (kalibracja kończy się po kilkudziesięciu minutach jazdy w różnych prędkościach)."),
     )),
     SettingCategory("Klawisze na kierownicy", listOf(
         SettingItem.Rows(listOf(
@@ -476,6 +477,7 @@ private fun SettingItemView(
         is SettingItem.Logs -> LogsRows(ctx)
         is SettingItem.Bluetooth -> BluetoothRows(ctx)
         is SettingItem.Link -> LinkRows()
+        is SettingItem.Rpa -> RpaRows()
         is SettingItem.Apps -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item.apps.forEach { (label, pkgs) -> ListRow(label, "›") { openApp(ctx, label, pkgs) } }
         }
@@ -493,6 +495,27 @@ private fun BluetoothRows(ctx: Context) {
         ListRow("Sparowane telefony", "›") { openApp(ctx, "Bluetooth", listOf("com.szchoiceway.btsuite")) }
         Text("Klik w telefon łączy albo rozłącza. Nowy telefon: włącz widoczność i wyszukaj radio w telefonie. Lista sparowanych – na razie w aplikacji Bluetooth KSW.",
             style = ts(16.sp(), C.text3))
+    }
+}
+
+/** RPA (Rpa.kt): stan z DSC przy wejściu, zapis ciśnienia z potwierdzeniem w tym samym miejscu. */
+@Composable
+private fun RpaRows() {
+    val preview = androidx.compose.ui.platform.LocalInspectionMode.current
+    androidx.compose.runtime.LaunchedEffect(Unit) { if (!preview) { Rpa.message = null; Rpa.read() } }
+    var confirm by remember { mutableStateOf(false) }
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        val st = Rpa.status
+        ListRow("Wskaźnik ciśnienia (RPA)", Rpa.stateText()) { if (!Rpa.busy) Rpa.read() }
+        if (st != null) ListRow("Zakresy prędkości", "${st.doneCount} z 7 · 25–110 km/h " + if (st.cityDone) "gotowe" else "w toku")
+        if (!confirm) PrimaryButton("Zapisz ciśnienie w oponach") { confirm = true; Rpa.message = null }
+        else Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            PrimaryButton("Tak, ciśnienie jest prawidłowe", accent = true) { confirm = false; Rpa.reset() }
+            PrimaryButton("Anuluj") { confirm = false }
+        }
+        if (confirm) Text("Zapisz tylko po sprawdzeniu ciśnienia we wszystkich kołach – RPA porównuje potem z tym stanem.",
+            style = ts(16.sp(), C.text3))
+        Rpa.message?.let { Text(it, style = ts(16.sp(), if (it.startsWith("Zapisano")) C.text2 else C.warning)) }
     }
 }
 
