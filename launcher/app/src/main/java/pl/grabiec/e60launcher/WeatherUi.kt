@@ -30,7 +30,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
 /*
- * Pogoda na Komforcie (Piotr, 20.11.2026): mała karta w lewym dolnym rogu karty (nie blok pod Webasto – „za dużo
+ * Pogoda na Komforcie (autor, 20.11.2026): mała karta w lewym dolnym rogu karty (nie blok pod Webasto – „za dużo
  * miejsca, wciśnięty na siłę”), klik = popup z prognozą nad kartą. FigCraft: „Komfort – pogoda”, „… prognoza (popup)”.
  * Jednostki 1920 (projekt × 1,5).
  */

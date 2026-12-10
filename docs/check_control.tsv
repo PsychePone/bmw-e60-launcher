@@ -1,5 +1,5 @@
 # Katalog Check Control: CC-ID | modul | priorytet (r = czerwony, y = zolty) | tekst PL | oryginal EN
-# Zrodlo: lista "BMW CCID Code List" z e90post.com/forums/showthread.php?t=658265 (wklejona przez Piotra 17.11.2026).
+# Zrodlo: lista "BMW CCID Code List" z e90post.com/forums/showthread.php?t=658265 (wklejona przez autora 17.11.2026).
 # Lista jest wspolna dla BMW 2003-2016, NIE zweryfikowana na E60. Priorytety nadane przez nas (tekst listy ich nie ma).
 # Po zmianie: python launcher/tools/build_cc_catalog.py  (generuje launcher/app/src/main/assets/check_control.json)
 # Ten sam CC-ID kilka razy w zrodle: zostaje pierwszy wpis, reszta w polu "alt" (patrz docs/06).

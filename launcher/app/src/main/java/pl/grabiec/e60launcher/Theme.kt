@@ -40,7 +40,7 @@ object C {
     val accent = Color(0xFF3E6AE1)
     val accentPressed = Color(0xFF2E52B8)
     val onAccent = Color.White
-    // jasny: biały – w FigCraft zmienna `dock` miała ten sam kolor co karty (#F4F4F4), dock się nie odcinał (Piotr, 19.11.2026)
+    // jasny: biały – w FigCraft zmienna `dock` miała ten sam kolor co karty (#F4F4F4), dock się nie odcinał (autor, 19.11.2026)
     val dock get() = pick(0xFF181715, 0xFFFFFFFF)
     val heat get() = pick(0xFFE8833A, 0xFFD9702A)
     val warning get() = pick(0xFFE8B23A, 0xFFB7791F)

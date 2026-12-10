@@ -223,7 +223,7 @@ class Computer(
 
         /**
          * W aplikacji: gong i karta w strefie auta (Z1, docs/12) – zostaje, dopóki prędkość nie spadnie poniżej limitu
-         * (Piotr 24.11.2026: ostrzeżenie o prędkości; wcześniej tylko Toast).
+         * (autor 24.11.2026: ostrzeżenie o prędkości; wcześniej tylko Toast).
          */
         fun create(ctx: Context): Computer {
             return Computer(PrefsStore(ctx.applicationContext), alert = { limit ->

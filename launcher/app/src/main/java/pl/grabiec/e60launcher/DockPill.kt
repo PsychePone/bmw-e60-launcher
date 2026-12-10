@@ -2,7 +2,7 @@ package pl.grabiec.e60launcher
 
 /**
  * Co pokazuje kafel w docku obok ikony Start: muzykę („Teraz gra”), nawigację (manewr) czy nic
- * (Piotr, 19.11.2026: „wykminić logikę, kiedy wyświetla się muzyka, a kiedy navi”). Zasady, od najważniejszej:
+ * (autor, 19.11.2026: „wykminić logikę, kiedy wyświetla się muzyka, a kiedy navi”). Zasady, od najważniejszej:
  *  1. Nawigacja nieaktywna albo mapa widoczna (manewr widać na mapie) → muzyka; na Starcie nic (karta muzyki jest na ekranie).
  *  2. Mapa schowana (podstrona / aplikacja na pełnym ekranie) i manewr bliżej niż 300 m (albo odległość nieznana) → nawigacja.
  *  3. Nowy manewr (zmiana instrukcji) w ostatnich 10 s → nawigacja.

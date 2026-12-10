@@ -14,7 +14,7 @@ import java.net.NetworkInterface
 import java.security.SecureRandom
 
 /**
- * Własna sieć Wi-Fi radia dla BMW Link (Piotr 25.11.2026: „zrób hotspot na radiu i połącz się telefonem” – telefon
+ * Własna sieć Wi-Fi radia dla BMW Link (autor 25.11.2026: „zrób hotspot na radiu i połącz się telefonem” – telefon
  * nie pozwala aplikacjom włączać swojego hotspotu). Radio stawia sieć „BMW E60 xxxx” (WPA2, hasło losowe, raz na
  * zawsze w ustawieniach launchera), telefon dołącza do niej sam (BMW Link: CarNet), a internet radio dostaje przez
  * telefon – proxy HTTP telefonu ustawione w systemie radia tylko na czas sesji i tylko, gdy radio nie ma innego

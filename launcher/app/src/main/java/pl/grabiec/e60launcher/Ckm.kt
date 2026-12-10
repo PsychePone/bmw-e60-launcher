@@ -3,7 +3,7 @@ package pl.grabiec.e60launcher
 import android.util.Log
 
 /**
- * Ustawienia auta (CKM) przez K-CAN – światła i zamki (Piotr 22.11.2026, docs/09 sekcja 0; ramki z nagrania
+ * Ustawienia auta (CKM) przez K-CAN – światła i zamki (autor 22.11.2026, docs/09 sekcja 0; ramki z nagrania
  * docs/sesje/2026-11-18-mapa.md, blok C). CCC wysyła `Konfiguration_…` tylko przy zmianie, moduł odpowiada `Status_…`
  * z tymi samymi danymi. Pola wł./wył. 2-bitowe: `10` = wł. / pierwsza opcja, `01` = wył., `11` = brak / bez zmian.
  *
@@ -14,7 +14,7 @@ import android.util.Log
  *    drzwi, 0–1 pilot otwiera (`01` wszystkie drzwi, `10` drzwi kierowcy); bity 6–7 = `01`.
  *
  * **Odczyt** (status → Ustawienia) – działa od razu. **Zapis** – ID 0x3DC / 0x3D4 spoza `KCanLink.TX_ALLOWED`
- * (każde nowe ID: zgoda Piotra, test w aucie – procedura w docs/09) → [txEnabled] = false, zmiana w Ustawieniach wraca
+ * (każde nowe ID: zgoda autora, test w aucie – procedura w docs/09) → [txEnabled] = false, zmiana w Ustawieniach wraca
  * do stanu auta.
  */
 object Ckm {

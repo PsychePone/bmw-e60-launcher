@@ -1,6 +1,6 @@
 # 15. Błędy sterowników – co mówią SP-Daten (07.12.2026)
 
-Źródło: `spdaten/E60` (lokalnie, poza gitem – 7 GB). Wyciągnięte opisy błędów są w repo (Piotr 07.12.2026: opisy są publiczne, mogą iść do publicznego repo). Narzędzia: `launcher/tools/sgbd/prg.py` (czytnik tabel z plików EDIABAS `.prg` / `.grp`, XOR 0xF7) i `build_dtc_db.py` (baza `dtc_db.json`: 77 adresów, 166 plików sterowników, 21 309 kodów błędów, ~1 MB, teksty po niemiecku).
+Źródło: `spdaten/E60` (lokalnie, poza gitem – 7 GB). Wyciągnięte opisy błędów są w repo (autor 07.12.2026: opisy są publiczne, mogą iść do publicznego repo). Narzędzia: `launcher/tools/sgbd/prg.py` (czytnik tabel z plików EDIABAS `.prg` / `.grp`, XOR 0xF7) i `build_dtc_db.py` (baza `dtc_db.json`: 77 adresów, 166 plików sterowników, 21 309 kodów błędów, ~1 MB, teksty po niemiecku).
 
 ## Skąd wiadomo, co jest w aucie
 1. **Lista możliwych adresów** – `ecu/E60.prg`, tabela `GROBNAME` (133 adresy dla całej rodziny; poniżej tylko te z wpisem E60/E61/E63/E64).
@@ -11,7 +11,7 @@
 ## Błędy
 - Odczyt `18 02 FF FF` → `58 n [kod 2 B, status 1 B]…`; tekst kodu z tabeli `FORTTEXTE` pliku SGBD sterownika (np. IHKA60: 59 kodów, `0x9C5C` Verdampfertemperaturfühler).
 - Status (tabela `FARTTEXTE`): bity 5–6 = `01` zapisany, teraz nie występuje → „zapisany”; `11` występuje i zapisany → „aktywny”; `10` występuje, jeszcze niezapisany; bit 7 = zapala kontrolkę; bity 0–3 = objaw (powyżej / poniżej progu, brak sygnału, nieprawdopodobny).
-- Kasowanie `14 FF FF` → `54 FF FF` – zapis do sterownika, **tylko za zgodą Piotra**.
+- Kasowanie `14 FF FF` → `54 FF FF` – zapis do sterownika, **tylko za zgodą autora**.
 - **Tłumaczenie (07.12.2026):** 6 719 unikalnych tekstów błędów sterowników serii E60 (E60/E61/E63/E64 + MSV70/MSV80/MSD80) przetłumaczone na polski agentami Haiku (8 paczek), sprawdzone skryptem: 100% pokrycia, kody na początku zachowane, bez niemieckich słów; 184 bez zmian to identyfikatory albo teksty już po angielsku. Plik `launcher/tools/sgbd/dtc_pl.json` (niemiecki → polski). `build_dtc_db.py` sam go dokłada: `faults` = kod → [polski, oryginał].
 - Poprawka do `docs/03`: 0x72 to **KBM** (Karosserie Basis Modul), nie FRM; 0x6B = HKL (klapa).
 
@@ -77,7 +77,7 @@ To lista dla całej serii (diesle, USA, Japonia, M5, kabriolet) – w 530i z CCC
 - **Kod:** `Dtc.kt` (lista adresów z polskimi nazwami `DTC_MODULES` – 55, parsowanie, `DtcDb`, `DtcScanner`), `DtcScreen.kt` (ekrany wg FigCrafta), wejście: Auto › Serwis › „Błędy sterowników · N ›”. Testy `DtcTest`, zrzuty `ShotsTest.dtc*`.
 - **Skan:** pierwsze wejście → „Sprawdź sterowniki” → `1A 80` po 55 adresach (limit 450 ms na adres, ok. pół minuty), od razu `18 02 FF FF` u tych, które odpowiedziały. Adapter na czas skanu w trybie normalnym (`KCanLink.holdNormal`), potem jak przed skanem. Lista + ostatnie błędy w preferencjach „bledy” (przetrwa restart radia i aktualizację; jest w eksporcie ustawień). Kolejne „Sprawdź ponownie” – tylko zapamiętane sterowniki. „Szukaj sterowników od nowa” na dole listy.
 - **Uwaga (docs/09 punkt 0a, 2a):** przy nadawaniu przez CANable (transceiver high-speed na fault-tolerant K-CAN) bywały fałszywe „drzwi otwarte” – skan uruchamiać na postoju.
-- **Kasowanie (0.21, zgoda Piotra 07.12.2026):** „Skasuj błędy: <sterownik>” pod listą błędów i „Skasuj wszystkie” w nagłówku → popup z potwierdzeniem, przycisk „Skasuj” tylko na postoju (prędkość 0). `14 FF FF` do sterowników z błędami, potem od razu odczyt – nagłówek „Skasowano N błędów · M wróciło – usterka trwa”. Log `E60Dtc` „kasowanie 0xNN: 54 FF FF”. Wyłącznik: `DtcScanner.CLEAR_ENABLED`. W aucie niesprawdzone – pierwszy raz na jednym sterowniku (np. klima).
+- **Kasowanie (0.21, zgoda autora 07.12.2026):** „Skasuj błędy: <sterownik>” pod listą błędów i „Skasuj wszystkie” w nagłówku → popup z potwierdzeniem, przycisk „Skasuj” tylko na postoju (prędkość 0). `14 FF FF` do sterowników z błędami, potem od razu odczyt – nagłówek „Skasowano N błędów · M wróciło – usterka trwa”. Log `E60Dtc` „kasowanie 0xNN: 54 FF FF”. Wyłącznik: `DtcScanner.CLEAR_ENABLED`. W aucie niesprawdzone – pierwszy raz na jednym sterowniku (np. klima).
 - **Baza tekstów** `launcher/app/src/main/assets/dtc/dtc_db.json` (~2 MB) – od 0.20 we wszystkich buildach, także `github` i w publicznym repo. Przebudowa: `cd launcher/tools/sgbd && python build_dtc_db.py ../../../spdaten/E60/ecu ../../app/src/main/assets/dtc/dtc_db.json`. Nowszy plik w `Android/data/pl.grabiec.e60launcher/files/dtc_db.json` ma pierwszeństwo (bez nowej wersji).
 - **Debug:** `adb shell am broadcast -a pl.grabiec.e60launcher.DTC_SCAN [--ez full true]`, log `E60Dtc` (indeksy, kody, statusy).
 - **Pierwszy skan w aucie (07.12.2026): tylko 2 sterowniki (KOMBI + jeden)** – najpewniej zapłon wyłączony (skan zaraz po teście Webasto). Od 0.27: każda odpowiedź na `1A 80`, też odmowa `7F 1A …`, liczy się jako sterownik (indeks 0000, teksty błędów wtedy bez pliku SGBD), limit 600 ms, w logu `E60Dtc` przyczyna i podsumowanie „N odpowiedziało, M cisza”, a przy < 6 sterownikach podpowiedź „włącz zapłon i szukaj od nowa”.

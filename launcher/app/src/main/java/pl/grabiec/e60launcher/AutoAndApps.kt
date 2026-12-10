@@ -216,7 +216,7 @@ private fun TripBlock(t: TripValues, onClick: () -> Unit) {
 
 /**
  * „Silnik”: temperatura płynu i oleju z K-CAN (0x1D0). Zegary E60 nie mają wskaźnika temperatury, a fabryczne
- * radio jej nie pokazuje. Układ jak w bloku Podróż – propozycja, do projektu Piotra (docs/09).
+ * radio jej nie pokazuje. Układ jak w bloku Podróż – propozycja, do projektu autora (docs/09).
  */
 @Composable
 private fun EngineBlock(coolant: Int?, oil: Int?, onClick: () -> Unit) {
@@ -237,13 +237,13 @@ private fun EngineBlock(coolant: Int?, oil: Int?, onClick: () -> Unit) {
 }
 
 /**
- * „Stan”: paliwo i zasięg z EventCenter (Piotr, 20.11.2026 – dane auta tam, gdzie mają sens; FigCraft
+ * „Stan”: paliwo i zasięg z EventCenter (autor, 20.11.2026 – dane auta tam, gdzie mają sens; FigCraft
  * „Auto › Komputer: bloki Silnik i Stan”). Paliwo w litrach – jednostkę z MCU sprawdzić w aucie (docs/05).
  */
 @Composable
 private fun StateBlock(fuel: Int?, rangeKm: Int?) {
     val u = UnitPrefs.current
-    // bez akcji, ale cel gałki – żeby obrotem dało się przewinąć kartę do końca (Piotr 24.11.2026)
+    // bez akcji, ale cel gałki – żeby obrotem dało się przewinąć kartę do końca (autor 24.11.2026)
     Column(Modifier.fillMaxWidth().knobItem({}), verticalArrangement = Arrangement.spacedBy(24.dp)) {
         Text("Stan", style = ts(14.sp(), C.text3, FontWeight.Medium))
         Row(horizontalArrangement = Arrangement.spacedBy(36.dp)) {
@@ -320,9 +320,9 @@ fun ServiceScreen(services: List<ServiceItem> = SERVICE_DEMO, entry: @Composable
 }
 
 /**
- * Zerowanie pozycji serwisu (Piotr 22.11.2026: „dodaj reset serwisu”). CBS w E60 nie siedzi w jednym sterowniku (olej –
+ * Zerowanie pozycji serwisu (autor 22.11.2026: „dodaj reset serwisu”). CBS w E60 nie siedzi w jednym sterowniku (olej –
  * sterownik silnika, klocki – DSC, reszta – zegary) i polecenia zerowania z launchera jeszcze nie znamy (brak w sieci;
- * plan: nagrać K-CAN przy zerowaniu przyciskiem na zegarach i odtworzyć – docs/09 sekcja 0, za zgodą Piotra na nadawanie).
+ * plan: nagrać K-CAN przy zerowaniu przyciskiem na zegarach i odtworzyć – docs/09 sekcja 0, za zgodą autora na nadawanie).
  * Do tego czasu okno prowadzi przez zerowanie na zegarach.
  */
 @Composable
@@ -378,7 +378,7 @@ fun AppsScreen(onRadio: () -> Unit = {}, onOpen: (pkg: String, cls: String) -> U
             // kilkadziesiąt, więc wszystkie kafle naraz to żaden koszt.
             val cells = ArrayList<@Composable () -> Unit>()
             run {
-                // ekrany launchera na początku listy (Piotr, 19.11.2026: radio także w Aplikacjach)
+                // ekrany launchera na początku listy (autor, 19.11.2026: radio także w Aplikacjach)
                 cells.add {
                     Column(
                         Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).press(onRadio).padding(vertical = 12.dp),
@@ -521,7 +521,7 @@ object AppCatalog {
     private var prefs: android.content.SharedPreferences? = null
 
     /**
-     * Skróty w docku („pakiet/klasa”, najwyżej [DOCK_MAX]) – Piotr 24.11.2026, FigCraft „Dock – ulubione”: za ikoną
+     * Skróty w docku („pakiet/klasa”, najwyżej [DOCK_MAX]) – autor 24.11.2026, FigCraft „Dock – ulubione”: za ikoną
      * Aplikacji, oddzielone kreską; przypinanie przytrzymaniem w Aplikacjach, odpinanie / kolejność przytrzymaniem w docku.
      */
     var pinned by mutableStateOf<List<String>>(emptyList())

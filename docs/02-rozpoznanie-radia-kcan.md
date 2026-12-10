@@ -51,8 +51,8 @@ Kontynuacja `e60-radio-launcher-podsumowanie.md`.
 - **Odrzucone:**
   - interfejs I-BUS-App (35,99 €, adapter USBtin/FTDI pod ich aplikację; plus tylko za kabel bez cięcia),
   - ELM327 (sama diagnostyka),
-  - MCP2515 (Piotr wyrzucił).
-- Zestaw ESP32 z MCP2515 Piotr ma w E90 (BT z kierownicą) i tam działa.
+  - MCP2515 (autor wyrzucił).
+- Zestaw ESP32 z MCP2515 autor ma w E90 (BT z kierownicą) i tam działa.
 
 ## Mapa K-CAN (z K-CAN App / I-BUS)
 - Plik `kcan_ids.txt`: 494 identyfikatory K-CAN z nazwami z macierzy BMW. Bedienung = komenda, Status = stan.
@@ -78,7 +78,7 @@ Kontynuacja `e60-radio-launcher-podsumowanie.md`.
 - **Następna wersja:** zakładka K-CAN przez CANable (gs_usb): podgląd, nagrywanie, znaczniki, filtrowanie po ID z mapy.
 
 ## Dalsze kroki
-1. Piotr: zamówić CANable. Opcjonalnie dokończyć test E60 Probe 0.2 i sprawdzić odczyt ramek po nadaniu `READ_LOGS`.
+1. Autor: zamówić CANable. Opcjonalnie dokończyć test E60 Probe 0.2 i sprawdzić odczyt ramek po nadaniu `READ_LOGS`.
 2. Claude: obsługa gs_usb + zakładka K-CAN w E60 Probe.
 3. Sesja nasłuchu w aucie, mapowanie bitów dla klimy, Webasto, foteli i CKM.
 4. Launcher:

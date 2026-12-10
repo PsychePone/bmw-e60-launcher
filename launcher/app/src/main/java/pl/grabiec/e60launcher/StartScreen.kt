@@ -68,7 +68,7 @@ private fun fmt(ms: Long): String {
 
 /**
  * Karta muzyki na Starcie. Fokus (klik w tło karty albo fokus gałki) powiększa ją z 416 do 760 px, a mapa
- * zwęża się z tą samą animacją (panelWidth, Piotr 19.11.2026); ponowny klik albo Wstecz zmniejsza.
+ * zwęża się z tą samą animacją (panelWidth, autor 19.11.2026); ponowny klik albo Wstecz zmniejsza.
  */
 @Composable
 fun MusicCard(media: MediaRepo, modifier: Modifier = Modifier, expanded: Boolean = false, onRadio: () -> Unit = {}, onExpand: (Boolean) -> Unit = {}) {
@@ -177,7 +177,7 @@ private fun UpNext(items: List<LinkQueueItem>) {
 }
 
 /**
- * Wejście do radia FM / AM (Piotr, 19.11.2026): tylko w rozszerzonej karcie (760), w prawym górnym rogu –
+ * Wejście do radia FM / AM (autor, 19.11.2026): tylko w rozszerzonej karcie (760), w prawym górnym rogu –
  * w karcie 416 (rzut oka) go nie ma. Druga droga: kafel „Radio FM” na ekranie Aplikacje. Docelowo lista źródeł (docs/10).
  */
 @Composable

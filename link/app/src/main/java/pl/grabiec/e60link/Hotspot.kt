@@ -18,13 +18,13 @@ import java.lang.reflect.Proxy
 import java.util.concurrent.Executors
 
 /**
- * Hotspot telefonu włączany sam, gdy telefon połączy się z radiem po Bluetooth (Piotr 25.11.2026: „aplikacja musi sama
+ * Hotspot telefonu włączany sam, gdy telefon połączy się z radiem po Bluetooth (autor 25.11.2026: „aplikacja musi sama
  * włączać tethering i łączyć się z radiem po Wi-Fi po połączeniu Bluetooth”). Radio ma hotspot telefonu zapisany
  * i wskakuje na niego samo, potem łączy się z BMW Link.
  *
  * Jak: TetheringManager.startTethering (API systemowe, ukryte – dostęp przez HiddenApiBypass). Tethering wpuszcza
  * aplikację ze zgodą „Modyfikowanie ustawień systemu” (WRITE_SETTINGS), gdy operator nie wymaga sprawdzenia
- * uprawnień (telefon Piotra: provisioningApp pusty – `dumpsys tethering`). Działa przy zablokowanym ekranie.
+ * uprawnień (telefon autora: provisioningApp pusty – `dumpsys tethering`). Działa przy zablokowanym ekranie.
  * Wyłączamy tylko hotspot, który sami włączyliśmy (po rozłączeniu Bluetooth z autem).
  */
 object Hotspot {

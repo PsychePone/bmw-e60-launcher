@@ -5,7 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
 /**
- * Odczyty diagnostyczne silnika i skrzyni na ekranie Sport (Piotr, 07.12.2026: „3 i 4 dodajemy”, docs/15).
+ * Odczyty diagnostyczne silnika i skrzyni na ekranie Sport (autor, 07.12.2026: „3 i 4 dodajemy”, docs/15).
  * Zapytania i przeliczenia rozkodowane z kodu jobów SP-Daten (BEST2), tylko odczyt:
  *  - skrzynia GS19 (EGS, `0x18`): `21 01` (STATUS_GETRIEBETEMPERATUR) → `61 01 T…`, temperatura oleju = T − 40 °C,
  *  - silnik MSV70 (DME, `0x12`): `30 0E 01` (STATUS_OEL) → `70 0E 01 Th Tl N Qh Ql`,

@@ -137,7 +137,7 @@ class ShotsTest {
     @Test fun komfortAuto() = shot(Screen.KOMFORT, "KOMFORT_AUTO") { s, _ ->
         s.climate.auto = true; s.climate.ventCenterTemp = 2; KomfortScreen(s)
     }
-    // decyzje Piotra 20.11.2026: klima OFF / MAX, AUC, temperatura zewnętrzna, pigułki w docku
+    // decyzje autora 20.11.2026: klima OFF / MAX, AUC, temperatura zewnętrzna, pigułki w docku
     @Test fun komfortOff() = shot(Screen.KOMFORT, "KOMFORT_OFF") { s, _ ->
         s.climate.live = true; s.climate.on = false; KomfortScreen(s, outside = 2f)
     }

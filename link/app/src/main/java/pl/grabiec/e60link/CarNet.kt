@@ -13,7 +13,7 @@ import java.net.InetSocketAddress
 import java.net.Socket
 
 /**
- * Sieć Wi-Fi radia (Piotr 25.11.2026: „zrób hotspot na radiu i połącz się telefonem” – telefon nie pozwala aplikacjom
+ * Sieć Wi-Fi radia (autor 25.11.2026: „zrób hotspot na radiu i połącz się telefonem” – telefon nie pozwala aplikacjom
  * włączać swojego hotspotu, błąd 14). Radio stawia własną sieć, telefon łączy się z nią sam:
  *  - dane sieci (nazwa, hasło) radio podaje w sesji ({t:wifi}) – przy pierwszym razie telefon dołącza ręcznie
  *    (hasło na ekranie auta, Ustawienia › BMW Link) albo przez hotspot telefonu,

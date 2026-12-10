@@ -1,4 +1,4 @@
-"""Poprawka gałki w fabrycznym EventCenter KSW (Piotr, 20.11.2026: „gałka w lewo to obrót w lewo”).
+"""Poprawka gałki w fabrycznym EventCenter KSW (autor, 20.11.2026: „gałka w lewo to obrót w lewo”).
 
 Co zmienia (tylko classes.dex, reszta APK bajt w bajt jak w oryginale):
   1. EventService$2$1.onCmdKSW0x00_0xA1_0x17Event, :pswitch_0 (obrót w lewo, kod KSW 1501):

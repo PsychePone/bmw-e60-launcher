@@ -20,7 +20,7 @@ import kotlin.math.tan
  * Kabina na ekranie Komfort: auto bez dachu, z wnetrzem (renders/car2/export_cabin.py
  * -> assets/car/cabin.glb), ten sam silnik, swiatlo i srodowisko co auto i fotel.
  *
- * Animacja przy kazdym otwarciu ekranu (Piotr): zamiast obrotu dookola auta przelot
+ * Animacja przy kazdym otwarciu ekranu (autor): zamiast obrotu dookola auta przelot
  * w osi auta: z tylu pod katem 45 st. do lotu ptaka. Ostatnia klatka = render z gory z ramki
  * „Komfort" w FigCrafcie (18.11.2026): auto (2,02 x 4,73 m z lusterkami) wypelnia prostokat
  * CAR_W x CAR_H = 263,5 x 619,4 w (CAR_X, CAR_Y) na karcie 1114,5 x 552 - wyzszy niz karta,
@@ -41,7 +41,7 @@ internal object CabinCam {
     // auto w projekcie nie jest na srodku karty w pionie: jego srodek jest nizej o tyle metrow.
     // Kamera z gory patrzy wiec przed srodek auta (+Z = przod). Poziomo auto jest na srodku.
     val TZ_END_SHIFT = ((CAR_Y + CAR_H / 2) - CARD_H / 2) / CAR_H * CAR_LEN
-    // start (Piotr): prosto z tylu, w osi auta, kamera podniesiona o polowe (45 st.)
+    // start (autor): prosto z tylu, w osi auta, kamera podniesiona o polowe (45 st.)
     const val ELEV_START = 45.0       // st. nad poziomem
     const val AZ_START = 0.0          // w osi auta, bez odchylenia w bok
     const val AZ_END = 0.0

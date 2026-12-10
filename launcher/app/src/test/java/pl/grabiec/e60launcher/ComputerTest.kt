@@ -6,7 +6,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ComputerTest {
-    /** Ostrzeżenie: raz po przekroczeniu, zdjęte po zejściu poniżej limitu z histerezą (Piotr 24.11.2026). */
+    /** Ostrzeżenie: raz po przekroczeniu, zdjęte po zejściu poniżej limitu z histerezą (autor 24.11.2026). */
     @Test fun limitOstrzezenieIZdjecie() {
         val st = object : Store {
             val m = HashMap<String, Any>()

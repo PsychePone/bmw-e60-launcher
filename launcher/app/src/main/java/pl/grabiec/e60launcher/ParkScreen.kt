@@ -28,7 +28,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 /**
- * Ekran postoju z autem 3D (Piotr, 20.11.2026; FigCraft „Postój – wsiadanie” / „Postój – wysiadanie”, docs/09 8s).
+ * Ekran postoju z autem 3D (autor, 20.11.2026; FigCraft „Postój – wsiadanie” / „Postój – wysiadanie”, docs/09 8s).
  * Wyzwalacz – tylko stan silnika (drzwi odpadają: wyjęcie kluczyka gasi radio):
  *  - [Park.HELLO]: radio wstało, silnik nie pracuje – „Dzień dobry”, stan przed jazdą; znika po odpaleniu silnika,
  *  - [Park.BYE]: silnik zgaszony, kluczyk jeszcze w stacyjce – „Do zobaczenia”, podsumowanie podróży.

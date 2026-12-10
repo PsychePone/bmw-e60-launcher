@@ -17,7 +17,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 /**
- * Aktualizacje BMW Link z publicznego repo z wydaniami (Piotr 25.11.2026): GitHub PsychePone/bmw-link, wydanie `vX.Y`
+ * Aktualizacje BMW Link z publicznego repo z wydaniami (autor 25.11.2026): GitHub PsychePone/bmw-link, wydanie `vX.Y`
  * z plikiem .apk podpisanym kluczem wydań (ten sam klucz = aktualizacja bez odinstalowania). Bez tokenu.
  * Sprawdzanie: na początku jazdy (LinkService, najwyżej co 6 h), na końcu jazdy (wtedy cicha instalacja), przy
  * otwarciu aplikacji i ręcznie z ekranu. W aucie bez cichej instalacji (zamknęłaby sesję z radiem). Instalacja przez PackageInstaller:

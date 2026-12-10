@@ -9,7 +9,7 @@ import android.speech.SpeechRecognizer
 import android.util.Log
 
 /**
- * Przycisk głosu na kierownicy → własne rozpoznawanie mowy (Piotr 24.11.2026: Asystent Google w radiu na „ustaw
+ * Przycisk głosu na kierownicy → własne rozpoznawanie mowy (autor 24.11.2026: Asystent Google w radiu na „ustaw
  * nawigację na …” szukał frazy w Google – w radiu nie ma Asystenta dla aut, który steruje Mapami dla aut).
  * Polecenie nawigacji („nawiguj / jedź / prowadź / ustaw nawigację do X”) → cel do Map na wirtualnym ekranie
  * (`google.navigation:q=`), reszta → wyszukiwanie Google (jak dotąd Asystent).

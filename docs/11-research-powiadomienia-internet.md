@@ -14,7 +14,7 @@
 | **Auto (K-CAN)** | Check Control (`0x338`), serwis CBS (`0x367`), drzwi / bagażnik, pas, ręczny, paliwo, temperatura zewnętrzna (oblodzenie), Webasto | Część ramek jeszcze nierozpisana (punkty 1.5, 2.1, 2.7). |
 | **Launcher sam** | Limit prędkości (komputer), brak internetu, utrata pomocnika Map, aktualizacja | – |
 
-### Jakie powiadomienia mają sens (propozycja do decyzji Piotra)
+### Jakie powiadomienia mają sens (propozycja do decyzji autora)
 | Priorytet | Przykłady | Jak pokazać w jeździe |
 |---|---|---|
 | **Krytyczne** – przerywają | Check Control czerwony, połączenie przychodzące, przekroczony limit prędkości | Nakładka na całą szerokość nad dockiem, dźwięk; połączenie z przyciskami Odbierz / Odrzuć (gałka + kierownica) |

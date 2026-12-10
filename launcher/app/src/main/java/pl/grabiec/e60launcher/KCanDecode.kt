@@ -3,7 +3,7 @@ package pl.grabiec.e60launcher
 import kotlin.math.roundToInt
 
 /*
- * Ramki K-CAN → stan launchera. Źródło bajtów: nagrania z auta Piotra (18.11.2026),
+ * Ramki K-CAN → stan launchera. Źródło bajtów: nagrania z auta autora (18.11.2026),
  * docs/sesje/2026-11-18-klima.md, -ccc-klima.md, -mapa.md.
  *
  * Nie ma na magistrali (sprawdzone bajt po bajcie): temperatury nastawy i siły dmuchawy – te launcher

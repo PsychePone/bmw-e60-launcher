@@ -2,7 +2,7 @@
 zipalign, podpis kluczem platformy AOSP (oryginały podpisane tym samym, c8a2e9bc…)."""
 import zipfile, subprocess, os, sys, re
 BT = r"C:\Users\<user>\AppData\Local\Android\Sdk\build-tools\36.0.0"
-K = r"C:\Users\<user>\AppData\Local\Temp\claude\c09e8d0364487fe6\b75255f0-e9bd-41e2-a6b2-0df953659980\scratchpad\ecfix\tools"
+K = r"<katalog roboczy>\ecfix\tools"
 O = r"C:\Users\<user>\Desktop\e60-launcher-repo\e60-launcher\oldApks"
 def pack(src, built, changed, out):
     helper = open('helper/classes.dex', 'rb').read()

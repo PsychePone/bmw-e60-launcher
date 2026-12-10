@@ -3,7 +3,7 @@ package pl.grabiec.e60launcher
 import java.util.Locale
 
 /**
- * Napięcie akumulatora → ostrzeżenie (FigCraft „Akumulator – …”, zaakceptowane przez Piotra 24.11.2026; progi z legendy
+ * Napięcie akumulatora → ostrzeżenie (FigCraft „Akumulator – …”, zaakceptowane przez autora 24.11.2026; progi z legendy
  * ramek). Źródło: K-CAN `0x3B4` (KCanDecode.batteryVoltage – do potwierdzenia w aucie, docs/09).
  *  - postój (silnik zgaszony): < 12,2 V żółte, < 11,8 V czerwone (+ karta Z1 na ekranie startowym),
  *  - silnik pracuje: < 13,0 V przez 10 s „Brak ładowania” (czerwone), > 15,0 V „Przeładowanie” (czerwone).

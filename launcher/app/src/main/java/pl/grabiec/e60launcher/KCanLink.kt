@@ -397,7 +397,7 @@ class KCanLink(private val ctx: Context, private val onFrame: (id: Int, data: By
         const val QUIET_WAIT_MS = 5000L
         /**
          * ID, które launcher wolno nadać – polecenia nagrane z panelu klimy i z CCC (docs/sesje). Każde nowe tylko
-         * po zgodzie Piotra. 1E7/1E8 przyciski grzania foteli, 1D8/1E0 rozdział nawiewu, 1DC rozkład grzania foteli,
+         * po zgodzie autora. 1E7/1E8 przyciski grzania foteli, 1D8/1E0 rozdział nawiewu, 1DC rozkład grzania foteli,
          * 3DE program AUTO, 2A2 Webasto, 39E ustawienie zegara, 6F1 zapytania diagnostyczne (KCanDiag: tylko IHKA, tylko odczyt).
          */
         val TX_ALLOWED = setOf(0x1E7, 0x1E8, 0x1D8, 0x1E0, 0x1DC, 0x3DE, 0x2A2, 0x39E, 0x6F1)

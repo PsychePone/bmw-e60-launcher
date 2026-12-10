@@ -125,7 +125,7 @@ object RadioP2p {
     private fun create(c: Context, m: WifiP2pManager, k: WifiP2pManager.Channel, name: String, pass: String) {
         creating = true
         val staBefore = staConnected(c)
-        // 06.12.2026 (Piotr: „po zmianie piosenki audio się przez pierwsze sekundy ścina”): grupa stała na 2412 MHz, czyli
+        // 06.12.2026 (autor: „po zmianie piosenki audio się przez pierwsze sekundy ścina”): grupa stała na 2412 MHz, czyli
         // w paśmie Bluetooth, którym gra muzyka – paczka okładki i kolejki zagłuszała A2DP. Najpierw 5 GHz; gdy radio albo
         // jego Wi-Fi nie da rady – AUTO (do restartu launchera).
         val band = if (band5Failed) WifiP2pConfig.GROUP_OWNER_BAND_AUTO else WifiP2pConfig.GROUP_OWNER_BAND_5GHZ

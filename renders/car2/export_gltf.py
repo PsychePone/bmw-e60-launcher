@@ -57,7 +57,7 @@ def purge_hidden():
             bpy.data.objects.remove(o, do_unlink=True)
 
 
-# Wnetrze w aucie z ekranu Auto widac tylko przez przydymione szyby (Piotr: szyby
+# Wnetrze w aucie z ekranu Auto widac tylko przez przydymione szyby (autor: szyby
 # polprzezroczyste) - wystarczy uproszczone. W kabinie (export_cabin) wnetrze jest glowne,
 # tam decymacji wnetrza nie ma.
 INTERIOR_PARTS = ("bmw60_dash", "bmw60_seat_", "bmw60_seats_R", "bmw60_steer", "bmw60_decals_gauges")

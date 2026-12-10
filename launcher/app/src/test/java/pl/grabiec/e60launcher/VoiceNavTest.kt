@@ -5,7 +5,7 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 class VoiceNavTest {
-    /** Polecenia nawigacji z przycisku głosu (Piotr 24.11.2026: „ustaw nawigację na …”). */
+    /** Polecenia nawigacji z przycisku głosu (autor 24.11.2026: „ustaw nawigację na …”). */
     @Test fun polecenia() {
         assertEquals("Manufakturę", VoiceNav.parse("ustaw nawigację na Manufakturę"))
         assertEquals("Marszałkowska 100", VoiceNav.parse("Nawiguj do Marszałkowska 100"))

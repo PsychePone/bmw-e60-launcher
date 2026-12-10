@@ -4,14 +4,14 @@ Cel: własny dostęp do K-CAN (magistrala nadwozia: klima, Webasto, fotele, CKM,
 
 ## Co to za magistrala
 - **K-CAN w E60: 100 kbit/s, „low-speed / fault-tolerant”.** W spoczynku CAN-L ma ok. 5 V, a CAN-H ok. 0 V (w high-speed CAN obie linie mają ok. 2,5 V).
-- CANable ma nadajnik high-speed (TJA1051). Do **odbioru** to wystarcza, bo poziomy różnicowe wypadają po właściwej stronie progów. Ten sam układ działa u Piotra w E90 (ESP32 + MCP2515/TJA1050, też K-CAN 100 kbit/s). Nadawanie sprawdzimy osobno, dopiero po nasłuchu.
+- CANable ma nadajnik high-speed (TJA1051). Do **odbioru** to wystarcza, bo poziomy różnicowe wypadają po właściwej stronie progów. Ten sam układ działa u autora w E90 (ESP32 + MCP2515/TJA1050, też K-CAN 100 kbit/s). Nadawanie sprawdzimy osobno, dopiero po nasłuchu.
 - **Zworka / terminator 120 Ω (RES, 120R) musi być zdjęta.** Fault-tolerant CAN ma zakończenia w każdym module; 120 Ω między H i L obciąża magistralę.
 - Nie mylić z **PT-CAN** (500 kbit/s, napęd) – do niego się nie wpinamy.
 
 ## Gdzie się wpiąć
 **Równolegle do przewodów K-CAN, które wchodzą do puszki CAN radia** (moduł dekodera za ekranem, zasilany z wiązki radia). Bez cięcia przewodów: lutowanie z boku, szybkozłączka typu T albo przewód dolutowany do pinów złącza puszki.
 
-**Oryginalna wtyczka Quadlock po M-ASK / CCC w tym aucie nie ma przewodów CAN** (Piotr, zdjęcie 18.11.2026). Ogólne pinouty E60 podają K-CAN na pinach 9/11 bloku 16-pin, ale tu te gniazda są puste – nie polegać na nich. Kolejność szukania:
+**Oryginalna wtyczka Quadlock po M-ASK / CCC w tym aucie nie ma przewodów CAN** (autor, zdjęcie 18.11.2026). Ogólne pinouty E60 podają K-CAN na pinach 9/11 bloku 16-pin, ale tu te gniazda są puste – nie polegać na nich. Kolejność szukania:
 1. **Przewody CAN puszki KSW** – puszka czyta K-CAN (`docs/02`), więc jej CAN-H/CAN-L są gdzieś wpięte w magistralę. Prześledzić je do miejsca wpięcia.
 2. **Panel klimy (IHKA)** pod radiem – moduł na K-CAN, złącze 26-pin. Pinoutu nie mamy potwierdzonego: szukać skręconej pary i rozpoznać pomiarem z tabeli niżej.
 
@@ -46,7 +46,7 @@ USB    --------  komputer (pierwsza sesja) / USB radia (docelowo)
 ## Potem (po stronie Claude)
 - Obsługa gs_usb w aplikacji (Android nie ma sterownika) – zakładka K-CAN w E60 Probe: podgląd, nagrywanie, znaczniki, filtr po ID.
 - Mapowanie bitów z nagrań: odczyt stanu klimy, foteli, Check Control (`0x338`) do launchera.
-- **Nadawanie dopiero po akceptacji Piotra**, ramka po ramce (CLAUDE.md: CAN na żywo w aucie wymaga zgody).
+- **Nadawanie dopiero po akceptacji autora**, ramka po ramce (CLAUDE.md: CAN na żywo w aucie wymaga zgody).
 
 ## Pierwsze podłączenie (18.11.2026) – działa
 - **Wpięcie:** przy przewodach CAN puszki KSW (oryginalny Quadlock M-ASK/CCC nie ma CAN), USB CANable do **radia** (hub USB radia; obok siedzi FTDI FT232R – nie nasze).
@@ -70,7 +70,7 @@ USB    --------  komputer (pierwsza sesja) / USB radia (docelowo)
 - 18.11.2026 – mapowanie wszystkiego (gałka, kierownica, programy AUTO, CKM świateł i zamków, jednostki, zegar, Webasto i timery, drzwi / światła / zapłon): `docs/sesje/2026-11-18-mapa.md`.
 
 ## Pierwsze nadawanie (18.11.2026, 17:44) – działa
-Za zgodą Piotra: launcher (debug, `KCAN_SEND`, biała lista `TX_ALLOWED` = tylko `0x1E7`) nadał jedno kliknięcie przycisku grzania fotela kierowcy, dokładnie jak panel klimy: `1E7#F1FF` ×2, `1E7#F0FF` ×3, co 120 ms. Adapter przełączony na czas nadawania w tryb normalny, potem z powrotem listen-only.
+Za zgodą autora: launcher (debug, `KCAN_SEND`, biała lista `TX_ALLOWED` = tylko `0x1E7`) nadał jedno kliknięcie przycisku grzania fotela kierowcy, dokładnie jak panel klimy: `1E7#F1FF` ×2, `1E7#F0FF` ×3, co 120 ms. Adapter przełączony na czas nadawania w tryb normalny, potem z powrotem listen-only.
 - Wszystkie 5 ramek potwierdzone przez adapter (echo gs_usb = ramka poszła na magistralę i dostała ACK), **zero ramek błędu**.
 - Moduł fotela odpowiedział natychmiast: `0x232` `0F40F9` → `3F40F9` (grzanie kierowcy poziom 3).
 - **Wniosek: CANable z nadajnikiem high-speed (TJA1051) nadaje poprawnie na K-CAN E60.** Nagranie: `docs/sesje/2026-11-18-test-nadawania.log`.
@@ -83,7 +83,7 @@ Za zgodą Piotra: launcher (debug, `KCAN_SEND`, biała lista `TX_ALLOWED` = tylk
 ### Zakłócenia odbioru przy grzaniu fotela pasażera (18.11.2026, 18:08–18:14)
 - Przy **włączonym grzaniu fotela pasażera** adapter zgłasza serie ramek błędu (klasy `0x004` kontroler, `0x00C` kontroler + protokół), do kilkuset na minutę – także w trybie listen-only, czyli to błędy **odbioru**. Liczba odebranych ramek bez zmian (~11 tys./min), auto działa normalnie. Po wyłączeniu grzania pasażera błędy znikają od razu; grzanie kierowcy (poziom 3) ich nie powoduje. Nagranie: `docs/sesje/2026-11-18-zaklocenia-fotel-pasazera.log`.
 - Najpewniej masa / przewody CANable: grzałka pobiera duży prąd, a nadajnik high-speed na magistrali fault-tolerant ma mały zapas. **Do zrobienia w aucie:** AGND do tej samej masy co puszka CAN KSW (albo pewny punkt masy blisko wpięcia), krótko; CAN-H, CAN-L i masę skręcić razem; sprawdzić, czy przewody nie idą wzdłuż wiązki fotela pasażera.
-- Zabezpieczenie w launcherze: przy seriach ramek błędu launcher **czeka na 0,4 s ciszy (najwyżej 5 s) i nadaje w przerwie** (adapter w trybie normalnym wysyłałby w trakcie serii sygnały błędu i psuł ramki innym); tryb normalny tylko 0,3 s po ostatniej ramce. Masa według Piotra jest pewna – źródłem są raczej zakłócenia od grzałki na przewodach CAN / masie w miejscu wpięcia.
+- Zabezpieczenie w launcherze: przy seriach ramek błędu launcher **czeka na 0,4 s ciszy (najwyżej 5 s) i nadaje w przerwie** (adapter w trybie normalnym wysyłałby w trakcie serii sygnały błędu i psuł ramki innym); tryb normalny tylko 0,3 s po ostatniej ramce. Masa według autora jest pewna – źródłem są raczej zakłócenia od grzałki na przewodach CAN / masie w miejscu wpięcia.
 
 ## Zapytania diagnostyczne do panelu klimy (przygotowane 18.11.2026, w aucie sprawdzone 19.11.2026)
 **Wynik w aucie 19.11.2026** (silnik pracował; pliki `docs/sesje/diag/`):
@@ -103,5 +103,5 @@ Dmuchawy, trybu AUTO i temperatur nie ma w ramkach rozgłaszanych – jedyna dro
   - `STATUS_MOTOR_KLAPPENPOSITION` – położenia 9 klap, `STATUS_IO` – przyciski (m.in. AUTO).
   - Numerów LID w opisie nie ma → **skan** `$30 00..FF $01` w aucie, potem przypisanie bajtów przy kręceniu dmuchawą / temperaturą / AUTO.
 - **Kod:** `KCanDiag.kt` – blokada: tylko adres `0x78` i tylko odczyt (`$1A`, `$21`, `$30 xx $01`); `0x6F1` dopisane do `TX_ALLOWED`. Debug: `DIAG --es req 1A80`, `DIAG_SCAN --ei from 0 --ei to 255` (log `E60Diag`, wynik w `files/diag-scan-*.txt`).
-- **Plan w aucie (zapłon, za zgodą Piotra):** 1) identyfikacja `1A 80` – czy IHKA odpowiada; 2) skan LID (~1–2 min, same odczyty); 3) Piotr kręci dmuchawą, temperaturą, przełącza AUTO, a ja odpytuję znalezione LID i szukam bajtów; 4) odczyt na stałe, bo temperatura jest w docku na każdym ekranie: stale co ~0,5 s, gdy launcher jest na wierzchu (w tle – przerwa); ~5 ramek na zapytanie z odpowiedzią → ~10 ramek/s, ok. 5% ruchu K-CAN (Piotr: 2 s to za długo na pokazanie zmiany); przy zapytaniach powrót do listen-only zaraz po odpowiedzi. Skan (1–2 min ciągłego nadawania) – przy wyłączonym grzaniu fotela pasażera; codzienny odczyt – bez ograniczeń (nadawanie w przerwach zakłóceń).
+- **Plan w aucie (zapłon, za zgodą autora):** 1) identyfikacja `1A 80` – czy IHKA odpowiada; 2) skan LID (~1–2 min, same odczyty); 3) autor kręci dmuchawą, temperaturą, przełącza AUTO, a ja odpytuję znalezione LID i szukam bajtów; 4) odczyt na stałe, bo temperatura jest w docku na każdym ekranie: stale co ~0,5 s, gdy launcher jest na wierzchu (w tle – przerwa); ~5 ramek na zapytanie z odpowiedzią → ~10 ramek/s, ok. 5% ruchu K-CAN (autor: 2 s to za długo na pokazanie zmiany); przy zapytaniach powrót do listen-only zaraz po odpowiedzi. Skan (1–2 min ciągłego nadawania) – przy wyłączonym grzaniu fotela pasażera; codzienny odczyt – bez ograniczeń (nadawanie w przerwach zakłóceń).
 - **Do sprawdzenia przy okazji:** terminator 120 Ω w CANable (CANable odpięty, opór CAN-H–CAN-L na zaciskach: ~120 Ω = włączony → wyłączyć). Włączony terminator osłabia sygnał na K-CAN i może tłumaczyć zakłócenia przy grzaniu pasażera.

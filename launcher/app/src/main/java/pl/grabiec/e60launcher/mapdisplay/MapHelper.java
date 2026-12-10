@@ -420,7 +420,7 @@ public final class MapHelper extends Binder {
 
     /**
      * Klawiatura ekranowa Map na całej szerokości radia (ekran 0, na dole), nie w kaflu mapy.
-     * Piotr 25.11.2026: klawiatura w kaflu (DISPLAY_IME_POLICY_LOCAL) znikała po pierwszym kliknięciu – dotyk szedł przez
+     * autor 25.11.2026: klawiatura w kaflu (DISPLAY_IME_POLICY_LOCAL) znikała po pierwszym kliknięciu – dotyk szedł przez
      * okno launchera na ekranie 0, fokus wracał do launchera i system chował klawiaturę. Klawiatura na ekranie 0 to
      * osobne okno bez fokusu: dotyk trafia prosto do niej, a tekst dalej do Map (DISPLAY_IME_POLICY_FALLBACK_DISPLAY).
      */

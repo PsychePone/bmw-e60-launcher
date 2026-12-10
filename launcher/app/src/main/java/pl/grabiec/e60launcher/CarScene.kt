@@ -79,7 +79,7 @@ object Cam {
     // bisekcja - to on decyduje o dlugosci auta w kadrze.
     const val FOV_X_DEG = 42.3729
     const val SHIFT_X = -0.33977      // jednostki Blendera: ulamek szerokosci kadru
-    // Piotr (18.11.2026): auto odrobine wieksze i nizej niz w e60_34.png. ZOOM skaluje kadr
+    // Autor (18.11.2026): auto odrobine wieksze i nizej niz w e60_34.png. ZOOM skaluje kadr
     // wokol celu kamery (srodka auta), SHIFT_Y przesuwa obraz: wieksza wartosc = auto nizej.
     const val ZOOM = 1.07
     const val SHIFT_Y = -0.016
@@ -446,7 +446,7 @@ object CarEngine {
  * Auto: [CarShot]. Fotel: SeatShot w SeatScene.kt.
  */
 /**
- * Płynne grzanie foteli (Piotr: bez ostrych zmian). Cel z UI (poziom 0..3, rozkład), wartość na ekranie
+ * Płynne grzanie foteli (autor: bez ostrych zmian). Cel z UI (poziom 0..3, rozkład), wartość na ekranie
  * dochodzi do celu wykładniczo w ~0,5 s: zapalanie, gaszenie i przesuwanie rozkładu bez skoków.
  * Pierwsza klatka widoku pokazuje od razu stan docelowy (wejście na ekran ma już swoją animację). [R]
  */

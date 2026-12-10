@@ -55,7 +55,7 @@ class MediaListener : NotificationListenerService() {
                 val c = android.graphics.Canvas(b); d.setBounds(0, 0, 96, 96); d.draw(c); b
             }
         } catch (_: Exception) { null }
-        // Piotr 24.11.2026: mała nawigacja w docku bez włączonej nawigacji – każde stałe powiadomienie Map (np. „Mapy
+        // Autor 24.11.2026: mała nawigacja w docku bez włączonej nawigacji – każde stałe powiadomienie Map (np. „Mapy
         // działają w tle”, udostępnianie lokalizacji) brało się za trasę. Trasa = kategoria nawigacji albo odległość do manewru.
         if (!isNavNotification(n.category, title, text)) {
             if (navKey == sbn.key) { NavRepo.current = null; navKey = null }
@@ -83,7 +83,7 @@ class MediaListener : NotificationListenerService() {
         val text = ex.getCharSequence(android.app.Notification.EXTRA_TEXT)?.toString()?.trim().orEmpty()
         if (who.isBlank() && text.isBlank()) return
         val app = try { packageManager.getApplicationLabel(packageManager.getApplicationInfo(sbn.packageName, 0)).toString() } catch (_: Exception) { "" }
-        // klik otwiera aplikację nad dockiem, jak z ekranu Aplikacje (Piotr 24.11.2026) – bez głębokiego linku z powiadomienia
+        // klik otwiera aplikację nad dockiem, jak z ekranu Aplikacje (autor 24.11.2026) – bez głębokiego linku z powiadomienia
         val pkg = sbn.packageName
         Notifier.post(Note("msg:${sbn.key}", NZone.EVENT, NLevel.INFO, listOf(who, app).filter { it.isNotBlank() }.joinToString(" · "),
             text.ifBlank { null }, showMs = Notifier.EVENT_MS, hideDetailWhileDriving = true,
@@ -282,7 +282,7 @@ class MediaRepo(private val ctx: Context) {
     } catch (_: Exception) { now?.playing == true }
 
     /**
-     * Wznowienie ostatniego źródła (Piotr: „pamięć ostatniego źródła – obowiązkowa”, docs/09 punkt 23): po starcie radia
+     * Wznowienie ostatniego źródła (autor: „pamięć ostatniego źródła – obowiązkowa”, docs/09 punkt 23): po starcie radia
      * i po wybudzeniu (ACC), gdy nic nie gra. Sesja ostatniej aplikacji jest aktywna → play(); nie ma (proces po
      * restarcie radia nie działa) → klawisz PLAY do systemu, który kieruje go do ostatniej aplikacji z muzyką
      * (Android pamięta ją także po restarcie). Zwraca opis do logu.

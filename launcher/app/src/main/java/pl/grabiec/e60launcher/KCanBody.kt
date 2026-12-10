@@ -19,7 +19,7 @@ data class BodyState(
     /**
      * Manetka kierunkowskazów (0x1EE B0), ten sam kierunek co [indicator]: 1 = `04` krótko / `08` do oporu
      * (wtedy 0x1F6 = 91), 2 = `01` krótko / `02` do oporu (0x1F6 = A1); 0 = puszczona. Który to lewy – niepewne
-     * (prawdopodobnie 1 = lewy, w nagraniu Piotr zaczynał od lewego).
+     * (prawdopodobnie 1 = lewy, w nagraniu autor zaczynał od lewego).
      */
     val stalkTurn: Int = 0,
     /** Manetka przestawiona do oporu (`08` / `02`), nie tylko dotknięta (`04` / `01`). */

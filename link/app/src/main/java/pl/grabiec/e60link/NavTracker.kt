@@ -110,7 +110,7 @@ object NavTracker {
 
     /** Po (ponownym) połączeniu z radiem. */
     /**
-     * Po (ponownym) połączeniu z radiem. 06.12.2026 (Piotr: „zakończenie nawi w tel nie zamyka jej w aucie”): koniec trasy
+     * Po (ponownym) połączeniu z radiem. 06.12.2026 (autor: „zakończenie nawi w tel nie zamyka jej w aucie”): koniec trasy
      * w czasie przerwy w połączeniu ginął i radio zostawało z trasą – teraz bez nawigacji radio dostaje nav_end.
      */
     fun resend() {

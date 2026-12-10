@@ -1,6 +1,6 @@
 # Powiadomienia – projekt (19.11.2026)
 
-Propozycja Claude na prośbę Piotra („zaprojektuj każde powiadomienie i jego pozycję”). Ramki w FigCraft: strona „main design”, rząd **y 5796**: `Powiadomienia – mapa stref`, `Powiadomienie – Check Control krytyczny (Z0)`, `– Check Control żółty (Z1)`, `– drzwi otwarte w ruchu (Z1)`, `– zmiana klimy z panelu (Z2)`, `– połączenie przychodzące (Z3)`, `– trwająca rozmowa (Z4)`, `– wiadomość (Z3)`, `– nawigacja przy schowanej mapie (Z4 dock)`; skrypt scratchpad `fc/build_notif.py`. **W kodzie od 19.11.2026** (`Notifier.kt`, akceptacja Piotra): strefy Z0–Z4, Check Control (Z1; 30 / 39 / 212 → Z0), reguły auta co 1 s (drzwi w ruchu, ręczny, temperatura silnika, oblodzenie, paliwo), zmiana klimy (Z2), wiadomości z powiadomień Androida (Z3), aktualizacja (Z3), kropka na kafelku Auto i nawigacja w docku przy schowanej mapie (Z4). Brak jeszcze: połączenia telefoniczne (punkt 20), światła zostawione, kierunkowskaz, serwis (CBS nierozpisany). Test bez auta: `adb shell am broadcast -a pl.grabiec.e60launcher.NOTE --es z car|critical|confirm|event --es t "Tytuł" --es d "Opis" [--ez red true]`. Ekran 1280×480, dock 400–480. Zasady UX z CLAUDE.md: nie dublujemy zegarów, w jeździe tylko to, co ogarnia się jednym zerknięciem, Check Control i serwis przychodzą same, płasko (bez glow), popupy przy elemencie, animacje subtelne.
+Propozycja Claude na prośbę autora („zaprojektuj każde powiadomienie i jego pozycję”). Ramki w FigCraft: strona „main design”, rząd **y 5796**: `Powiadomienia – mapa stref`, `Powiadomienie – Check Control krytyczny (Z0)`, `– Check Control żółty (Z1)`, `– drzwi otwarte w ruchu (Z1)`, `– zmiana klimy z panelu (Z2)`, `– połączenie przychodzące (Z3)`, `– trwająca rozmowa (Z4)`, `– wiadomość (Z3)`, `– nawigacja przy schowanej mapie (Z4 dock)`; skrypt scratchpad `fc/build_notif.py`. **W kodzie od 19.11.2026** (`Notifier.kt`, akceptacja autora): strefy Z0–Z4, Check Control (Z1; 30 / 39 / 212 → Z0), reguły auta co 1 s (drzwi w ruchu, ręczny, temperatura silnika, oblodzenie, paliwo), zmiana klimy (Z2), wiadomości z powiadomień Androida (Z3), aktualizacja (Z3), kropka na kafelku Auto i nawigacja w docku przy schowanej mapie (Z4). Brak jeszcze: połączenia telefoniczne (punkt 20), światła zostawione, kierunkowskaz, serwis (CBS nierozpisany). Test bez auta: `adb shell am broadcast -a pl.grabiec.e60launcher.NOTE --es z car|critical|confirm|event --es t "Tytuł" --es d "Opis" [--ez red true]`. Ekran 1280×480, dock 400–480. Zasady UX z CLAUDE.md: nie dublujemy zegarów, w jeździe tylko to, co ogarnia się jednym zerknięciem, Check Control i serwis przychodzą same, płasko (bez glow), popupy przy elemencie, animacje subtelne.
 
 ## Strefy
 
@@ -36,7 +36,7 @@ Kolejność ważności (gdy kilka naraz): Z0 krytyczne > połączenie przychodz�
 | 16 | Trwająca rozmowa | Z4: zielona pigułka zamiast „Teraz gra”, czas rozmowy | `btsuite` | do rozłączenia | klik pigułki – ekran rozmowy |
 | 17 | Wiadomość (SMS, komunikatory) | Z3 | powiadomienia telefonu (punkt 19) | 6 s | w jeździe tylko nadawca; klik = przeczytaj na głos; na postoju treść |
 | 18 | Następny manewr, gdy mapa schowana (podstrona na pełnym ekranie) | **Z4: pigułka w docku zamiast „Teraz gra”** (strzałka, odległość, ulica; akcent) – karta w rogu zasłaniała przyciski nagłówka | Google Maps (powiadomienie) | do manewru / powrotu mapy | klik – wraca do mapy |
-|  | **Muzyka czy nawigacja w docku** (`DockPill.kt`, Piotr 19.11.2026) | Z4 | | | mapa widoczna → muzyka (na Starcie nic); mapa schowana: manewr < 300 m → nawigacja zawsze; nowy manewr → nawigacja przez 10 s; ruszona muzyka (utwór, pauza) → muzyka przez 5 s; < 1 km → nawigacja; nic nie gra → nawigacja; daleko i gra → muzyka |
+|  | **Muzyka czy nawigacja w docku** (`DockPill.kt`, autor 19.11.2026) | Z4 | | | mapa widoczna → muzyka (na Starcie nic); mapa schowana: manewr < 300 m → nawigacja zawsze; nowy manewr → nawigacja przez 10 s; ruszona muzyka (utwór, pauza) → muzyka przez 5 s; < 1 km → nawigacja; nic nie gra → nawigacja; daleko i gra → muzyka |
 | 19 | Kamera cofania | kafel mapy (docs/09 8m) | bieg R | do zmiany biegu | – |
 | 20 | System: dostępna aktualizacja, brak internetu, pomocnik map nie działa | Z3 szara | Updater, sieć, MapDisplay | 6 s, tylko na postoju | klik – Ustawienia |
 
@@ -44,7 +44,7 @@ Kolejność ważności (gdy kilka naraz): Z0 krytyczne > połączenie przychodz�
 - Z1 i Z2 – zawsze; Z3 – połączenie, nawigacja, nadawca wiadomości (bez treści); system (20) – tylko na postoju.
 - Karty bez przycisków poza połączeniem; nic nie wymaga reakcji, wszystko samo znika albo zwija się do kropki.
 
-## Do decyzji Piotra
+## Do decyzji autora
 - kolor czerwonego priorytetu (`critical`) i czy Z0 ma dźwięk,
 - czy żółte Z1 znikają po 8 s, czy zostają do kliknięcia,
 - które ostrzeżenia już dają zegary E60 (oblodzenie, paliwo) – żeby nie dublować,

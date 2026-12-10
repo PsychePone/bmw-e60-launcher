@@ -80,7 +80,7 @@ object E60Link {
     var onRouteEnded: (() -> Unit)? = null
     /**
      * Głos nawigacji: true = trasę prowadzi telefon (jego Mapy mówią przez Bluetooth) – Mapy w radiu cicho, inaczej
-     * podwójne komunikaty (Piotr 25.11.2026); false = głos z Map w radiu (koniec trasy z telefonu, telefon odpadł).
+     * podwójne komunikaty (autor 25.11.2026); false = głos z Map w radiu (koniec trasy z telefonu, telefon odpadł).
      */
     var onPhoneVoice: ((Boolean) -> Unit)? = null
     /** Wyłączniki z Ustawień › BMW Link. */

@@ -24,6 +24,6 @@ Blender uruchamiaj w tle: `blender -b -P <skrypt> -- <argumenty>`. Na Windowsie:
   - ruch kamery lub modelu na keyframe'ach, zwykle 48–60 klatek przy 30 fps,
   - render sekwencji PNG,
   - konwersja do WebP (`cwebp -q 80`) albo animowanego WebP.
-- Najpierw podgląd MP4 dla Piotra (`ffmpeg -framerate 30 -i f_%04d.png -pix_fmt yuv420p podglad.mp4`), sekwencja dopiero po akceptacji.
+- Najpierw podgląd MP4 dla autora (`ffmpeg -framerate 30 -i f_%04d.png -pix_fmt yuv420p podglad.mp4`), sekwencja dopiero po akceptacji.
 - Ostatnia klatka animacji musi być identyczna z obecnym statycznym renderem, żeby nakładki (opony, grzanie) pasowały.
 - Rozmiar: celuj w 2–4 MB na animację.

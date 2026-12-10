@@ -27,7 +27,7 @@ import java.util.Locale
  *
  * Blokady w kodzie: panel klimy 0x78 – usługi odczytu $1A (identyfikacja), $21 (odczyt po LID), $30 z parametrem $01
  * (raport stanu), $18 02 FF FF (błędy). Inne adresy (błędy sterowników, Dtc.kt) – tylko $1A 80 i $18 02 FF FF.
- * Kasowanie błędów $14 FF FF tylko przy DtcScanner.CLEAR_ENABLED (zgoda Piotra). Żadnego sterowania ($30 … $07).
+ * Kasowanie błędów $14 FF FF tylko przy DtcScanner.CLEAR_ENABLED (zgoda autora). Żadnego sterowania ($30 … $07).
  *
  * Debug (adb, tylko wersja debug):
  *   adb shell am broadcast -a pl.grabiec.e60launcher.DIAG --es req 1A80           # pojedyncze zapytanie (hex)
@@ -169,7 +169,7 @@ class KCanDiag(private val send: (List<KCanLink.Tx>) -> Boolean) {
 }
 
 /**
- * Stały odczyt panelu klimy (Piotr, 19.11.2026: co 0,5 s, bo 2 s to za długo na pokazanie zmiany).
+ * Stały odczyt panelu klimy (autor, 19.11.2026: co 0,5 s, bo 2 s to za długo na pokazanie zmiany).
  * Tylko dwa zapytania odczytu: LID 03 (nastawy temperatur, AUTO / OFF) i LID 02 (dmuchawa w %), docs/07.
  * Działa, gdy launcher jest widoczny (onStart → onStop). Gdy IHKA nie odpowiada (zapłon wyłączony, brak
  * adaptera), po ~5 s pustych rund pyta co 3 s. Co ~20 s wpis w logu E60Diag „klima: …” (skuteczność, czas).

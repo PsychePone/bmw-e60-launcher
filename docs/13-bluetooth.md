@@ -1,6 +1,6 @@
 # Bluetooth: połączenia i parowanie – od zera (19.11.2026)
 
-Decyzja Piotra (19.11.2026): obsługę połączeń telefonicznych i parowania BT piszemy od zera w launcherze, zamiast
+Decyzja autora (19.11.2026): obsługę połączeń telefonicznych i parowania BT piszemy od zera w launcherze, zamiast
 przenosić ekran aplikacji KSW (`com.szchoiceway.btsuite`). Zastępuje to podejście z `docs/09` punkt 25.
 
 ## Co wiemy (log z radia 19.11.2026, `docs/sesje/diag/split-20261119.log.logcat`, bez APK `btsuite`)
@@ -78,7 +78,7 @@ Wariant modułu w radiu: **Qualcomm** (`BTUtils.loadQualcomm`, proces `blink`). 
   wartości `calltype`, czy `getContractAddress` zwraca nazwę dla numeru;
 - czy pływające okno rozmowy KSW wraca po `hideBTFloatWnd` (wtedy chować przy każdym zdarzeniu).
 
-## Ekrany – projekt 20.11.2026 (FigCraft, rząd y 6762, do akceptacji Piotra)
+## Ekrany – projekt 20.11.2026 (FigCraft, rząd y 6762, do akceptacji autora)
 Telefon otwiera kafel telefonu w docku (dziś Android Auto); ekran M 760 obok mapy, nagłówek „Telefon” + nazwa telefonu,
 zakładki **Ostatnie / Kontakty / Klawiatura**:
 - `Telefon – M: ostatnie` – historia (typ: przychodzące / wychodzące / nieodebrane na czerwono, czas, godzina) z `callRec`,
@@ -109,12 +109,12 @@ Połączenie przychodzące i trwająca rozmowa jako powiadomienia – już w `do
    instalacja i wierzch ekranu. Port może obsługiwać tylko jednego czytelnika – wtedy aplikacja KSW musi zostać
    wyłączona (`pm disable-user com.szchoiceway.btsuite`) dopiero, gdy nasza obsługa działa; zawsze z drogą powrotu
    (`pm enable`). EventCenter nadal dostaje stan BT? – sprawdzić (pasek, przełączanie dźwięku).
-4. **Interfejs (projekt Piotra w FigCraft):** ekran Telefon (kafel z telefonem w docku – dziś otwiera Android Auto):
+4. **Interfejs (projekt autora w FigCraft):** ekran Telefon (kafel z telefonem w docku – dziś otwiera Android Auto):
    ostatnie połączenia, kontakty (szukanie gałką: litery), klawiatura; ekran rozmowy; Ustawienia › Bluetooth: nazwa radia,
    widoczność, lista sparowanych (połącz / rozłącz / usuń), parowanie z PIN-em. Powiadomienia już zaprojektowane:
    połączenie przychodzące Z3 (przejmuje gałkę: klik = odbierz, MENU = odrzuć), trwająca rozmowa Z4 (`docs/12`).
 5. **Testy:** najpierw tylko odczyt stanu (`AT+HFPSTAT`, lista sparowanych) z pomocnika przy działającej aplikacji KSW,
-   potem połączenia, na końcu parowanie. Każdy krok z Piotrem w aucie.
+   potem połączenia, na końcu parowanie. Każdy krok z autorem w aucie.
 
 ## Ryzyka
 - Dwóch klientów na jednym porcie (KSW + my) – zgubione odpowiedzi, podwójne akcje.

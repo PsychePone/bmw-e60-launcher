@@ -134,7 +134,7 @@ fun Dock(state: AppState, media: MediaRepo, onAndroidAuto: () -> Unit, pills: Li
                 onLongClick = { state.screen = Screen.AUTO; state.computerTab = 0; state.open(Sub.AUTO_COMPUTER) },
                 badge = when { Notifier.carCount == 0 -> null; Notifier.carRed -> C.critical; else -> C.warning },
             ) { state.screen = Screen.AUTO; Knob.enterSoon("panel") }
-            // telefon (Piotr 20.11.2026, FigCraft „Telefon – M”): klik = ekran Telefon, przytrzymanie = Android Auto (ZLink)
+            // telefon (autor 20.11.2026, FigCraft „Telefon – M”): klik = ekran Telefon, przytrzymanie = Android Auto (ZLink)
             DockTile(R.drawable.ic_android_auto, state.screen == Screen.PHONE, onAndroidAuto) { state.screen = Screen.PHONE; Knob.enterSoon("panel") }
             DockTile(R.drawable.ic_aplikacje, state.screen == Screen.APPS, null) { state.screen = Screen.APPS }
             // skróty (FigCraft „Dock – ulubione: 2 skróty po Aplikacjach”): kreska, ikony aplikacji; klik – aplikacja nad

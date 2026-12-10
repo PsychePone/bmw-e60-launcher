@@ -7,7 +7,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class NavParseTest {
-    // ekran trasy z telefonu Piotra (uiautomator, 25.11.2026)
+    // ekran trasy z telefonu autora (uiautomator, 25.11.2026)
     private val routeScreen = listOf(
         UiNode("", "Samochód", "android.view.View", 40, 520, 200, 600),
         UiNode("(16 km)", "", "android.widget.TextView", 400, 700, 560, 760),
@@ -51,7 +51,7 @@ class NavParseTest {
         assertTrue(NavParse.sameRoute(null, 34891))
     }
 
-    // karta miejsca z „Rozpocznij” (wybór z ostatnich, telefon Piotra 25.11.2026, uiautomator)
+    // karta miejsca z „Rozpocznij” (wybór z ostatnich, telefon autora 25.11.2026, uiautomator)
     private val placeCard = listOf(
         UiNode("Market Przykładowy", "Market Przykładowy", "android.widget.TextView", 65, 305, 674, 494),
         UiNode("", "Tryb samochodowy: 13 min", "android.widget.LinearLayout", 577, 507, 674, 576),

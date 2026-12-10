@@ -94,7 +94,7 @@ class MainActivity : ComponentActivity() {
     @Composable
     private fun Screen(t: Int) {
         // t musi być czytane – Compose pomija nieużywany parametr przy porównaniu i ekran zgód nie odświeżał się po powrocie
-        // z ustawień (Piotr 25.11.2026: wszystkie zgody dane, a ekran dalej „jeszcze 2 zgody”)
+        // z ustawień (autor 25.11.2026: wszystkie zgody dane, a ekran dalej „jeszcze 2 zgody”)
         val perms = remember(t) { listOf(listenerOn(), a11yOn(), batteryOn(), netOk()) }
         Box(Modifier.fillMaxSize().background(K.bg).systemBarsPadding().padding(horizontal = 24.dp)) {
             when {
@@ -139,12 +139,12 @@ class MainActivity : ComponentActivity() {
             contentAlignment = Alignment.Center) { Text(label, style = st(17, if (primary) K.onAccent else K.text)) }
 
     /**
-     * Pierwsze połączenie bez ręcznego Wi-Fi (Piotr 25.11.2026: „nie da się sparować radia, jeżeli nie ma Wi-Fi – zrób,
+     * Pierwsze połączenie bez ręcznego Wi-Fi (autor 25.11.2026: „nie da się sparować radia, jeżeli nie ma Wi-Fi – zrób,
      * żeby się parowało po Bluetooth”). Telefon sam rozpoznaje auto po Bluetooth (urządzenie połączone teraz albo wybór
      * z listy) i sam włącza hotspot; radio wskakuje na hotspot i pokazuje kod. Dane i tak idą po Wi-Fi (hotspot).
      */
     /**
-     * Pierwsze połączenie (Piotr 25.11.2026): radio stawia własną sieć Wi-Fi, telefon dołącza – pierwszy raz ręcznie
+     * Pierwsze połączenie (autor 25.11.2026): radio stawia własną sieć Wi-Fi, telefon dołącza – pierwszy raz ręcznie
      * (nazwa i hasło na ekranie auta: Ustawienia › BMW Link), potem sam po połączeniu Bluetooth z autem (CarNet).
      */
     @Composable
@@ -180,7 +180,7 @@ class MainActivity : ComponentActivity() {
         Spacer(Modifier.height(24.dp))
     }
 
-    /** Nowa wersja – okno samo przy otwarciu aplikacji (Piotr 25.11.2026: „ma się pojawić komunikat sam”). */
+    /** Nowa wersja – okno samo przy otwarciu aplikacji (autor 25.11.2026: „ma się pojawić komunikat sam”). */
     @Composable
     private fun UpdateDialog(tag: String) {
         androidx.compose.material3.AlertDialog(
@@ -193,7 +193,7 @@ class MainActivity : ComponentActivity() {
         )
     }
 
-    /** Na każdym ekranie (Piotr 25.11.2026: „button sprawdź aktualizacje”). */
+    /** Na każdym ekranie (autor 25.11.2026: „button sprawdź aktualizacje”). */
     @Composable
     private fun UpdateRow() = RowItem("Sprawdź aktualizacje", "wersja ${BuildConfig.VERSION_NAME} · " + (AppUpdater.status ?: "aktualizuje się sama z GitHuba"), "Sprawdź") {
         AppUpdater.check(this@MainActivity, manual = true)

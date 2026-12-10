@@ -4,7 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class DockPillTest {
-    /** Pigułki: wszystkie się mieszczą – stoją; nie – czerwone stoją, reszta rotuje (Piotr 24.11.2026). */
+    /** Pigułki: wszystkie się mieszczą – stoją; nie – czerwone stoją, reszta rotuje (autor 24.11.2026). */
     @Test fun pigulkiRotacja() {
         org.junit.Assert.assertEquals(listOf(0, 1) to emptyList<Int>(), pillLayout(listOf(100, 100), listOf(false, false), 300, 10, 120))
         // akumulator czerwony + pogoda + olej w 300 px: akumulator stoi, reszta rotuje
@@ -26,7 +26,7 @@ class DockPillTest {
         org.junit.Assert.assertFalse(shouldMoveOverDock("com.google.android.permissioncontroller", "pl.grabiec.e60launcher", user))
     }
 
-    /** Piotr 24.11.2026: stałe powiadomienie Map bez trasy nie może dawać nawigacji w docku. */
+    /** Autor 24.11.2026: stałe powiadomienie Map bez trasy nie może dawać nawigacji w docku. */
     @Test fun powiadomienieMapBezTrasy() {
         org.junit.Assert.assertFalse(isNavNotification(null, "Mapy Google", "Działa w tle"))
         org.junit.Assert.assertFalse(isNavNotification("service", "Udostępniasz lokalizację", "Kasia widzi, gdzie jesteś"))

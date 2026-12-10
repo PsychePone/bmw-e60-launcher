@@ -36,7 +36,7 @@ import kotlin.math.max
 import kotlin.math.sin
 
 /**
- * Dane silnika na żywo z K-CAN (Piotr, 19.11.2026: ekran Sport – moc, moment, temperatury).
+ * Dane silnika na żywo z K-CAN (autor, 19.11.2026: ekran Sport – moc, moment, temperatury).
  *  - obroty: `0x0AA` B4–B5 / 4 (z nagrań: zimny start ~980, wolne obroty ~660 – zgodne z N52),
  *  - moment: `0x0A8` 12 bitów ze znakiem (starszy półbajt B3 + B4) × 0,5 Nm – **do potwierdzenia w jeździe**
  *    (w nagraniach tylko postój: od −40 do +20 Nm),
@@ -111,7 +111,7 @@ object EngineLive {
 
 /**
  * Ekran Sport (Auto › Silnik ›): trzy zegary – obroty, moc, moment – ze wskaźnikiem szczytu, pod nimi temperatury
- * oleju i płynu, prędkość i pomiar 0–100 km/h. Pierwsza wersja układu (Claude, 19.11.2026) – do projektu Piotra
+ * oleju i płynu, prędkość i pomiar 0–100 km/h. Pierwsza wersja układu (Claude, 19.11.2026) – do projektu autora
  * w FigCraft. Pełny ekran nad dockiem, płaski styl jak reszta (bez gradientów).
  */
 @Composable
@@ -153,7 +153,7 @@ fun SportScreen(computer: Computer, speedKmh: Int?, gear: Gear? = null, onBack: 
                     // skrzynia GS19: olej zwykle 70–90 °C, od ~120 °C tryb ochronny
                     SportTile("Skrzynia", t(EngineDiag.gearboxC), tu, warn = (EngineDiag.gearboxC ?: 0) >= 120)
                     SportTile("Płyn chłodzący", t(computer.coolantC), tu, warn = (computer.coolantC ?: 0) >= 115)
-                    // bieg z EventCenter (P / N / D / R) obok prędkości – Piotr, 20.11.2026
+                    // bieg z EventCenter (P / N / D / R) obok prędkości – autor, 20.11.2026
                     SportTile("Prędkość · bieg", speedKmh?.let { "%d".format(Math.round(u.speed(it.toDouble()))) } ?: "–",
                         u.speedUnit + ((EngineLive.gearText ?: gear?.name)?.let { " · $it" } ?: ""))
                     SportTile("0–100 km/h", when {
@@ -190,7 +190,7 @@ private fun Dial(label: String, value: String, unit: String, frac: Float, peak: 
                 val sz = Size(size.width - inset * 2, size.height - inset * 2)
                 drawArc(C.track, 135f, 270f, false, tl, sz, style = Stroke(sw, cap = StrokeCap.Round))
                 // czerwone pole: początek prosty (granica 7000), koniec zaokrąglony jak szary łuk pod spodem –
-                // inaczej spod prostego końca wystawało zaokrąglenie toru (Piotr, 19.11.2026)
+                // inaczej spod prostego końca wystawało zaokrąglenie toru (autor, 19.11.2026)
                 red?.let {
                     // kolor bez przezroczystości (mieszanka z tłem karty) – nakładające się końce nie ciemnieją
                     val rc = androidx.compose.ui.graphics.lerp(C.surface, C.critical, 0.55f)

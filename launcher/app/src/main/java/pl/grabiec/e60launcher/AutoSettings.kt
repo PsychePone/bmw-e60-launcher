@@ -95,10 +95,10 @@ private val ON_OFF = listOf("Wł.", "Wył.")
 private val OFF_ON = listOf("Wył.", "Wł.")
 
 /**
- * Funkcje klawiszy ◆ i ✱ na kierownicy w launcherze (Piotr, 20.11.2026: do wyboru w Ustawieniach). Launcher widzi
+ * Funkcje klawiszy ◆ i ✱ na kierownicy w launcherze (autor, 20.11.2026: do wyboru w Ustawieniach). Launcher widzi
  * klawisze na K-CAN (0x1D6 B1: ◆ = 0x40, ✱ = 0x10) – MainActivity.onWheelKey. CCC dalej robi swoją funkcję z menu
  * auta, więc w CCC najlepiej ustawić coś, co nic nie robi (np. głos nawigacji – auto nie ma płyty nawigacji).
- * Piotr 24.11.2026: lista = fabryczne, które launcher umie zrobić sam (wyciszenie, ekran wył., telefon) + nasze
+ * autor 24.11.2026: lista = fabryczne, które launcher umie zrobić sam (wyciszenie, ekran wył., telefon) + nasze
  * + „Funkcja CCC” (launcher nic nie robi, działa przypisanie z CCC – recyrkulacja, HDC). Kolejność = zapisany
  * indeks w Ustawieniach: nowe pozycje tylko na końcu. Webasto i fotel nadają na K-CAN (ID już w TX_ALLOWED).
  */
@@ -123,7 +123,7 @@ val SETTING_CATEGORIES = listOf(
             SettingItem.Row("Felgi", "felgi", listOf("Seryjne")),
             SettingItem.Row("Zderzaki", "zderzaki", listOf("Seryjne")),
         )),
-        // Piotr, 20.11.2026: pigułka z temperaturą oleju w docku – z wyborem, czy i co ma się tam pokazywać (DockPills)
+        // Autor, 20.11.2026: pigułka z temperaturą oleju w docku – z wyborem, czy i co ma się tam pokazywać (DockPills)
         SettingItem.Label("Pigułki w docku"),
         SettingItem.Desc("Małe pigułki obok temperatury w docku – pokazują się tylko wtedy, gdy warunek jest spełniony."),
         SettingItem.Rows(listOf(
@@ -175,11 +175,11 @@ val SETTING_CATEGORIES = listOf(
     )),
     SettingCategory("Jazda", listOf(
         SettingItem.Rows(listOf(SettingItem.Row("Asystent zjazdu ze wzniesienia (HDC)", "hdc", OFF_ON))),
-        // Piotr, 07.12.2026: temperatura skrzyni, napięcie i poziom oleju z diagnostyki (EnginePoller, docs/15)
+        // Autor, 07.12.2026: temperatura skrzyni, napięcie i poziom oleju z diagnostyki (EnginePoller, docs/15)
         SettingItem.Rows(listOf(SettingItem.Row("Odczyt silnika i skrzyni na ekranie Sport", CarSettings.K_ENGINE_READ, OFF_ON))),
         SettingItem.Desc("Gdy ekran Sport jest otwarty, launcher co 2 s pyta silnik i skrzynię o temperaturę oleju skrzyni, napięcie i poziom oleju. Nadawanie na K-CAN potrafiło dawać fałszywe „drzwi otwarte” – jeśli to wróci, wyłącz."),
     )),
-    // Piotr, 19.11.2026: odczyt klimy do przełączania w trakcie jazdy (IhkaPoller, docs/07, docs/09 punkt 2a)
+    // Autor, 19.11.2026: odczyt klimy do przełączania w trakcie jazdy (IhkaPoller, docs/07, docs/09 punkt 2a)
     SettingCategory("Klimatyzacja", listOf(
         SettingItem.Rows(listOf(SettingItem.Row("Odczyt temperatur i dmuchawy z panelu klimy", CarSettings.K_CLIMATE_READ, OFF_ON))),
         SettingItem.Desc("Launcher co pół sekundy pyta panel klimy o nastawy i dmuchawę. Przy włączonym odczycie moduły auta potrafiły widzieć otwarte drzwi pasażera (kamera 360 się włączała) – jeśli to wróci, wyłącz."),
@@ -187,7 +187,7 @@ val SETTING_CATEGORIES = listOf(
     SettingCategory("Zegar i data", listOf(
         SettingItem.Value("Godzina") { UnitPrefs.current.time(System.currentTimeMillis()) },
         SettingItem.Value("Data") { UnitPrefs.current.date(System.currentTimeMillis()) },
-        // Piotr, 19.11.2026: wyrównywanie zegara auta z Androida do wyłączenia (MainActivity.syncClock)
+        // Autor, 19.11.2026: wyrównywanie zegara auta z Androida do wyłączenia (MainActivity.syncClock)
         SettingItem.Rows(listOf(SettingItem.Row("Ustawiaj zegar auta z Androida", CarSettings.K_CLOCK_SYNC, ON_OFF))),
         SettingItem.Label("Format godziny"), SettingItem.Options("format_godziny", listOf("24 h", "12 h")),
         SettingItem.Label("Format daty"), SettingItem.Options("format_daty", listOf("DD.MM", "MM.DD")),
@@ -339,9 +339,9 @@ class CarSettings {
 @Composable
 fun AutoSettingsScreen(s: CarSettings, onBack: () -> Unit) {
     val ctx = LocalContext.current
-    // Lista wyboru dla opcji z więcej niż dwiema wartościami (Piotr, 19.11.2026: przełączanie klikiem po kolei bez sensu)
+    // Lista wyboru dla opcji z więcej niż dwiema wartościami (autor, 19.11.2026: przełączanie klikiem po kolei bez sensu)
     var picker by remember { mutableStateOf<SettingItem.Row?>(null) }
-    // Popup jak menu pod prawym przyciskiem myszy (Piotr): obok klikniętego wiersza – pozycje wierszy w siatce projektu
+    // Popup jak menu pod prawym przyciskiem myszy (autor): obok klikniętego wiersza – pozycje wierszy w siatce projektu
     var root by remember { mutableStateOf<LayoutCoordinates?>(null) }
     val rows = remember { mutableMapOf<String, LayoutCoordinates>() }
     val density = LocalDensity.current
@@ -356,7 +356,7 @@ fun AutoSettingsScreen(s: CarSettings, onBack: () -> Unit) {
             SubHeader("Auto", "Ustawienia", onBack)
             Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(48.dp)) {
                 // gałka: lewo / prawo między kategoriami i opcjami, obrót po liście
-                // obrót po kategoriach od razu pokazuje ich opcje (Piotr, 19.11.2026), wychylenie w prawo – do opcji
+                // obrót po kategoriach od razu pokazuje ich opcje (autor, 19.11.2026), wychylenie w prawo – do opcji
                 KnobBlock("ust_kategorie", Modifier.width(540.dp).fillMaxHeight(), selectOnRotate = true) { km ->
                 Column(
                     km.verticalScroll(rememberScrollState()),
@@ -394,7 +394,7 @@ fun AutoSettingsScreen(s: CarSettings, onBack: () -> Unit) {
 }
 
 /**
- * Lista wyboru jak menu kontekstowe (Piotr, 19.11.2026): przy klikniętym wierszu (pod nim, wyrównana do jego
+ * Lista wyboru jak menu kontekstowe (autor, 19.11.2026): przy klikniętym wierszu (pod nim, wyrównana do jego
  * prawej krawędzi; gdy brak miejsca – nad nim), wiersz źródłowy podświetlony akcentem. W siatce projektu, nie
  * osobne okno (DesignCanvas skaluje). Zamyka: wybór opcji, ✕ w nagłówku, Wstecz (też gałka), klik obok.
  */
@@ -538,7 +538,7 @@ private fun LinkRows() {
 }
 
 /**
- * logpersist (Piotr 24.11.2026: „jeśli nie zamuli radia i nie zje pamięci”): logcat zapisywany przez system do
+ * logpersist (autor 24.11.2026: „jeśli nie zamuli radia i nie zje pamięci”): logcat zapisywany przez system do
  * /data/misc/logd, rotacja 32 pliki × 1 MB (najwyżej 32 MB). Radio dwa razy zrestartowało się samo, a logi giną przy
  * restarcie (docs/09). Włączenie / wyłączenie przez adb radia (root); stan czytany z właściwości systemu.
  */
@@ -611,7 +611,7 @@ private fun UpdateRows() {
         if (status != null) ListRow(status)
         var auto by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(Updater.autoOn(ctx)) }
         ListRow("Instaluj automatycznie", if (auto) "Wł. – na postoju sama, w jeździe pyta" else "Wył. – zawsze pyta") { auto = !auto; Updater.setAuto(ctx, auto) }
-        // Token zawsze widoczny jako stan (Piotr 24.11.2026: na radiu nie było pola – token był już zapisany,
+        // Token zawsze widoczny jako stan (autor 24.11.2026: na radiu nie było pola – token był już zapisany,
         // a pole znikało bez śladu); klik pozwala wkleić nowy, np. gdy GitHub odmawia dostępu.
         var hasToken by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(Updater.hasToken(ctx)) }
         var editToken by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
@@ -629,7 +629,7 @@ private fun UpdateRows() {
 
 /**
  * Token GitHuba do prywatnego repo z wydaniami (fine-grained, tylko odczyt „Contents” repo e60-launcher) – wklejany
- * na radiu (Piotr, 20.11.2026: bez komputera). Po zapisaniu w miejscu pola zostaje wiersz „zapisany · zmień”;
+ * na radiu (autor, 20.11.2026: bez komputera). Po zapisaniu w miejscu pola zostaje wiersz „zapisany · zmień”;
  * usunięcie tokenu – przez adb (update_token pusty).
  */
 @Composable

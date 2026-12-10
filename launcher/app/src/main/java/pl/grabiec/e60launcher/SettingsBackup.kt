@@ -6,7 +6,7 @@ import org.json.JSONObject
 import java.io.File
 
 /**
- * Kopia ustawień launchera (Piotr 24.11.2026): eksport do pliku JSON i import z niego – np. przed odinstalowaniem,
+ * Kopia ustawień launchera (autor 24.11.2026): eksport do pliku JSON i import z niego – np. przed odinstalowaniem,
  * przy nowym radiu. Plik: `/sdcard/Android/data/pl.grabiec.e60launcher/files/e60-ustawienia.json`
  * (`adb pull` / `adb push`). **Bez tokenu GitHuba** (preferencje „aktualizacja” celowo pominięte).
  */
