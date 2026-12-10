@@ -60,7 +60,7 @@ fun SeatScreen(c: Climate, side: SeatSide, control: KCanControl? = null, onBack:
     }
 
     // Przy wyłączonym grzaniu zmiana rozkładu nie byłaby widać – na czas zmiany fotel świeci na 3
-    // i gaśnie PREVIEW_MS po ostatnim ruchu suwaka (autor, 18.11.2026).
+    // i gaśnie PREVIEW_MS po ostatnim ruchu suwaka (Piotr, 18.11.2026).
     var preview by remember { mutableIntStateOf(0) }
     LaunchedEffect(preview) { if (preview > 0) { delay(PREVIEW_MS); preview = 0 } }
     val shown = if (level == 0 && preview > 0) 3 else level

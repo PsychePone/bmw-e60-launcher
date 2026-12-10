@@ -20,12 +20,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 
 /**
- * Komfort › Webasto (FigCraft „Komfort › Webasto”, autor 24.11.2026: „robimy”). Cały ekran nad dockiem, dwie kolumny:
+ * Komfort › Webasto (FigCraft „Komfort › Webasto”, Piotr 24.11.2026: „robimy”). Cały ekran nad dockiem, dwie kolumny:
  * tryb i czas pracy po lewej, timery po prawej.
  *
  * Co działa naprawdę: timery czytane z auta (`0x5E2`, przychodzą przy zmianie w CCC – Climate.timer1/2), wentylacja
  * postojowa wł./wył. (`0x2A2`, przycisk na Komforcie). Tryb wybiera, co uruchamia przycisk Webasto na Komforcie –
- * ogrzewanie: CCC wysyła `0x2A2` B0 `C6` (nagranie 18.11.2026, docs/03) – z launchera po naprawie Webasto i zgodzie autora; dziś z CCC / pilota. Czasu pracy i zapisu
+ * ogrzewanie: CCC wysyła `0x2A2` B0 `C6` (nagranie 18.11.2026, docs/03) – z launchera po naprawie Webasto i zgodzie Piotra; dziś z CCC / pilota. Czasu pracy i zapisu
  * timerów nie ma na magistrali w znanej formie – zmiana w CCC; wiersze to podgląd z podpowiedzią.
  */
 @Composable
@@ -94,7 +94,7 @@ fun webastoToggle(settings: CarSettings, c: Climate, control: KCanControl?) {
 }
 
 /**
- * Potwierdzenie z auta (autor 24.11.2026): po poleceniu czekamy ~5 s na zmianę `0x2F0`; bez niej komunikat. Webasto
+ * Potwierdzenie z auta (Piotr 24.11.2026): po poleceniu czekamy ~5 s na zmianę `0x2F0`; bez niej komunikat. Webasto
  * nie potwierdziło grzania też przy poleceniu z CCC (18.11.2026) – wtedy warto zajrzeć do Diagnostyki.
  */
 @Composable

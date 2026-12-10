@@ -51,7 +51,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 
 /**
- * Kamera cofania w kaflu mapy, jak w Tesli (autor 19.11.2026, FigCraft „Kamera cofania – w kaflu mapy (bieg R)”,
+ * Kamera cofania w kaflu mapy, jak w Tesli (Piotr 19.11.2026, FigCraft „Kamera cofania – w kaflu mapy (bieg R)”,
  * docs/09 8m): obraz w miejscu mapy, karta i dock zostają, linie toru liczone z kąta skrętu (K-CAN 0x0C4).
  *
  * Skąd obraz: kamery radia obsługuje systemowa usługa Qualcomm (QCamxHAL3 – w logu z 19.11.2026 cztery wejścia po
@@ -117,7 +117,7 @@ object ReverseCam {
 
 /**
  * Proporcja obrazu kamery cofania na ekranie. Kamera analogowa 4:3 w kadrze 720×480 (piksele nie są kwadratowe).
- * Radio 24.11.2026 (autor): wypełnienie kafla z przycięciem ucinało górę i dół, a cały kadr 4:3 nad dockiem
+ * Radio 24.11.2026 (Piotr): wypełnienie kafla z przycięciem ucinało górę i dół, a cały kadr 4:3 nad dockiem
  * (520×400) był za mały – teraz kamera od panelu S do prawej krawędzi na całą wysokość (864×480), cały kadr
  * rozciągnięty w poziomie ×1,35 (fabryczny KSW: 917×480 = ×1,43). Linie toru w tym samym prostokącie.
  */
@@ -265,7 +265,7 @@ fun CameraTile(settings: CarSettings, steering: () -> Double?, modifier: Modifie
  * Kamera: h – wysokość nad ziemią [m], pitch – pochylenie w dół [°], fov – kąt widzenia w poziomie [°], cx / cy – środek
  * obrazu (ułamek szerokości / wysokości), k1 – zakrzywienie szerokiego obiektywu („rybie oko”, beczka).
  * Auto (E60 sedan): width – szerokość [m], over – zwis tylny (oś tylna → zderzak / kamera) [m], lock – kąt kierownicy
- * przy pełnym skręcie [°], rmin – promień skrętu (zewnętrzne przednie koło, 5,7 m – autor 21.11.2026), track – rozstaw
+ * przy pełnym skręcie [°], rmin – promień skrętu (zewnętrzne przednie koło, 5,7 m – Piotr 21.11.2026), track – rozstaw
  * kół [m], sign – kierunek skrętu (±1, znak kąta z K-CAN 0x0C4 do potwierdzenia).
  */
 object GuideCal {
@@ -307,10 +307,10 @@ object GuideCal {
 }
 
 /**
- * Linie toru jazdy wg wzoru autora (21.11.2026): czerwona ciągła do 0,5 m, żółta i zielona przerywane; poprzeczna
+ * Linie toru jazdy wg wzoru Piotra (21.11.2026): czerwona ciągła do 0,5 m, żółta i zielona przerywane; poprzeczna
  * kreska do środka łączy się z pionową w narożniku (jeden obrys) na końcu: czerwonej, pierwszej sekcji żółtej (1 m)
  * i ostatniej sekcji zielonej (3 m).
- * Fizyka (autor: „linie muszą wskazywać faktyczny tor jazdy”): auto obraca się wokół chwilowego środka skrętu na
+ * Fizyka (Piotr: „linie muszą wskazywać faktyczny tor jazdy”): auto obraca się wokół chwilowego środka skrętu na
  * linii TYLNEJ OSI (promień z kąta kół; maksymalny kąt kół z promienia skrętu rmin). Linie = tory lewego i prawego
  * narożnika tylnego zderzaka (szerokość auta, zwis tylny) przy cofaniu o 0…5 m. Kamera na zderzaku, na wysokości h,
  * pochylona o pitch, kąt widzenia fov – rzut perspektywiczny + „rybie oko”.
@@ -409,7 +409,7 @@ private fun GuideLines(steeringDeg: Double?, modifier: Modifier) {
             dash(side, 1.12, 1.45, yellow)
             dash(side, 1.57, 2.15, green)
             dash(side, 2.3, 3.0, green, tick = true)
-            // do 5 m (autor 24.11.2026: „za mało się skręcają” – model skrętu dobry, ale na 3 m łuk dopiero się zaczyna)
+            // do 5 m (Piotr 24.11.2026: „za mało się skręcają” – model skrętu dobry, ale na 3 m łuk dopiero się zaczyna)
             dash(side, 3.15, 3.9, green)
             dash(side, 4.05, 5.0, green, tick = true)
         }

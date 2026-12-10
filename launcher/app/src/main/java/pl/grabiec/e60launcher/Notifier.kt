@@ -54,7 +54,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 
 /*
- * System powiadomień wg projektu `docs/12-powiadomienia.md` (autor zaakceptował 19.11.2026, ramki FigCraft y 5796).
+ * System powiadomień wg projektu `docs/12-powiadomienia.md` (Piotr zaakceptował 19.11.2026, ramki FigCraft y 5796).
  * Strefy: Z0 krytyczne (środek, przyciemnienie, przejmuje gałkę), Z1 auto (lewy górny róg), Z2 potwierdzenie
  * (pigułka nad dockiem, 2 s), Z3 zdarzenia (prawy górny róg), Z4 dock (kropka na kafelku Auto, nawigacja zamiast
  * „Teraz gra” przy schowanej mapie – MapAndDock.kt). W strefie widać jedną kartę – najważniejszą.

@@ -21,7 +21,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 /**
- * Pigułki stanu w docku obok temperatury kierowcy (autor, 20.11.2026; FigCraft „Dock – ostrzeżenia: oblodzenie,
+ * Pigułki stanu w docku obok temperatury kierowcy (Piotr, 20.11.2026; FigCraft „Dock – ostrzeżenia: oblodzenie,
  * silnik zimny”, ustawienia „Auto › Ustawienia – Wygląd: pigułki w docku”). Każda dana ma w Ustawieniach › Wygląd
  * wybór: nigdy / gdy warunek spełniony / zawsze; całość można wyłączyć. Nie dublujemy zegarów – domyślnie pokazują
  * się tylko ostrzeżenia (zimny silnik, oblodzenie, mały zasięg).
@@ -48,7 +48,7 @@ object DockPills {
     data class Pill(val key: String, val text: String, val dot: Color, val urgent: Boolean = false)
 
     /** Lista pigułek według ustawień i danych auta (null = brak danych → pigułki nie ma). */
-    /** [hideWeather]: pogoda widoczna na ekranie (karta pogody na Komforcie) – bez pigułki pogody (autor 24.11.2026). */
+    /** [hideWeather]: pogoda widoczna na ekranie (karta pogody na Komforcie) – bez pigułki pogody (Piotr 24.11.2026). */
     fun pills(s: CarSettings, oilC: Int?, coolantC: Int?, outsideC: Float?, rangeKm: Int?, hideWeather: Boolean = false,
               battery: Battery.Alert? = null): List<Pill> {
         val out = mutableListOf<Pill>()
@@ -91,12 +91,12 @@ object DockPills {
     }
 }
 
-/** Co ile pigułki, które się nie mieszczą, zmieniają się w ostatnim miejscu (autor 24.11.2026: „niech się przewijają”). */
+/** Co ile pigułki, które się nie mieszczą, zmieniają się w ostatnim miejscu (Piotr 24.11.2026: „niech się przewijają”). */
 const val PILL_ROTATE_MS = 4_000L
 
 /**
  * Które pigułki stoją na stałe, a które rotują w ostatnim miejscu. Wszystkie się mieszczą → wszystkie stałe.
- * Inaczej: pilne (czerwone) zawsze na stałe, póki się mieszczą (autor: „czerwone są najważniejsze”); reszta rotuje
+ * Inaczej: pilne (czerwone) zawsze na stałe, póki się mieszczą (Piotr: „czerwone są najważniejsze”); reszta rotuje
  * w miejscu, które zostanie (DockPillsRow pokazuje je, gdy zostało co najmniej [rotSlot]).
  * Zwraca (stałe, rotujące) jako indeksy w [widths].
  */
@@ -115,7 +115,7 @@ fun pillLayout(widths: List<Int>, urgent: List<Boolean>, max: Int, gap: Int, rot
 }
 
 /**
- * Pigułki w wolnym miejscu między temperaturą kierowcy a ikonami docka (autor 24.11.2026: dwie pigułki wjeżdżały
+ * Pigułki w wolnym miejscu między temperaturą kierowcy a ikonami docka (Piotr 24.11.2026: dwie pigułki wjeżdżały
  * na ikonę Start; „+N” bez sensu – „niech się przewijają”). Wszystkie się mieszczą – stoją; nie – czerwone stoją,
  * reszta (olej, zasięg, pogoda…) zmienia się co [PILL_ROTATE_MS] z przenikaniem w ostatnim miejscu; za długi tekst
  * skracany (…). Ikony docka mają pierwszeństwo.

@@ -60,7 +60,7 @@ dependencies {
     implementation("androidx.compose.foundation:foundation")
     implementation("androidx.compose.material3:material3")
     implementation("androidx.core:core-ktx:1.13.1")
-    // dostęp do ukrytego TetheringManager – hotspot włączany sam (Hotspot.kt); LSPosed, Apache 2.0, zgoda autora 25.11.2026
+    // dostęp do ukrytego TetheringManager – hotspot włączany sam (Hotspot.kt); LSPosed, Apache 2.0, zgoda Piotra 25.11.2026
     implementation("org.lsposed.hiddenapibypass:hiddenapibypass:4.3")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")

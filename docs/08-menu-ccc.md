@@ -1,6 +1,6 @@
 # Menu fabrycznego CCC – mapa i plan budowy (17.11.2026)
 
-Źródło: plik **„diagramy”** w FigCraft – autor zmapował menu oryginalnego CCC (zdjęcia ekranu z auta, 43 zdjęcia, napisy po angielsku). **Mapa nie jest skończona** (np. CD bez płyty, AM pominięte celowo). Na górze pliku leży starsza „topologia ekranów (user-centric)” – nasz projekt docka, nie CCC.
+Źródło: plik **„diagramy”** w FigCraft – Piotr zmapował menu oryginalnego CCC (zdjęcia ekranu z auta, 43 zdjęcia, napisy po angielsku). **Mapa nie jest skończona** (np. CD bez płyty, AM pominięte celowo). Na górze pliku leży starsza „topologia ekranów (user-centric)” – nasz projekt docka, nie CCC.
 
 Najważniejsze: **CCC nie znika.** Klawisz MODE nadal przełącza na oryginalny ekran (EventCenter, `docs/04`). Nic więc nie tracimy w sensie „nie da się tego zrobić” – chodzi o to, żeby rzeczy używane na co dzień były w launcherze, a do CCC nie trzeba było wracać.
 
@@ -34,7 +34,7 @@ Ekran startowy (gałka): **Climate** (lewo) · **Communication** (góra) · **Na
 
 ### Entertainment
 - **FM**: ręczne strojenie (skala 87,5–108), stacje zapamiętane (12), wszystkie stacje; *Set*: zapis, Tone, skanowanie, ulubione, TP, RDS.
-- **AM** – jak FM, autor pominął (nieistotne).
+- **AM** – jak FM, Piotr pominął (nieistotne).
 - **CD** – niesprawdzone (brak płyty).
 - **AUX (audio)** – „External audio source”, *Set*: TP, Tone. **Na tym wejściu gra radio KSW** (pasek CCC pokazuje „Audio Aux”).
 
@@ -54,7 +54,7 @@ Ekran startowy (gałka): **Climate** (lewo) · **Communication** (góra) · **Na
 
 ## Co z tym robimy
 
-Legenda źródła: **L** – lokalnie w launcherze, bez auta · **EC** – dane z EventCenter (już odbierane, `CarData.kt`) · **K-odczyt** – nasłuch K-CAN (CANable) · **K-zapis** – nadawanie na K-CAN (po zgodzie autora, ramka po ramce) · **KSW** – robi to radio KSW / jego aplikacje · **CCC** – zostaje w CCC pod klawiszem MODE.
+Legenda źródła: **L** – lokalnie w launcherze, bez auta · **EC** – dane z EventCenter (już odbierane, `CarData.kt`) · **K-odczyt** – nasłuch K-CAN (CANable) · **K-zapis** – nadawanie na K-CAN (po zgodzie Piotra, ramka po ramce) · **KSW** – robi to radio KSW / jego aplikacje · **CCC** – zostaje w CCC pod klawiszem MODE.
 
 | Funkcja CCC | U nas dziś | Docelowo | Źródło |
 |---|---|---|---|
@@ -93,20 +93,20 @@ CCC zmienia ustawienia auta, wysyłając ramki na K-CAN. Skoro CCC dalej działa
 
 ## Kolejność budowy
 1. **Bez auta, od razu** (nie czeka na nic): Limit prędkości i Stopwatch, Journey computer z prędkości (dystans, czas, średnia), pasek kroków 15 dla grzania foteli.
-2. **Projekt w FigCraft (autor)**: ekran komputera pokładowego (Journey / Limit / Stopwatch), ekran Webasto z dwoma timerami, rozdział nawiewu 11 kroków i nastawa środkowego nawiewu na Komforcie, lista CBS jak w CCC + poziom oleju, przycisk RPA, poprawiona lista ustawień.
+2. **Projekt w FigCraft (Piotr)**: ekran komputera pokładowego (Journey / Limit / Stopwatch), ekran Webasto z dwoma timerami, rozdział nawiewu 11 kroków i nastawa środkowego nawiewu na Komforcie, lista CBS jak w CCC + poziom oleju, przycisk RPA, poprawiona lista ustawień.
 3. **Po CANable – nasłuch**: nagranie CCC przy każdej zmianie (wyżej), CBS, poziom oleju, CC, stan klimy i Webasto, spalanie.
 4. **Po zgodzie – nadawanie**: ustawienia CKM, klima, fotele, Webasto, zegar, RPA.
 
 ## Projekt w FigCraft (17.11.2026)
-Plik główny, strona „main design”, dwa nowe rzędy pod ustawieniami (y 7300 i 7960). Ramki autora nie są ruszane – nowe są obok.
+Plik główny, strona „main design”, dwa nowe rzędy pod ustawieniami (y 7300 i 7960). Ramki Piotra nie są ruszane – nowe są obok.
 - `Auto › Komputer – Podróż / Limit / Stoper` – podstrona Auto z zakładkami (Opcja). Podróż: 6 kafli (średnie spalanie, średnia prędkość, dystans, czas jazdy, wyjazd, zasięg) + Zatrzymaj / Zeruj. Limit: − 90 km/h +, Wł./Wył., „Ustaw obecną prędkość”. Stoper: czas, międzyczas, Stop / Międzyczas / Zeruj.
-- ~~`Komfort › Nawiew`~~ – **usunięte (autor)**: nie odtwarzamy CCC, robimy go lepiej. Panel klimy na `Komfort` jest właśnie tą lepszą wersją, więc rozdział nawiewu zostaje tam. 11 położeń CCC (0–10) to sprawa kodu – wskaźniki-pierścienie i tak rysują łuk płynnie. Temperatura środkowego nawiewu i intensywność AUTO idą **na Komfort, bez przytrzymania** (autor: gałka to główny sposób nawigacji, więc fokus + klik). Ramka `Komfort` (dawny wariant „Komfort – środkowy nawiew i intensywność AUTO”; poprzedni Komfort leży na stronie „nieaktualne” jako `Komfort (przed CCC)`):
+- ~~`Komfort › Nawiew`~~ – **usunięte (Piotr)**: nie odtwarzamy CCC, robimy go lepiej. Panel klimy na `Komfort` jest właśnie tą lepszą wersją, więc rozdział nawiewu zostaje tam. 11 położeń CCC (0–10) to sprawa kodu – wskaźniki-pierścienie i tak rysują łuk płynnie. Temperatura środkowego nawiewu i intensywność AUTO idą **na Komfort, bez przytrzymania** (Piotr: gałka to główny sposób nawigacji, więc fokus + klik). Ramka `Komfort` (dawny wariant „Komfort – środkowy nawiew i intensywność AUTO”; poprzedni Komfort leży na stronie „nieaktualne” jako `Komfort (przed CCC)`):
   - **intensywność AUTO** – pigułka obok AUTO/MANUAL (trzy słupki + „Średnia”), klik przełącza Łagodna → Średnia → Mocna. Działa w trybie AUTO,
-  - **temperatura środkowego nawiewu** – pierścień jak pozostałe nawiewy, w wolnym miejscu w lewej kolumnie (nad fotelem kierowcy). Po uwadze autora („nie widać, co ta opcja robi”): **ikona nawiewu na twarz (`Ikona/Nawiew twarz`, ta sama co w pierścieniu siły nawiewu) z małym termometrem obok** (wybór autora z 4 propozycji; pierwsza wersja z własnymi strzałkami odrzucona – strzałki spoza zestawu ikon), **znacznik zera** u góry pierścienia, łuk od zera w prawo = cieplej (kolor `heat`), w lewo = zimniej (do ustalenia: `accent`). **Ostateczna ikona od autora** (ramka „Frame 1” nad wariantem, kopia wstawiona do wariantu): ikona nawiewu w pełnym rozmiarze, termometr niżej po prawej, **bez wartości liczbowej** – położenie pokazuje sam łuk. Klik przestawia o krok (jak inne pierścienie). Sprawdzone i odrzucone: kolorowanie strumienia na aucie na pomarańczowo – zlewa się z grzanym fotelem.
+  - **temperatura środkowego nawiewu** – pierścień jak pozostałe nawiewy, w wolnym miejscu w lewej kolumnie (nad fotelem kierowcy). Po uwadze Piotra („nie widać, co ta opcja robi”): **ikona nawiewu na twarz (`Ikona/Nawiew twarz`, ta sama co w pierścieniu siły nawiewu) z małym termometrem obok** (wybór Piotra z 4 propozycji; pierwsza wersja z własnymi strzałkami odrzucona – strzałki spoza zestawu ikon), **znacznik zera** u góry pierścienia, łuk od zera w prawo = cieplej (kolor `heat`), w lewo = zimniej (do ustalenia: `accent`). **Ostateczna ikona od Piotra** (ramka „Frame 1” nad wariantem, kopia wstawiona do wariantu): ikona nawiewu w pełnym rozmiarze, termometr niżej po prawej, **bez wartości liczbowej** – położenie pokazuje sam łuk. Klik przestawia o krok (jak inne pierścienie). Sprawdzone i odrzucone: kolorowanie strumienia na aucie na pomarańczowo – zlewa się z grzanym fotelem.
 - `Auto › Serwis wg CCC` – wariant `Auto › CC: brak`: lista CBS jak w CCC (olej, poziom oleju, klocki przód / tył, płyn hamulcowy, mikrofiltr, świece, przegląd) przewijana pod spodem, i **przycisk komputera** (ikona zegara) obok trybika.
-- **Auto pokazuje komputer, nie serwis (autor, opcja 1)** – rząd y 7960: `Auto › Komputer: brak` i `Auto › Komputer: serwis wkrótce`. Render auta bez zmian; lewa kolumna = „Podróż”: 6 danych w dwóch kolumnach (średnie spalanie, średnia prędkość, dystans, czas jazdy, zasięg, wyjazd). Obok trybika **ikona klucza → `Auto › Serwis – lista`** (8 pozycji CBS jak w CCC, dwie kolumny). Zbliżający się serwis sam pokazuje się na Auto jako żółta karta (jak Check Control), np. „Płyn hamulcowy – za miesiąc”, a podpis pod nagłówkiem mówi „Serwis za miesiąc”. Próg „wkrótce” – do ustalenia (propozycja: miesiąc albo 1000 km). **Wejście do Komputera (autor, 17.11.2026): cały blok „Podróż ›” na karcie Auto** (nagłówek ze strzałką jak w wierszach listy) otwiera `Auto › Komputer` na zakładce Podróż; Limit i Stoper to sąsiednie zakładki. Dla gałki to jeden element z fokusem.
-- **Ikona Auto w docku** (komponent `Ikona/Auto`) przerysowana: **auto od przodu** (wybór autora po wersji z boku, która w docku wyglądała za lekko) , **uproszczona** (wersje z nerkami, lusterkami i klinami reflektorów wg zdjęcia E60 nie pasowały do reszty ikon – za dużo detalu): szyba, zaokrąglone nadwozie, dwa reflektory jako krótkie kreski, koła równo z bokami karoserii; kreska 1,6, zaokrąglone łączenia.
-- `Auto › Ustawienia – …` – 9 kategorii wg CCC: Wygląd, Jednostki (+ ciśnienie), Światła, Zamki, **Opony (RPA)**, **Klawisze na kierownicy**, **Jazda (HDC)**, **Zegar i data**, Aplikacje radia. Stare ramki mają dopisek „(przed CCC)” – do usunięcia, gdy autor zatwierdzi.
+- **Auto pokazuje komputer, nie serwis (Piotr, opcja 1)** – rząd y 7960: `Auto › Komputer: brak` i `Auto › Komputer: serwis wkrótce`. Render auta bez zmian; lewa kolumna = „Podróż”: 6 danych w dwóch kolumnach (średnie spalanie, średnia prędkość, dystans, czas jazdy, zasięg, wyjazd). Obok trybika **ikona klucza → `Auto › Serwis – lista`** (8 pozycji CBS jak w CCC, dwie kolumny). Zbliżający się serwis sam pokazuje się na Auto jako żółta karta (jak Check Control), np. „Płyn hamulcowy – za miesiąc”, a podpis pod nagłówkiem mówi „Serwis za miesiąc”. Próg „wkrótce” – do ustalenia (propozycja: miesiąc albo 1000 km). **Wejście do Komputera (Piotr, 17.11.2026): cały blok „Podróż ›” na karcie Auto** (nagłówek ze strzałką jak w wierszach listy) otwiera `Auto › Komputer` na zakładce Podróż; Limit i Stoper to sąsiednie zakładki. Dla gałki to jeden element z fokusem.
+- **Ikona Auto w docku** (komponent `Ikona/Auto`) przerysowana: **auto od przodu** (wybór Piotra po wersji z boku, która w docku wyglądała za lekko) , **uproszczona** (wersje z nerkami, lusterkami i klinami reflektorów wg zdjęcia E60 nie pasowały do reszty ikon – za dużo detalu): szyba, zaokrąglone nadwozie, dwa reflektory jako krótkie kreski, koła równo z bokami karoserii; kreska 1,6, zaokrąglone łączenia.
+- `Auto › Ustawienia – …` – 9 kategorii wg CCC: Wygląd, Jednostki (+ ciśnienie), Światła, Zamki, **Opony (RPA)**, **Klawisze na kierownicy**, **Jazda (HDC)**, **Zegar i data**, Aplikacje radia. Stare ramki mają dopisek „(przed CCC)” – do usunięcia, gdy Piotr zatwierdzi.
 - Webasto: istniejąca ramka `Komfort › Webasto` pokrywa CCC (tryb ogrzewanie / wentylacja, dwa timery) – bez zmian. CCC nazywa timery „Switch-on times”; czy godzina to start, czy „gotowe na” – do sprawdzenia w aucie.
 - Grzanie fotela 15 kroków – bez nowej ramki, suwak na ekranie fotela dostanie skok 1/14 w kodzie.
 
@@ -122,18 +122,18 @@ Plik główny, strona „main design”, dwa nowe rzędy pod ustawieniami (y 730
 - Wartości świateł odprowadzających poza 20 s.
 - Czy auto ma HDC naprawdę, czy CCC tylko pokazuje opcję.
 - Co dziś robią klawisze ♦ i ✱ na kierownicy z radiem KSW.
-- CD (z płytą), jeśli autorowi na tym zależy.
+- CD (z płytą), jeśli Piotrowi na tym zależy.
 - Co robi „Hour memo” w Clock (w projekcie pominięte).
 - Timer Webasto: godzina włączenia czy godzina gotowości.
 
 ## Ekran Radio w FigCraft (19.11.2026)
 Strona „main design”, rząd y 3864. Karta do krawędzi, bez zaokrągleń (jak w kodzie).
-- **Trzy rozmiary** (autor: każde okno ma parę rozmiarów zależnie od skupienia kierowcy):
+- **Trzy rozmiary** (Piotr: każde okno ma parę rozmiarów zależnie od skupienia kierowcy):
   - `Radio – S (Start)` – 416, karta muzyki na Starcie w trybie radia: „Radio FM”, stacja, utwór, częstotliwość, 3 zapisane stacje i „Więcej ›” (otwiera Radio M), poprzednia / następna. Dock jak na Starcie (bez kafla „Teraz gra”).
-  - `Radio – M` – 760, mapa obok: nagłówek „‹ Start”, „Radio”, FM / AM, trybik po prawej; stacja (40), utwór (24), stan (częstotliwość · TP); 6 zapisanych + „+ Zapisz” (zapis bez przytrzymania) + „Wszystkie (11) ›” – otwiera Radio L ze wszystkimi pamięciami (widoczne wejście zamiast niewidocznego przewijania; autor nieprzekonany – warianty do wyboru: `Radio – M: więcej stacji – strony` z kropkami i `… – ucięty rząd` z paskiem przewijania); dock z kaflem „Teraz gra”.
+  - `Radio – M` – 760, mapa obok: nagłówek „‹ Start”, „Radio”, FM / AM, trybik po prawej; stacja (40), utwór (24), stan (częstotliwość · TP); 6 zapisanych + „+ Zapisz” (zapis bez przytrzymania) + „Wszystkie (11) ›” – otwiera Radio L ze wszystkimi pamięciami (widoczne wejście zamiast niewidocznego przewijania; Piotr nieprzekonany – warianty do wyboru: `Radio – M: więcej stacji – strony` z kropkami i `… – ucięty rząd` z paskiem przewijania); dock z kaflem „Teraz gra”.
   - `Radio – L (pełny ekran)` – 1280: większe teksty, 12 zapisanych stacji (4×3, jak 12 pamięci CCC); **w docku najmniejszy element** – sama ikona muzyki (aktywna) zamiast kafla „Teraz gra”.
 - **Brak danych** (w M): `Radio – M: bez utworu` – linia utworu znika, stan podjeżdża pod nazwę; `Radio – M: bez RDS` – na miejscu nazwy częstotliwość, w stanie „Stacja nie podaje nazwy”; `Radio – M: AM` – nazwa z zapisanej stacji, w stanie częstotliwość i pasmo.
-- Przyciski stacji zawsze na dole w tym samym miejscu (gałka trafia tak samo). „Stereo” usunięte z linii stanu (autor: zbędne).
+- Przyciski stacji zawsze na dole w tym samym miejscu (gałka trafia tak samo). „Stereo” usunięte z linii stanu (Piotr: zbędne).
 - **Ustawienia:** RDS i TP są w globalnych Ustawieniach, kategoria **Radio** (`Auto › Ustawienia – Radio`, przed „Aplikacje radia”, dopisana na liście we wszystkich ramkach ustawień). Trybik w nagłówku Radia otwiera tę kategorię, Wstecz wraca do Radia („‹ Radio”). W ramce lista kategorii jest pokazana jako przewinięta (pierwsze pięć ukrytych), żeby było widać wybrane „Radio”.
 
 ### Skąd dane i sterowanie (analiza 19.11.2026, bez radia, z APK EventCenter i CustomerUI)

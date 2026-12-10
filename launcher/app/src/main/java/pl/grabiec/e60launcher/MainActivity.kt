@@ -96,11 +96,11 @@ class MainActivity : ComponentActivity() {
         }
         media = MediaRepo(applicationContext)
         startMusicResume()
-        // Aktualizacje same (autor, 20.11.2026): sprawdzenie minutę po starcie i co 6 h; gdy jest nowa wersja – powiadomienie
+        // Aktualizacje same (Piotr, 20.11.2026): sprawdzenie minutę po starcie i co 6 h; gdy jest nowa wersja – powiadomienie
         // (Updater) i instalacja sama na postoju w Wi-Fi (06.12.2026) albo kliknięciem w Ustawienia › Aplikacje radia › Aktualizacja launchera
         knobHandler.postDelayed(object : Runnable {
             override fun run() {
-                // Autor 06.12.2026: instalacja też sama – na postoju, w Wi-Fi bez limitu (Updater.autoInstall)
+                // Piotr 06.12.2026: instalacja też sama – na postoju, w Wi-Fi bez limitu (Updater.autoInstall)
                 if (Updater.state is Updater.State.Available) Updater.autoInstall(this@MainActivity, lifecycleScope, car.speed)
                 else Updater.check(this@MainActivity, lifecycleScope)
                 val st = Updater.state
@@ -146,7 +146,7 @@ class MainActivity : ComponentActivity() {
         }
         // koniec trasy w telefonie: Mapy w kaflu od nowa (helper uruchamia je sam po pustym ekranie) – tylko gdy trasa była z telefonu
         // Koniec trasy z telefonu: Mapy nie mają polecenia „zakończ nawigację” – zamknięcie i od razu start od nowa w kaflu
-        // (06.12.2026, autor: „zamknięcie nawigacji z tel wywala apkę w radiu” – kafel zostawał pusty po force-stop).
+        // (06.12.2026, Piotr: „zamknięcie nawigacji z tel wywala apkę w radiu” – kafel zostawał pusty po force-stop).
         E60Link.onRouteEnded = { Thread {
             MapDisplay.rootShell(applicationContext, "am force-stop ${MapDisplay.MAPS}", "koniec trasy z telefonu")
             Thread.sleep(700)
@@ -559,7 +559,7 @@ class MainActivity : ComponentActivity() {
                                 SportScreen(computer, car.speed, car.gear) { s.sub = null }
                             }
                             Sub.PARK -> KnobBlock("park", Modifier.fillMaxSize(), modal = true, frame = false,
-                                // gałka na ekranie postoju: dowolny ruch = Start (autor: „opcja przejścia do pełnego”)
+                                // gałka na ekranie postoju: dowolny ruch = Start (Piotr: „opcja przejścia do pełnego”)
                                 onEvent = { s.sub = null; true }) { km ->
                                 Box(km) { ParkScreen(parkData(s)) { s.sub = null } }
                             }
@@ -590,7 +590,7 @@ class MainActivity : ComponentActivity() {
                         ContextMenu(label, r, items) { s.dockMenu = null }
                     }
                     // Kamera cofania nad mapą i prawą częścią docka: od krawędzi panelu S (416) na całą wysokość ekranu,
-                    // 864×480 (autor 24.11.2026: 520×400 nad dockiem za małe, szeroki kafel z przycięciem ucinał górę i dół).
+                    // 864×480 (Piotr 24.11.2026: 520×400 nad dockiem za małe, szeroki kafel z przycięciem ucinał górę i dół).
                     // Po zejściu z R mapa od razu – kafel poza kadrem, aż AIS się zamknie.
                     if (camOn) Box(Modifier.at(if (camWanted) CAM_X else 4000f, 0f).width((1920f - CAM_X).dp).height(720.dp)) {
                         CameraTile(s.settings, { computer.steeringDeg }, Modifier.fillMaxSize())
@@ -716,7 +716,7 @@ class MainActivity : ComponentActivity() {
         // DPAD) szły do Map, a launcher równolegle obsługiwał ten sam obrót z K-CAN (20.11.2026 w aucie: obrót przybliżał
         // mapę i przesuwał fokus Map na „w kierunku …”). Fokus wraca do launchera po chwili – w kaflu mapy gałką steruje
         // tylko launcher (zoom, przyciski Map przez MapKnob). Wyjątek: otwarta klawiatura (wyszukiwanie w Mapach).
-        // Autor 24.11.2026: klawiatura w wyszukiwaniu Map znikała po kliknięciu – po 0,8 s fokus wracał do launchera
+        // Piotr 24.11.2026: klawiatura w wyszukiwaniu Map znikała po kliknięciu – po 0,8 s fokus wracał do launchera
         // (klawiatura na wirtualnym ekranie wstaje wolniej, a imeVisible zależy od usługi ułatwień dostępu). Przy przejęciu
         // gałki (EventCenter v4, LauncherTakeover.knobActive) EventCenter i tak nie wysyła klawiszy gałki – fokus zostaje w Mapach.
         if (!hasFocus && state.openApp == null && MapDisplay.connected.value && !LauncherTakeover.knobActive)
@@ -757,7 +757,7 @@ class MainActivity : ComponentActivity() {
             return true
         }
         if (event.keyCode in KNOB_KEYS) {
-            // Zapas (autor, 20.11.2026): główna droga gałki to K-CAN; gdy K-CAN milczy (adapter głuchy / odpięty), launcherem
+            // Zapas (Piotr, 20.11.2026): główna droga gałki to K-CAN; gdy K-CAN milczy (adapter głuchy / odpięty), launcherem
             // steruje gałka z EventCenter. Wychylenie w górę i obrót w lewo dają u EventCenter ten sam DPAD_UP – w zapasie to obrót.
             val canAlive = android.os.SystemClock.uptimeMillis() - lastCanAt < CAN_ALIVE_MS
             if (!canAlive && event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
@@ -867,7 +867,7 @@ class MainActivity : ComponentActivity() {
     }
 
     /**
-     * Słuchawka na kierownicy (0x1D6 B0 0x01, autor 24.11.2026): przychodzące – odbierz, w rozmowie – zakończ,
+     * Słuchawka na kierownicy (0x1D6 B0 0x01, Piotr 24.11.2026): przychodzące – odbierz, w rozmowie – zakończ,
      * poza rozmową – ekran Telefonu. Do sprawdzenia w aucie, czy MCU / BTSuite nie robią tego same (podwójne
      * odebranie nie szkodzi, ale wtedy wystarczy samo otwieranie ekranu).
      */
@@ -887,12 +887,12 @@ class MainActivity : ComponentActivity() {
     }
 
     /**
-     * Przycisk głosu na kierownicy (0x1D6 B1 0x01, autor 24.11.2026: asystent Google). Z telefonem przez BT –
+     * Przycisk głosu na kierownicy (0x1D6 B1 0x01, Piotr 24.11.2026: asystent Google). Z telefonem przez BT –
      * asystent telefonu przez zestaw głośnomówiący (`HFPVR`, jak w fabrycznym BMW); bez telefonu – asystent w radiu.
      */
     private fun onWheelVoice() {
         // Własne rozpoznawanie mowy (VoiceNav): „nawiguj do X” → Mapy w kaflu; drugi przycisk w trakcie – przerwij.
-        // Asystent Google w radiu na „ustaw nawigację na …” szukał frazy w Google (autor 24.11.2026).
+        // Asystent Google w radiu na „ustaw nawigację na …” szukał frazy w Google (Piotr 24.11.2026).
         if (VoiceNav.cancel()) return
         if (VoiceNav.available(this)) {
             Log.i("E60Phone", "kierownica: głos → rozpoznawanie mowy w launcherze")
@@ -959,14 +959,14 @@ class MainActivity : ComponentActivity() {
         if (id == 0x0A8) { KCanDecode.torqueNm(data)?.let(EngineLive::onTorque); return }  // moment – ekran Sport
         if (id == 0x1D6) {   // klawisze kierownicy: ◆ / ✱ z funkcją z Ustawień (B1: 0x40 ◆, 0x10 ✱; spoczynek C0)
             // B0 (docs/sesje/2026-11-18-mapa.md): 0x20 następny, 0x10 poprzedni. Muzyka z telefonu przez BT: EventCenter nie
-            // przekazuje ich do telefonu (autor 22.11.2026: „brakuje kontroli z kierownicy”) – launcher wysyła sam (BtControl).
+            // przekazuje ich do telefonu (Piotr 22.11.2026: „brakuje kontroli z kierownicy”) – launcher wysyła sam (BtControl).
             val b0 = data.getOrNull(0)?.toInt()?.and(0xFF) ?: return
             val skip = b0 and 0x31   // 0x01 = telefon (słuchawka)
             val skipRise = skip and wheelSkipPrev.inv()
             wheelSkipPrev = skip
             if (skipRise and 0x01 != 0) runOnUiThread { onWheelPhone() }
             // Następny / poprzedni (0x20 / 0x10): od 06.12.2026 tylko radio KSW – samo wysyła je do telefonu (AVRCP).
-            // Launcher wysyłał drugi raz i przeskakiwały 2 utwory (autor: „niech KSW sam steruje BT”).
+            // Launcher wysyłał drugi raz i przeskakiwały 2 utwory (Piotr: „niech KSW sam steruje BT”).
             val b1 = data.getOrNull(1)?.toInt()?.and(0xFF) ?: return
             val pressed = b1 and 0x51   // 0x01 = głos (mówienie)
             val rising = pressed and wheelPrev.inv()
@@ -1087,7 +1087,7 @@ class MainActivity : ComponentActivity() {
     private var clockLastWait: String? = null
 
     /**
-     * Potwierdzony czas: najpierw GPS (autor 24.11.2026 – zawsze w aucie, bez internetu), a bez fixa z sieci
+     * Potwierdzony czas: najpierw GPS (Piotr 24.11.2026 – zawsze w aucie, bez internetu), a bez fixa z sieci
      * (NTP / operator); null, gdy Android nie ma żadnego (API 33+). Auto i radio mają własne zegary –
      * to tylko korekta, gdy któryś się rozjedzie.
      */
@@ -1100,7 +1100,7 @@ class MainActivity : ComponentActivity() {
     }
 
     /**
-     * Zegar auta z czasu Androida (autor): raz po starcie launchera, gdy Android ma **potwierdzony** czas
+     * Zegar auta z czasu Androida (Piotr): raz po starcie launchera, gdy Android ma **potwierdzony** czas
      * z sieci, a zegar auta (0x2F8) różni się o ponad 90 s. Bez czasu z sieci ponawiamy co 30 s
      * (radio startuje z przypadkowym czasem – ClockSync.kt). Ramka jak przy ustawianiu zegara w CCC (0x39E).
      */
@@ -1423,7 +1423,7 @@ class MainActivity : ComponentActivity() {
             val v = car.speed ?: 0
             Notifier.speed = v
             fun rule(key: String, on: Boolean, n: () -> Note) { if (on) Notifier.post(n()) else Notifier.clear(key) }
-            // Adapter K-CAN nie odpowiada (autor, 20.11.2026): 20 s bez ramek, po 40 s od startu launchera (radio wstaje z zapłonem,
+            // Adapter K-CAN nie odpowiada (Piotr, 20.11.2026): 20 s bez ramek, po 40 s od startu launchera (radio wstaje z zapłonem,
             // więc cisza = adapter głuchy albo odpięty). Znika, gdy ramki wrócą.
             val canDead = !emulatorKnob && android.os.SystemClock.uptimeMillis() - startedAt > 40_000 && android.os.SystemClock.uptimeMillis() - lastCanAt > 20_000
             if (canDead && Notifier.notes.none { it.key == "car:kcan" }) {
@@ -1534,14 +1534,14 @@ class MainActivity : ComponentActivity() {
         )
         val intent = candidates.firstNotNullOfOrNull { packageManager.getLaunchIntentForPackage(it) }
         if (intent == null) { Toast.makeText(this, "Brak ZLink / Android Auto", Toast.LENGTH_SHORT).show(); return }
-        // jak z ekranu Aplikacje: nad dockiem na wirtualnym ekranie (autor 24.11.2026), bez helpera – cały ekran
+        // jak z ekranu Aplikacje: nad dockiem na wirtualnym ekranie (Piotr 24.11.2026), bez helpera – cały ekran
         val c = intent.component
         if (c != null) openApp(state, c.packageName, c.className) else startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
     /**
      * Na ekranie głównym pojawiła się inna aplikacja (otwarta przez inną aplikację, powiadomienie systemowe, ZLink –
-     * autor 24.11.2026: ma być jak z ekranu Aplikacje). Przenosimy tylko aplikacje z listy Aplikacje (bez systemowych
+     * Piotr 24.11.2026: ma być jak z ekranu Aplikacje). Przenosimy tylko aplikacje z listy Aplikacje (bez systemowych
      * KSW: kamera, okno BT, tryb CCC zostają na całym ekranie) – helper przesuwa zadanie bez restartu (move-stack).
      */
     private fun onMainDisplayTop(pkg: String) {

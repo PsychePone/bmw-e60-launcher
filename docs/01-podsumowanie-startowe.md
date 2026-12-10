@@ -59,7 +59,7 @@ Podsumowanie startowe z 15.11.2026. Historyczne: część rzeczy jest już nieak
   - Check Control i serwis,
   - muzyka i wejście w Android Auto.
 - Sterowanie głównie gałką iDrive.
-- **Podział ról:** autor projektuje UX/UI (FigCraft), Claude robi implementację w Compose.
+- **Podział ról:** Piotr projektuje UX/UI (FigCraft), Claude robi implementację w Compose.
 
 ### Zasady UX
 - Nie dublujemy zegarów ani fizycznych przycisków klimy (temp., nawiew, AUTO, A/C). Zmiana z panelu = nakładka-potwierdzenie.

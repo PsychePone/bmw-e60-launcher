@@ -29,7 +29,7 @@ internal object SeatLook {
     val LEATHER = floatArrayOf(0.030f, 0.028f, 0.026f)   // jak w export_seat.py
     val HEAT = floatArrayOf(1.0f, 0.18f, 0.0f)           // gleboki pomaranczowy (liniowo); wiecej zielonego AgX odbarwia do bezu
     const val BASE_MIX = 0.033f                          // ile koloru grzania w kolorze skory na poziomie 3
-    const val GLOW = 0.283f                              // emisja na poziomie 3 (autor: 3 = dawny poziom 1, dwa razy)
+    const val GLOW = 0.283f                              // emisja na poziomie 3 (Piotr: 3 = dawny poziom 1, dwa razy)
 }
 
 /**

@@ -4,7 +4,7 @@ import android.content.res.Configuration;
 import android.os.LocaleList;
 
 /**
- * Jednorazowa zmiana języka systemu (autor, 19.11.2026: system i Mapy po polsku, docs/09 punkt 8d).
+ * Jednorazowa zmiana języka systemu (Piotr, 19.11.2026: system i Mapy po polsku, docs/09 punkt 8d).
  * Uruchamiana z APK launchera przez app_process jako root / shell (jak MapHelper), bo zwykła aplikacja
  * nie ma CHANGE_CONFIGURATION. Zmiana trwała (jak wybór w Ustawieniach › Języki), bez restartu radia:
  *   adb shell "CLASSPATH=$(pm path pl.grabiec.e60launcher | cut -d: -f2) app_process /system/bin \

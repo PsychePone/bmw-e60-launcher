@@ -26,8 +26,8 @@ import java.net.URL
  *
  * Od 0.10 (06.12.2026) wydania są w publicznym repo bmw-e60-launcher – bez tokenu. Wydanie nie ma modelu 3D
  * (build `github`, app/build.gradle.kts); model leży na radiu osobno i zostaje po aktualizacji.
- * Automatycznie (autor, 06.12.2026): sprawdzenie minutę po starcie i co 6 h, instalacja sama, gdy auto stoi
- * i działa pomocnik map – w każdej sieci, także na hotspocie / tunelu telefonu (autor: „na hotspocie też”; APK ~80 MB).
+ * Automatycznie (Piotr, 06.12.2026): sprawdzenie minutę po starcie i co 6 h, instalacja sama, gdy auto stoi
+ * i działa pomocnik map – w każdej sieci, także na hotspocie / tunelu telefonu (Piotr: „na hotspocie też”; APK ~80 MB).
  * Wyłączenie: Ustawienia › Aplikacje radia › Aktualizacja launchera › „Instaluj automatycznie”.
  *
  * Inne (np. prywatne) repo z tokenem – przez adb (tylko uid shell / root może je ustawić):
@@ -35,7 +35,7 @@ import java.net.URL
  * Inne repo z wydaniami (np. publiczne): `--method update_repo --arg właściciel/nazwa`.
  *
  * Podpis: wydanie musi być podpisane tym samym kluczem co zainstalowany launcher (dziś klucz debug z komputera
- * autora), inaczej `pm install` odmówi (INSTALL_FAILED_UPDATE_INCOMPATIBLE).
+ * Piotra), inaczej `pm install` odmówi (INSTALL_FAILED_UPDATE_INCOMPATIBLE).
  */
 object Updater {
     private const val TAG = "E60Update"
@@ -79,7 +79,7 @@ object Updater {
     }
 
     /**
-     * Co minutę, gdy jest nowa wersja (autor 06.12.2026): na postoju instaluje sama, w każdej sieci (też internet
+     * Co minutę, gdy jest nowa wersja (Piotr 06.12.2026): na postoju instaluje sama, w każdej sieci (też internet
      * z telefonu); w jeździe – albo gdy „Instaluj automatycznie” wyłączone – pyta oknem. [speed] = km/h, null = nie wiadomo.
      */
     fun autoInstall(ctx: Context, scope: CoroutineScope, speed: Int?) {

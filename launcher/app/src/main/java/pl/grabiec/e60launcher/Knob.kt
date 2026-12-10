@@ -31,7 +31,7 @@ import androidx.compose.ui.unit.dp
 import kotlin.math.abs
 
 /*
- * Sterowanie gałką iDrive (autor, 19.11.2026). Źródło: ramka K-CAN 0x1B8 (KnobDecoder + KnobInput),
+ * Sterowanie gałką iDrive (Piotr, 19.11.2026). Źródło: ramka K-CAN 0x1B8 (KnobDecoder + KnobInput),
  * EventCenter nie wysyła naszemu launcherowi klawiszy gałki (pomiar 19.11.2026).
  *
  *  - wychylenie góra / dół / lewo / prawo  → najbliższy BLOK w tym kierunku (ramka akcentu wokół bloku),
@@ -97,7 +97,7 @@ object Knob {
         val items = LinkedHashMap<Long, ItemReg>()
         /**
          * Elementy w kolejności czytania (wiersz = środek w pionie w granicach 24 px): widoczne oraz przewinięte
-         * w pionie poza blok (lista pod spodem – np. bloki Silnik i Stan na karcie Auto, autor 24.11.2026);
+         * w pionie poza blok (lista pod spodem – np. bloki Silnik i Stan na karcie Auto, Piotr 24.11.2026);
          * fokus na takim elemencie przewija go do widoku (`bringIntoView`). Elementy schowane w poziomie
          * (za krawędzią zwężonej karty) dalej odpadają.
          */
@@ -280,7 +280,7 @@ object Knob {
     }
 
     /**
-     * Wejście w ekran z docka (autor, 19.11.2026): po otwarciu Komfortu / Auto gałka ląduje od razu w panelu, bez
+     * Wejście w ekran z docka (Piotr, 19.11.2026): po otwarciu Komfortu / Auto gałka ląduje od razu w panelu, bez
      * wychylenia w górę. Czeka, aż karta się rozłoży (animacja szerokości 380 ms), potem pierwszy dostępny blok z listy.
      */
     fun enterSoon(vararg ids: String, delayMs: Long = 450L) {

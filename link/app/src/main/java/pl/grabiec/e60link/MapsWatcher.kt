@@ -20,7 +20,7 @@ class MapsWatcher : AccessibilityService() {
 
     // Przegląd najwyżej co 400 ms, ale ZAWSZE (dławienie, nie odkładanie): Mapy na ekranie trasy i karcie miejsca
     // odświeżają się bez przerwy (mapa, korki), a odkładanie przy każdym zdarzeniu nie dochodziło do przeglądu
-    // (autor 25.11.2026: cel łapał się tylko czasem).
+    // (Piotr 25.11.2026: cel łapał się tylko czasem).
     override fun onServiceConnected() { instance = this; apply(LinkService.running) }
     override fun onDestroy() { if (instance === this) instance = null; super.onDestroy() }
 

@@ -60,10 +60,10 @@ const val TILE_W = 960f
 const val TILE_H = 600f
 
 /**
- * Karta panelu od lewej i górnej krawędzi ekranu do mapy i docka, bez zaokrągleń (autor, 18.11.2026).
+ * Karta panelu od lewej i górnej krawędzi ekranu do mapy i docka, bez zaokrągleń (Piotr, 18.11.2026).
  * Treść zostaje w układzie starej karty: pudełko innerW od (24, 24), jak w ramkach FigCrafta sprzed układu
  * z kaflami. `outerW` = panelWidth × 1,5 (jednostki projektu). **Pudełko sięga do docka (576, nie 552 jak stara
- * karta)** – autor 24.11.2026: auto i listy kończyły się 16 px nad dockiem. Sceny 3D trzymają kadr z projektu
+ * karta)** – Piotr 24.11.2026: auto i listy kończyły się 16 px nad dockiem. Sceny 3D trzymają kadr z projektu
  * (karta 552) i tylko rysują dalej w dół: [CARD_REF_FRAC]. Wystająca treść przycinana na krawędzi panelu.
  */
 @Composable

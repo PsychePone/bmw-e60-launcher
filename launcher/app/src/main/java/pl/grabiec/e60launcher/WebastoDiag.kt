@@ -5,7 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
 /**
- * Diagnostyka Webasto (autor, 07.12.2026: „nie działa mi … są jakieś testy wykonawcze?”; projekt FigCraft rząd y 12558).
+ * Diagnostyka Webasto (Piotr, 07.12.2026: „nie działa mi … są jakieś testy wykonawcze?”; projekt FigCraft rząd y 12558).
  * Moduł SHZH (Standheizung / Zuheizer), adres `0x7A`, plik SP-Daten SHZH_E65 (autor: Webasto AG). Zapytania i bajty
  * rozkodowane z kodu jobów (BEST2), odpowiedź od bajtu usługi:
  *  - `21 04` STATUS_IO → `61 04 P U S D G H`: płyn P − 40 °C, napięcie U × 0,06826 V, stan S (tabela ZUSTANDTEXTE,

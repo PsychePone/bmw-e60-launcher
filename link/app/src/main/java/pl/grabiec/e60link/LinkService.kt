@@ -17,7 +17,7 @@ import android.util.Log
 
 /**
  * Usługa na czas jazdy: serwer [Link] i stałe powiadomienie (wymóg Androida); „Trasa jest w aucie” po potwierdzeniu
- * z radia. Autor 25.11.2026: „aplikacja ma nie działać non stop w tle, tylko włączać się, jak telefon połączy się
+ * z radia. Piotr 25.11.2026: „aplikacja ma nie działać non stop w tle, tylko włączać się, jak telefon połączy się
  * z radiem” (bateria). Start: Bluetooth z autem ([BtReceiver]) albo otwarta aplikacja (parowanie, pierwsze
  * połączenie). Koniec: 2 kolejne sprawdzenia co minutę bez auta (Bluetooth rozłączony, brak sesji z radiem, aplikacja
  * zamknięta) – krótki zanik Bluetooth przy rozruchu silnika nie kończy sesji. Poza autem nic nie chodzi w tle:
@@ -34,7 +34,7 @@ class LinkService : Service() {
         }
     }
 
-    // Autor 06.12.2026: rozłączony Bluetooth auta = koniec sesji (po ~2 min), także gdy telefon i radio są dalej
+    // Piotr 06.12.2026: rozłączony Bluetooth auta = koniec sesji (po ~2 min), także gdy telefon i radio są dalej
     // w jednej sieci Wi-Fi (dom). Samo połączenie z radiem trzyma sesję tylko, gdy auto nie jest jeszcze znane z BT.
     private fun keep() = InCar.bt(this) || (Link.connected && CarBt.known(this).isEmpty()) ||
         Link.status == Link.Status.PAIRING || appOpen

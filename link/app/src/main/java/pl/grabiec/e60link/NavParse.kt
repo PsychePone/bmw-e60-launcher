@@ -2,7 +2,7 @@ package pl.grabiec.e60link
 
 /*
  * Czyste funkcje (testy JVM): cel z ekranu trasy w Mapach Google i dane z powiadomienia nawigacji.
- * Sprawdzone na telefonie autora 25.11.2026 (docs/14): powiadomienie nawigacji nie ma celu; ekran trasy przed
+ * Sprawdzone na telefonie Piotra 25.11.2026 (docs/14): powiadomienie nawigacji nie ma celu; ekran trasy przed
  * „Rozpocznij” ma dwa pola lokalizacji (start, cel) obok przycisku „Zamień miejsca początkowe i docelowe”.
  * Mapy są w Compose – bez resource-id, więc rozpoznanie po układzie i opisach dostępności.
  */
@@ -49,7 +49,7 @@ object NavParse {
     private const val DIRECTIONS = "wskazówki dojazdu do "
 
     /**
-     * Cel z karty miejsca z przyciskiem „Rozpocznij” (wybór z ostatnich / z listy wyników – bez ekranu trasy, autor
+     * Cel z karty miejsca z przyciskiem „Rozpocznij” (wybór z ostatnich / z listy wyników – bez ekranu trasy, Piotr
      * 25.11.2026). Przycisk „Trasa” ma opis „Wskazówki dojazdu do <nazwa>, <adres>” – pełny adres, lepszy dla radia.
      */
     fun placeCard(nodes: List<UiNode>): RouteCandidate? {

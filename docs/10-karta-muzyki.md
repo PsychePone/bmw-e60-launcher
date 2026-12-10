@@ -1,8 +1,8 @@
 # Karta muzyki – logika (propozycja, 19.11.2026)
 
-Do akceptacji autora.
+Do akceptacji Piotra.
 
-> **Ustalenie (autor, 19.11.2026, wieczór):** bez telefonu radio nie ma internetu, więc YT Music i Spotify **idą wyłącznie z telefonu** – aplikacje streamingowe na radiu nie są potrzebne. Wymaganie: **pełna obsługa aplikacji z telefonu tak jak w Android Auto** (przeglądanie polecanych, playlist, biblioteki, wyszukiwanie, kolejka – nie tylko poprzedni / pauza / następny). Sposób – **do rozkminienia** (`docs/09` 26): aplikacja towarzysząca na telefonie (droga 1) jest lepsza od AA w okienku (droga 2), ale autor nie jest przekonany do żadnej.
+> **Ustalenie (Piotr, 19.11.2026, wieczór):** bez telefonu radio nie ma internetu, więc YT Music i Spotify **idą wyłącznie z telefonu** – aplikacje streamingowe na radiu nie są potrzebne. Wymaganie: **pełna obsługa aplikacji z telefonu tak jak w Android Auto** (przeglądanie polecanych, playlist, biblioteki, wyszukiwanie, kolejka – nie tylko poprzedni / pauza / następny). Sposób – **do rozkminienia** (`docs/09` 26): aplikacja towarzysząca na telefonie (droga 1) jest lepsza od AA w okienku (droga 2), ale Piotr nie jest przekonany do żadnej.
 
 Otwarte decyzje i niewiadome techniczne są na końcu i w `docs/09` (punkty 22–25, projekt 3.6–3.7).
 
@@ -51,10 +51,10 @@ Kolejność:
 Elementy, których źródło nie podaje (postęp, okładka, wykonawca), znikają, a reszta podjeżdża – jak w wariantach Radia „bez utworu” / „bez RDS”.
 
 ## 6. Synchronizacja telefon ↔ auto
-Cel autora: puszczam na telefonie, w aucie przeglądam polecane i playlisty i gram dalej.
+Cel Piotra: puszczam na telefonie, w aucie przeglądam polecane i playlisty i gram dalej.
 - **Spotify – da się dobrze:** Spotify na radiu (to samo konto) widzi sesję z telefonu przez Spotify Connect. Karta pokazuje „Spotify · telefon”, a przeglądanie i wybór utworu w aucie gra dalej na telefonie albo przenosi odtwarzanie na radio („Graj w radiu”).
 - **YT Music z aplikacji na radiu – tylko częściowo** (lepsza droga niżej: telefon gra, auto steruje): konto jest wspólne, więc polecane, playlisty i historia są te same na telefonie i w radiu, ale trwającej sesji nie da się przejąć. Telefon gra przez BT → karta pokazuje utwór i steruje (AVRCP); przeglądanie w aucie = YT Music na radiu, a wybór utworu uruchamia odtwarzanie w radiu (telefon przestaje, bo jedno konto = jeden strumień). Do sprawdzenia, czy YT Music na radiu wznawia od miejsca z telefonu.
-- **YT Music grające na telefonie, sterowane i przeglądane w aucie – jak w Android Auto** (autor: „AA łączy się z telefonem i obsługuje telefon”). AA nie przejmuje sesji: muzyka gra na telefonie, a ekran auta tylko ją pokazuje i nią steruje. Dwie drogi:
+- **YT Music grające na telefonie, sterowane i przeglądane w aucie – jak w Android Auto** (Piotr: „AA łączy się z telefonem i obsługuje telefon”). AA nie przejmuje sesji: muzyka gra na telefonie, a ekran auta tylko ją pokazuje i nią steruje. Dwie drogi:
   1. **Aplikacja towarzysząca na telefonie (nasza, „E60 Link”) – propozycja główna.** Telefon przy bezprzewodowym AA jest w sieci WiFi radia, więc nasza aplikacja na telefonie rozmawia z launcherem po tej sieci, bez internetu. Na telefonie czyta aktywną sesję multimediów (jak dziś launcher na radiu: dostęp do powiadomień) – **dowolnej aplikacji**: YT Music, Spotify, podcasty. Wysyła do auta: tytuł, wykonawcę, okładkę, postęp, **kolejkę „Dalej”** (`MediaController.getQueue`); przyjmuje z auta: gra / pauza, następny, przewijanie, **wybór utworu z kolejki** (`skipToQueueItem`), wyszukiwanie (`playFromSearch` – np. „puść Daft Punk”). Polecane i playlisty: przez `MediaBrowser` YT Music na telefonie – **niepewne**, YT Music zwykle wpuszcza tylko Android Auto, Wear OS i Asystenta (do sprawdzenia). Ta sama aplikacja może przenosić powiadomienia z odpowiedzią (komunikatory), stan baterii i połączeń, a może nawet internet (pośrednik po sieci WiFi AA) – `docs/09` 18–21.
      **Test 19.11.2026:** YT Music odmawia przeglądania obcej aplikacji (`MediaBrowser` → `onConnectionFailed`), więc ta droga daje sterowanie i kolejkę, ale nie polecane i playlisty (`docs/09` 26).
   1a. **Bluetooth AVRCP (przeglądanie biblioteki telefonu)** – nowa droga z testu: usługa `BluetoothMediaBrowserService` Androida wpuszcza launcher; jeśli radio używa stosu BT Androida, a nie tylko modułu KSW, mamy przeglądanie bez aplikacji na telefonie. Do sprawdzenia na radiu.
@@ -75,7 +75,7 @@ Cel autora: puszczam na telefonie, w aucie przeglądam polecane i playlisty i gr
 
 ## 9. Sterowanie z zewnątrz
 - **Następny / poprzedni na kierownicy** → zawsze aktywne źródło (radio: stacje). Fabryczne radio ma ich nie dostawać (`docs/09` 24).
-- **♦ / ✱** – jeśli autor zechce: „następne źródło” (przełącza po kolei źródła z listy).
+- **♦ / ✱** – jeśli Piotr zechce: „następne źródło” (przełącza po kolei źródła z listy).
 - **Gałka:** fokus w karcie: pigułka → poprzedni → gra / pauza → następny → kafle; klik w kartę poza przyciskami → M. Bez przytrzymania.
 - **Głośność** – w CCC (dźwięk KSW idzie przez AUX CCC), launcher jej nie dubluje.
 
@@ -84,8 +84,8 @@ Cel autora: puszczam na telefonie, w aucie przeglądam polecane i playlisty i gr
 - Schowany na Starcie (karta jest na ekranie); na pełnym ekranie (L) najmniejszy element – sama ikona.
 - Klik → odtwarzacz M (dla radia ekran Radio M).
 
-## 11. Do decyzji (autor)
-Decyzje autora 20.11.2026:
+## 11. Do decyzji (Piotr)
+Decyzje Piotra 20.11.2026:
 1. Wznawianie po starcie – **zrobione** (19.11.2026, wyłącznik w Ustawieniach › Radio).
 2. **„Ostatnio granych” nie będzie** – w tym miejscu playlisty pobrane ze źródła (albo inna treść – do zaprojektowania); zależy od tego, co da się pobrać z telefonu (sekcja 12).
 3. **Przeglądanie (polecane, playlisty, biblioteka) dopiero w L** (pełny ekran); M = utwór i to, co wyżej.

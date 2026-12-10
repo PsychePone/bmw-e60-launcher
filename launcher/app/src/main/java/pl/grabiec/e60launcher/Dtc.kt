@@ -18,7 +18,7 @@ import java.io.File
  *    Lista znalezionych zapamiętana (preferencje „bledy”, w kopii ustawień) – kolejne sprawdzenia pytają tylko je.
  * 2. Odczyt: `18 02 FF FF` → `58 n [kod 2 B, status 1 B]…`. Status: bit 6 = występuje teraz, bit 5 = zapisany,
  *    bit 7 = zapala kontrolkę. Teksty: polskie tłumaczenie + oryginał z SP-Daten.
- * 3. Kasowanie `14 FF FF` → `54 FF FF` – zapis do sterownika (zgoda autora 07.12.2026), tylko na postoju, z potwierdzeniem;
+ * 3. Kasowanie `14 FF FF` → `54 FF FF` – zapis do sterownika (zgoda Piotra 07.12.2026), tylko na postoju, z potwierdzeniem;
  *    po kasowaniu od razu ponowny odczyt (błąd, który wraca, = usterka trwa).
  *
  * Baza tekstów: assets/dtc/dtc_db.json (src/main, we wszystkich buildach; generator launcher/tools/sgbd) albo
@@ -326,7 +326,7 @@ class DtcScanner(
 
     companion object {
         const val TAG = "E60Dtc"
-        /** Kasowanie (14 FF FF) = zapis do sterownika. Włączone za zgodą autora (07.12.2026), w UI tylko na postoju. */
+        /** Kasowanie (14 FF FF) = zapis do sterownika. Włączone za zgodą Piotra (07.12.2026), w UI tylko na postoju. */
         const val CLEAR_ENABLED = true
         val IDENT = byteArrayOf(0x1A, 0x80.toByte())
         val READ = byteArrayOf(0x18, 0x02, 0xFF.toByte(), 0xFF.toByte())

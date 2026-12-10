@@ -34,7 +34,7 @@ STOCK_530I = {
     "interior": True,
     "chassis": False,                  # zawieszenie i naped - niewidoczne z zewnatrz
     # Obnizenie budy (m). W modelu nadkola stoja 7,5-8,5 cm nad opona - auto wygladalo
-    # „jak traktor" (autor, 18.11.2026). Kola, tarcze, zaciski i piasty zostaja na miejscu.
+    # „jak traktor" (Piotr, 18.11.2026). Kola, tarcze, zaciski i piasty zostaja na miejscu.
     "drop": 0.04,
 }
 

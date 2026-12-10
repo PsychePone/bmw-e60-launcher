@@ -231,7 +231,7 @@ private fun CallView() {
         if (name != null) Text(num, style = ts(16.sp(), C.text2))
         Text(state, style = ts(20.sp(), if (Phone.hfp == Phone.ACTIVE) C.accent else C.text3, FontWeight.Medium))
     }
-    // Autor 24.11.2026: „Klawiatura nic nie robi” – na radiu rozmowa wychodząca to cały czas stan 4 (nie 6),
+    // Piotr 24.11.2026: „Klawiatura nic nie robi” – na radiu rozmowa wychodząca to cały czas stan 4 (nie 6),
     // więc klawiatura nigdy się nie pokazywała; teraz w każdej trwającej rozmowie (bez przychodzącego dzwonienia)
     if (showPad && Phone.inCall && Phone.hfp != Phone.INCOMING) Box(Modifier.at(M + 600, 120).width(500.dp)) { Keypad(dtmf = true) }
     Row(Modifier.at(M, 380), horizontalArrangement = Arrangement.spacedBy(84.dp), verticalAlignment = Alignment.Top) {

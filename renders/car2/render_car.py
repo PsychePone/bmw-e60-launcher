@@ -34,7 +34,7 @@ import assemble  # noqa: E402
 # --- kolory z FigCrafta (kolekcja "Kolory", tryb Ciemny) ------------------
 SURFACE = "#2A2826"      # tlo karty na ekranie Auto
 # Lakier: szampan (docs/01) - BMW Kaschmirsilber metallic, jasny bez z metalicznym blyskiem.
-# Wczesniej ciemny grafit #3B3835: na ciemnej karcie auto bylo bez koloru (autor, 18.11.2026).
+# Wczesniej ciemny grafit #3B3835: na ciemnej karcie auto bylo bez koloru (Piotr, 18.11.2026).
 PAINT = "#AA9E8A"
 LENS = "#F4F2EE"         # klosz reflektora: prawie przezroczysty, odbija studio
 TAIL_LENS = "#7A1E16"    # klosz tylnej lampy: przydymiona czerwien
@@ -159,7 +159,7 @@ def reassign(obj_name, new, only=None):
 
 
 def style_lamps():
-    """Lampy (autor: „wygladaja jakby ich nie bylo"). W modelu klosze reflektorow i halogenow
+    """Lampy (Piotr: „wygladaja jakby ich nie bylo"). W modelu klosze reflektorow i halogenow
     maja material szyb (bastion_glass: nieprzezroczysty, prawie czarny), a klosze tylnych lamp
     etk800_glass - tez czarny. Przykrywaly cale wnetrze lamp. Do tego wnetrze obudowy
     reflektora ma material lakieru (sunburst) zamiast odblysnika."""
@@ -179,7 +179,7 @@ def style_lamps():
     set_mat("gle_foglight", CHROME, metal=1.0, rough=0.15)
 
 
-# Ciemny, blyszczacy plastik nerek i dolnego wlotu (autor: czysta czern i mat wygladaly zle;
+# Ciemny, blyszczacy plastik nerek i dolnego wlotu (Piotr: czysta czern i mat wygladaly zle;
 # zdjecie E60 przedlift - ciemnoszary plastik z polyskiem).
 TRIM = "#232322"
 # Skora zderzaka to wyspy >= 398 scian (gorna 1463, dolna ~400), nerki maja najwyzej 312.
@@ -214,13 +214,13 @@ def _islands(me):
 
 
 def black_kidneys():
-    """Nerki i dolny wlot w ciemnym plastiku (autor, 18.11.2026).
+    """Nerki i dolny wlot w ciemnym plastiku (Piotr, 18.11.2026).
 
     W tym modelu oba sa czescia siatki zderzaka bez osobnego materialu. Pudelka wspolrzednych
     lapaly tez skore zderzaka wokol (czern „wylewala sie" poza nerki i pod wlot), wiec wybor
     idzie po geometrii (wspolrzedne siatki = auto przed obnizeniem):
       - nerki: osobne wyspy siatki (ramka, pierscien, tlo, zeberka) w srodku przodu
-        (|x| < 0,34, z > 0,58, y < -2,10) - cale, bez chromowanej ramki (autor),
+        (|x| < 0,34, z > 0,58, y < -2,10) - cale, bez chromowanej ramki (Piotr),
       - dolny wlot: pas jest dolna czescia duzej wyspy skory zderzaka. Od gory ogranicza go
         polka (wyspa |x| <= 0,72, z 0,36-0,45, wchodzi w glab i opada na koncach) - granica
         to jej przednia, najwyzsza krawedz; od dolu przetloczenie na z ~0,345. Bierzemy sciany
@@ -295,7 +295,7 @@ def style(res, paint=PAINT):
     # gladki clearcoat - daje ostre odbicia studia, po ktorych widac ksztalt i kolor
     for n in ("sunburst", "pokras", "bmw60_pup2", "bmw60_pup3"):
         set_mat(n, paint, metal=0.75, rough=0.32, coat=1.0)
-    # szyby polprzezroczyste, przydymione (autor) - przez nie widac wnetrze
+    # szyby polprzezroczyste, przydymione (Piotr) - przez nie widac wnetrze
     set_mat("bastion_glass", GLASS, rough=0.05, alpha=0.65)
     set_mat("etk800_glass", GLASS, rough=0.08, alpha=0.65)
     set_mat("mirror", RIM, metal=1.0, rough=0.25)

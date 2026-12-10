@@ -67,7 +67,7 @@ class Climate {
     var fanAuto by mutableStateOf(false)
     /**
      * AUTO jak lampka na panelu: rozdział nawiewu w AUTO (0x2E6) i – gdy znamy odczyt z IHKA – dmuchawa w AUTO.
-     * Ręczna zmiana dmuchawy gasi AUTO na panelu, a rozdział nawiewu zostaje w AUTO (autor, 19.11.2026).
+     * Ręczna zmiana dmuchawy gasi AUTO na panelu, a rozdział nawiewu zostaje w AUTO (Piotr, 19.11.2026).
      */
     val autoFull get() = auto && (fanPct < 0 || fanAuto)
     /** Klima włączona (OFF na panelu = false). */
@@ -115,14 +115,14 @@ class Climate {
 
 /**
  * Szerokość lewego panelu na danym ekranie, w px FigCrafta (ekran 1280). Okno mapy zajmuje resztę
- * (autor, 18.11.2026: „szerokość wg ekranu”). 1280 = cały ekran, okno mapy schowane.
+ * (Piotr, 18.11.2026: „szerokość wg ekranu”). 1280 = cały ekran, okno mapy schowane.
  * Nowe szerokości z FigCrafta wpisywać tutaj – ekran musi być zaprojektowany na tę szerokość.
  */
 fun panelWidth(screen: Screen, sub: Sub?, openApp: String? = null, musicFocus: Boolean = false, mapFocus: Boolean = false): Int = when {
     openApp != null -> 0                 // aplikacja na pełnym ekranie nad dockiem (wirtualny ekran, docs/09 14d)
     screen == Screen.START && musicFocus && sub == null -> 760   // fokus na muzyce: karta rośnie, mapa się zwęża
     (screen == Screen.AUTO || screen == Screen.KOMFORT) && mapFocus && sub == null -> 416   // fokus na nawigacji: karta maleje, mapa rośnie
-    // Szerokości jak w ramkach sprzed układu z mapą (FigCraft „nieaktualne” / „main design”, autor 18.11.2026):
+    // Szerokości jak w ramkach sprzed układu z mapą (FigCraft „nieaktualne” / „main design”, Piotr 18.11.2026):
     sub == Sub.SEAT_DRIVER || sub == Sub.SEAT_PASS -> 760   // fotel: karta 743, jak Komfort
     sub == Sub.RADIO -> 760                                 // Radio – M (FigCraft), mapa obok
     sub != null -> 1280                // pozostałe podstrony: panel 1248 – cały ekran, mapa schowana
@@ -143,7 +143,7 @@ class AppState {
      * nad dockiem (dock zawsze widoczny). null = zwykły ekran launchera. Zmiana ekranu z docka zamyka widok.
      */
     var openApp by mutableStateOf<String?>(null)
-    /** Fokus na karcie muzyki na Starcie (klik w kartę albo fokus gałki): karta 760 zamiast 416 (autor, 19.11.2026). */
+    /** Fokus na karcie muzyki na Starcie (klik w kartę albo fokus gałki): karta 760 zamiast 416 (Piotr, 19.11.2026). */
     var musicFocus by mutableStateOf(false)
     /** Menu skrótu w docku (przytrzymanie): klucz „pakiet/klasa” i położenie kafla (jednostki projektu). */
     var dockMenu by mutableStateOf<Pair<String, androidx.compose.ui.geometry.Rect>?>(null)
@@ -163,7 +163,7 @@ class AppState {
 fun Climate.tempText(t: Float): String = if (live && !setpointLive) "–" else formatTemp(t)
 
 /** Pigułka trybu: OFF z auta (klima wyłączona), inaczej AUTO / MANUAL. */
-/** Pigułka trybu na Komforcie (autor, 20.11.2026: OFF = nawiew przygaszony, MAX = pigułka w akcencie). */
+/** Pigułka trybu na Komforcie (Piotr, 20.11.2026: OFF = nawiew przygaszony, MAX = pigułka w akcencie). */
 fun Climate.modeLabel(): String = when { live && !on -> "OFF"; live && maxCool -> "MAX"; autoFull -> "AUTO"; else -> "MANUAL" }
 
 /** Klima wyłączona z panelu (OFF) – nawiew na Komforcie przygaszony, fotele i Webasto dalej aktywne. */

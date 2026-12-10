@@ -95,7 +95,7 @@ object MediaTracker {
     private var sentQueue: String? = null
 
     /**
-     * Kolejka „Dalej” (autor 25.11.2026: „informacje o reszcie piosenek do radia”): do 10 następnych utworów po
+     * Kolejka „Dalej” (Piotr 25.11.2026: „informacje o reszcie piosenek do radia”): do 10 następnych utworów po
      * aktywnym, okładki (128 px) tylko dla trzech pierwszych – tyle pokazuje karta M w radiu.
      * {t:queue, items:[{id, title, artist, art?}]}; wybór z auta: {t:cmd, a:"queue", pos:id}.
      */

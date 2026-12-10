@@ -27,7 +27,7 @@ adb shell "am broadcast -a pl.grabiec.e60launcher.SIM_CC --ei id 77 --es title '
 W Git Bash na Windows: przed komendami `export MSYS_NO_PATHCONV=1`.
 
 ## Katalog
-- **Źródło:** lista „BMW CCID Code List" z wątku e90post.com/forums/showthread.php?t=658265 (strona zwraca automatom 403 – autor wkleił tekst 17.11.2026).
+- **Źródło:** lista „BMW CCID Code List" z wątku e90post.com/forums/showthread.php?t=658265 (strona zwraca automatom 403 – Piotr wkleił tekst 17.11.2026).
 - **Plik źródłowy: `docs/check_control.tsv`** – jeden kod w linii: `CC-ID | moduł | r/y | tekst PL | oryginał EN`. Edytujemy tylko ten plik, potem:
   ```
   python launcher/tools/build_cc_catalog.py
@@ -38,7 +38,7 @@ W Git Bash na Windows: przed komendami `export MSYS_NO_PATHCONV=1`.
 - **Priorytety nadane przez nas** – lista ich nie podaje. Czerwone: zatrzymaj silnik / auto, ciśnienie i poziom oleju poniżej minimum, przegrzanie, płyn hamulcowy i chłodzący, awarie hamulców, wspomagania i kierownicy, poduszki i pasy, otwarte drzwi i maska, przebicie i spadek ciśnienia w oponie, stoczenie się auta. Reszta żółta.
 - **Niezweryfikowane na E60.** Lista jest wspólna dla BMW z lat 2003–2016; część modułów E60 nie ma (np. FRM, CTM, HYBRID). Weryfikacja w aucie bez CANable: menu Check Control na zegarach, przytrzymanie przycisku na manetce komputera pokazuje CC-ID. Bezpieczne do wywołania: otwarte drzwi przy zapłonie, odpięty pas, zaciągnięty ręczny przy ruszaniu. Wynik wpisać do `docs/05`.
 
-## Otwarte decyzje (autor)
+## Otwarte decyzje (Piotr)
 - Kolor dla priorytetu czerwonego – w motywie jest tylko `warning`, więc dziś oba priorytety są żółte.
 - Długie teksty: karta mieści ok. 30 znaków w tytule, dłuższe ucina wielokropek (np. „Usterka silnika – zatrzymaj …"). Dwie linie tytułu, mniejsza czcionka albo szersza karta.
 - Nakładka przy nowym komunikacie i kropka na ikonie Auto w docku (pierwotne założenia, `docs/01`).

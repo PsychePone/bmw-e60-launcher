@@ -52,11 +52,11 @@ object MapDisplay {
     /** adbd radia na stałym porcie TCP (setprop persist.adb.tcp.port 5555). */
     private const val ADB_PORT = 5555
     /** Gęstość wirtualnego ekranu względem ekranu radia. 0,75: kafel 640 px ma ~850 dp, Mapy w układzie tabletu. */
-    var dpiScale = 1.0f   // 19.11.2026 na radiu: 120 dpi za drobne (autor), 160 czytelne – docs/09 8c
+    var dpiScale = 1.0f   // 19.11.2026 na radiu: 120 dpi za drobne (Piotr), 160 czytelne – docs/09 8c
 
     /**
      * Google Maps (Android Automotive) – wersja „.E” (docs/09 8r): interfejs samochodowy ma dużo większe elementy,
-     * przy 160 dpi za duże w kaflu (autor, 20.11.2026) – mniejsza gęstość. Wołane przy starcie launchera.
+     * przy 160 dpi za duże w kaflu (Piotr, 20.11.2026) – mniejsza gęstość. Wołane przy starcie launchera.
      */
     fun pickDpi(ctx: Context) {
         val v = try { ctx.packageManager.getPackageInfo(MAPS, 0).versionName.orEmpty() } catch (_: Exception) { "" }

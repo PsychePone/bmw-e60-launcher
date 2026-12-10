@@ -1,4 +1,4 @@
-"""Eksport wszystkich modeli auta naraz, zeby nigdy sie nie rozjechaly (autor: kabina na
+"""Eksport wszystkich modeli auta naraz, zeby nigdy sie nie rozjechaly (Piotr: kabina na
 Komforcie ma dziedziczyc wyglad auta z ekranu Auto). Oba eksporty uzywaja tego samego
 skladania (assemble.build: m.in. obnizenie budy) i tego samego stylu (render_car.style:
 lakier, lampy, czarne nerki i wlot, szyby).

@@ -88,7 +88,7 @@ fun KomfortScreen(state: AppState, onSeat: (SeatSide) -> Unit = {}, compact: Boo
         }
     } else Modifier
     val dim = c.auto
-    // OFF z panelu: nawiew przygaszony, fotele i Webasto dalej aktywne (autor, 20.11.2026)
+    // OFF z panelu: nawiew przygaszony, fotele i Webasto dalej aktywne (Piotr, 20.11.2026)
     val offA = if (c.offFromPanel) 0.3f else 1f
     // Z autem (K-CAN): kliknięcia wysyłają polecenia, stan wraca z auta. Przycisków panelu klimy nie da się
     // nacisnąć przez K-CAN – wtedy tylko komunikat.
@@ -210,10 +210,10 @@ fun KomfortScreen(state: AppState, onSeat: (SeatSide) -> Unit = {}, compact: Boo
                 modifier = Modifier.at(1016.5 - 870 - 12, 111.5 - 12).press(openWebasto).padding(12.dp))
             }
             }
-            // temperatura zewnętrzna pod Webasto (autor, 20.11.2026: dane auta tam, gdzie mają sens) – z EventCenter
-            // bez pogody z sieci – sama temperatura z auta pod Webasto; z pogodą – karta w lewym dolnym rogu (autor 20.11.2026)
+            // temperatura zewnętrzna pod Webasto (Piotr, 20.11.2026: dane auta tam, gdzie mają sens) – z EventCenter
+            // bez pogody z sieci – sama temperatura z auta pod Webasto; z pogodą – karta w lewym dolnym rogu (Piotr 20.11.2026)
             val wd = Weather.data
-            // Autor 24.11.2026: karta przy krawędzi i dalej w prawo niż reszta – lewa krawędź jak pigułka trybu (28),
+            // Piotr 24.11.2026: karta przy krawędzi i dalej w prawo niż reszta – lewa krawędź jak pigułka trybu (28),
             // od docka taki sam odstęp jak pigułka od górnej krawędzi
             if (!compact && wd != null) WeatherCard(wd, outside, showWeather, Modifier.at(WEATHER_X, WEATHER_Y)) { showWeather = true }
             if (!compact && outside != null && wd == null) {
@@ -278,7 +278,7 @@ private fun IntensityPill(level: Int, active: Boolean, onClick: () -> Unit) {
 
 /**
  * Temperatura środkowego nawiewu: pierścień jak pozostałe nawiewy, ale od znacznika zera u góry –
- * w prawo cieplej (heat), w lewo zimniej (accent). Ikona: nawiew na twarz + termometr (autor).
+ * w prawo cieplej (heat), w lewo zimniej (accent). Ikona: nawiew na twarz + termometr (Piotr).
  */
 @Composable
 private fun CenterTempGauge(value: Int, modifier: Modifier, onSet: ((Int) -> Unit)? = null, onClick: () -> Unit) {
@@ -307,7 +307,7 @@ private fun CenterTempGauge(value: Int, modifier: Modifier, onSet: ((Int) -> Uni
     }
 }
 
-/** Ikona stanu klimy; `badge` – mała litera w prawym górnym rogu (AUC: „A” przy ikonie obiegu, autor 20.11.2026). */
+/** Ikona stanu klimy; `badge` – mała litera w prawym górnym rogu (AUC: „A” przy ikonie obiegu, Piotr 20.11.2026). */
 @Composable
 private fun StatusIcon(icon: Int, on: Boolean, badge: String? = null, onClick: () -> Unit) {
     Box(Modifier.size(40.dp).press(onClick), contentAlignment = Alignment.Center) {
@@ -319,7 +319,7 @@ private fun StatusIcon(icon: Int, on: Boolean, badge: String? = null, onClick: (
 /**
  * Strumienie nawiewu na widoku z góry, współrzędne z FigCrafta (ramka „Komfort"). Pasażera
  * w projekcie nie widać (ukryty) – lustro kierowcy względem osi auta. Grzanie foteli pokazuje model 3D.
- * 19.11.2026 (autor: słabo widać, najlepiej animować): mocniejszy kolor z konturem i fale powietrza
+ * 19.11.2026 (Piotr: słabo widać, najlepiej animować): mocniejszy kolor z konturem i fale powietrza
  * płynące od nawiewu – szybsze i gęstsze przy wyższym poziomie. Animacja tylko 2D (Canvas), kabina 3D
  * dalej stoi (zasada: 3D nie w pętli); na radiu sprawdzić koszt.
  */
@@ -345,7 +345,7 @@ private fun CabinOverlay(c: Climate) {
                 drawPath(p, Brush.verticalGradient(listOf(C.accent.copy(alpha = 0.9f), C.accent.copy(alpha = 0f)), y, y + h),
                     style = Stroke(1.5f))
                 // fale: łuki w poprzek strumienia, płyną od nawiewu i gasną; więcej i szybciej przy wyższym poziomie
-                val waves = 2   // subtelnie (autor): dwie fale, wolno, blado
+                val waves = 2   // subtelnie (Piotr): dwie fale, wolno, blado
                 val speed = 0.7f + 0.3f * k
                 for (i in 0 until waves) {
                     val f = (phase * speed + i / waves.toFloat()) % 1f
